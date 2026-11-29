@@ -257,23 +257,17 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.0.9</h3>
+<h3>New in 1.1.0</h3>
 <ul>
-  <li>Leaders remember an open End portal and the way back to it. They no longer have to throw eyes again to find it.</li>
-  <li>When a fortress search keeps hitting blocked or exhausted tunnels in the same area, the leader gives up that area and searches the next one instead of trying the same spot over and over.</li>
-  <li>A Nether portal that went out but still has its full frame is relit with a crafted flint and steel instead of searching for lava to cast a new one.</li>
-  <li>Flint can now come from carried gravel: place it, mine it, repeat (with the vanilla drop chance). This is used for flint and steel and arrows.</li>
-  <li>A leader who is far from home and misses only one eye of his budget keeps searching instead of walking all the way back for it.</li>
-  <li>At the open End portal, a bow with 38 arrows is enough. Leaders hunt near the portal instead of travelling home, and no longer store their kit at home first.</li>
-  <li>After a Nether death, a leader only goes to recover his items when he carries a piece of gold (or gold lies at the site). Otherwise he gets gold boots first.</li>
-  <li>Without armour, a leader no longer walks more than 256 blocks to a drop site. The site stays remembered and is recovered once he is equipped again.</li>
-  <li>Leaders and settlers no longer climb up again and again on the same spot.</li>
-  <li>Settlers dig themselves out of flooded pockets even without filler blocks, and return home when their day's work is done and they are deep underground or far away.</li>
-  <li>A chest or composter that cannot be reached is skipped by the whole settlement until something near it changes.</li>
-  <li>A monster that stays out of reach for a long time and never lands a hit is left alone for a while.</li>
-  <li>Settlers climbing out of caves no longer place filler blocks below their feet or dig stairs downwards.</li>
-  <li>Travel entries are written much less often (at most once per real hour per creator and goal, plus new chain steps). The live page shows at most 3 journeys.</li>
-  <li>The live page also shows creators stuck in one place without a task.</li>
+  <li>Leaders no longer try the gap-jump trick against blazes or ghasts (flyers do not fall into the gap), and while burning they no longer jump over a lava gap.</li>
+  <li>Leaders no longer stand and fight a pack of wither skeletons that would kill them; they back off instead.</li>
+  <li>Combat potions are now on by default: at the start of a fight, creators throw their own strength and speed potions on themselves.</li>
+  <li>Tournament bets are now on by default. Before the first fight, pick a fighter with `/creator tournament bet &lt;fighter&gt;` and toss emeralds to the bookmaker within 90 seconds. Winnings come only from emeralds the bookmaker really has. Server owners can turn bets off with `features.tournamentBets=false` in server.json.</li>
+  <li>Village houses with a pressure plate at the door are now finished.</li>
+  <li>Creators trapped in a flooded pocket can mine any block around them that gives filler, not only natural stone.</li>
+  <li>Creators digging up through sand or gravel craft torches from coal and wood in their inventory, so falling blocks break on the torch instead of burying them.</li>
+  <li>The chronicle records help between creators at most once per creator, item and real hour.</li>
+  <li>After casting a Nether portal, a leader checks again for a step into it once he has moved.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -494,7 +488,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator gags on|off</code></td><td>everyone</td><td>running gags: off = the creators stop joking about you (food, sleep, favourite weapon …); on = back on. Same as saying "stop the jokes" in chat</td></tr>
 <tr><td><code>/creator board on|off</code></td><td>everyone</td><td>dragon race board: the sidebar shows the five expedition leaders furthest along the road to the dragon (stage L1 Nether … L13); when one reaches a new stage, a bar at the top shows who and what for 10 seconds. off hides it for you</td></tr>
 <tr><td><code>/creator tournament start <Namen…></code></td><td>everyone</td><td>tournament: 2–8 creators near you fight knockout rounds with their own gear. Every fight ends before anyone drops below 2 hearts — nobody dies, nobody loses anything. Injured creators and expedition leaders on a mission decline. The winner goes into the chronicle. Put "me" in the list of names to fight yourself (survival mode) — your fights also end before 2 hearts</td></tr>
-<tr><td><code>/creator tournament bet <Kämpfer></code></td><td>everyone</td><td>bet on a tournament fighter before the first fight starts: then throw emeralds to the bookmaker (a creator at the arena who isn't fighting) — that's your stake. At most 16 emeralds per tournament. If your fighter wins, he pays stake × odds from his own emeralds; if he hasn't enough, pro rata. If the tournament is cancelled, you get your stake back. Instead of the command you can also say or type "5 on Hofmann" while at the tournament. Betting is off by default; the operator turns it on with features.tournamentBets=true in server.json</td></tr>
+<tr><td><code>/creator tournament bet <Kämpfer></code></td><td>everyone</td><td>bet on a tournament fighter before the first fight starts: then throw emeralds to the bookmaker (a creator at the arena who isn't fighting) — that's your stake. At most 16 emeralds per tournament. If your fighter wins, he pays stake × odds from his own emeralds; if he hasn't enough, pro rata. If the tournament is cancelled, you get your stake back. Instead of the command you can also say or type "5 on Hofmann" while at the tournament. Betting is on by default; the operator turns it off with features.tournamentBets=false in server.json</td></tr>
 <tr><td><code>/creator manhunt start <Jäger…> [fresh] [short]</code></td><td>everyone</td><td>manhunt: 1–3 creators near you hunt you; you try to reach the End (short: find a stronghold; after the creators' first dragon win: defeat the dragon). 60 s head start, every 5 min the hunters learn your position (you get a notice); fresh = everyone starts empty-handed, your inventory is held and returned, guaranteed. You only agree after reading the risk</td></tr>
 <tr><td><code>/creator manhunt accept|decline <id> · /creator manhunt stop</code></td><td>everyone</td><td>accept or decline the consent question (the buttons do the same); stop ends a running hunt without a result</td></tr>
 <tr><td><code>/creator newbie</code></td><td>everyone</td><td>discover everything again like a newcomer: the creators offer everything again as if you'd never used it (standing, feuds and requests stay)</td></tr>

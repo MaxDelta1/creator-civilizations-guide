@@ -267,23 +267,17 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.0.9</h3>
+<h3>Neu in 1.1.0</h3>
 <ul>
-  <li>Führer merken sich ein offenes Endportal und den Weg dorthin. Sie müssen keine Augen mehr werfen, um es wiederzufinden.</li>
-  <li>Stößt eine Festungssuche im selben Gebiet immer wieder auf blockierte oder ausgeschöpfte Stollen, gibt der Führer das Gebiet auf und sucht im nächsten, statt es immer wieder an derselben Stelle zu versuchen.</li>
-  <li>Ein erloschenes Netherportal mit vollständigem Rahmen wird mit einem selbst hergestellten Feuerzeug neu entzündet, statt Lava für ein neues Portal zu suchen.</li>
-  <li>Feuerstein kann jetzt aus getragenem Kies kommen: setzen, abbauen, wiederholen (mit der Vanilla-Chance). Das hilft beim Feuerzeug und bei Pfeilen.</li>
-  <li>Ein Führer fern vom Heim, dem nur ein Auge am Budget fehlt, sucht weiter, statt dafür den ganzen Weg zurückzulaufen.</li>
-  <li>Am offenen Endportal reichen ein Bogen und 38 Pfeile. Führer jagen in der Nähe des Portals, statt heimzureisen, und lagern ihre Ausrüstung vorher nicht mehr daheim ein.</li>
-  <li>Nach einem Tod im Nether geht ein Führer seine Sachen nur noch bergen, wenn er ein Goldteil trägt (oder Gold am Fundort liegt). Sonst holt er zuerst Goldstiefel.</li>
-  <li>Ohne Rüstung läuft ein Führer nicht mehr über 256 Blöcke zu einem Fundort. Er merkt sich den Ort und birgt die Sachen, sobald er wieder ausgerüstet ist.</li>
-  <li>Führer und Siedler graben sich nicht mehr immer wieder an derselben Stelle nach oben.</li>
-  <li>Siedler befreien sich auch ohne Füllblöcke aus gefluteten Taschen und kehren heim, wenn ihr Tagwerk erledigt ist und sie tief unter Tage oder weit weg sind.</li>
-  <li>Eine Truhe oder ein Komposter, die nicht erreichbar sind, lässt die ganze Siedlung aus, bis sich in der Nähe etwas ändert.</li>
-  <li>Ein Monster, das lange außer Reichweite bleibt und nie trifft, wird eine Weile in Ruhe gelassen.</li>
-  <li>Siedler, die aus Höhlen klettern, setzen keine Füllblöcke mehr unter ihre Füße und graben keine Treppen mehr nach unten.</li>
-  <li>Reise-Einträge erscheinen viel seltener (höchstens einmal je Echtstunde pro Creator und Ziel, dazu neue Kettenschritte). Die Live-Seite zeigt höchstens 3 Reisen.</li>
-  <li>Die Live-Seite zeigt auch Creator, die ohne Aufgabe an einem Ort festhängen.</li>
+  <li>Führer nutzen den Sprung über eine Lücke nicht mehr gegen Lohen oder Ghasts (Flieger fallen nicht hinein), und brennend springen sie nicht mehr über eine Lavalücke.</li>
+  <li>Führer stellen sich keinem Witherskelett-Rudel mehr, das sie töten würde; sie ziehen sich zurück.</li>
+  <li>Kampftränke sind jetzt standardmäßig an: Zu Kampfbeginn werfen Creator ihre eigenen Stärke- und Schnelligkeitstränke auf sich.</li>
+  <li>Turnierwetten sind jetzt standardmäßig an. Vor dem ersten Kampf einen Kämpfer mit `/creator tournament bet &lt;Kämpfer&gt;` wählen und dem Buchmacher binnen 90 Sekunden Smaragde zuwerfen. Gewinne zahlt er nur aus Smaragden, die er wirklich hat. Betreiber schalten Wetten mit `features.tournamentBets=false` in der server.json ab.</li>
+  <li>Dorfhäuser mit einer Druckplatte an der Tür werden jetzt fertig.</li>
+  <li>Creator in einer gefluteten Tasche können jeden Block um sich abbauen, der Füllmaterial ergibt, nicht nur natürlichen Stein.</li>
+  <li>Creator, die sich durch Sand oder Kies nach oben graben, stellen sich aus Kohle und Holz im Inventar Fackeln her. Fallende Blöcke zerbrechen an der Fackel, statt sie zu verschütten.</li>
+  <li>Die Chronik verzeichnet Hilfe unter Creatorn höchstens einmal je Creator, Gegenstand und Echtstunde.</li>
+  <li>Nach dem Guss eines Netherportals prüft der Führer erneut, ob er hineintreten kann, sobald er sich bewegt hat.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -505,7 +499,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator gags on|off</code></td><td>alle</td><td>Running Gags: off = die Creator machen keine Witze mehr über dich (Essen, Schlaf, Lieblingswaffe …); on = wieder an. Dasselbe wie „Hör auf mit den Witzen“ im Chat</td></tr>
 <tr><td><code>/creator board on|off</code></td><td>alle</td><td>Drachenrennen-Tafel: in der Seitenleiste die fünf Expeditionsführer, die auf dem Weg zum Drachen am weitesten sind (Stufe L1 Nether … L13); erreicht einer eine neue Stufe, zeigt eine Leiste oben 10 Sekunden lang, wer und was. off blendet sie für dich aus</td></tr>
 <tr><td><code>/creator tournament start <Namen…></code></td><td>alle</td><td>Turnier: 2–8 Creator in deiner Nähe treten im K.-o.-System gegeneinander an, mit eigener Ausrüstung. Jeder Kampf endet, bevor einer unter 2 Herzen fällt — niemand stirbt, niemand verliert etwas. Angeschlagene und Expeditionsführer mitten im Auftrag sagen ab. Der Sieger kommt in die Chronik. Mit „ich“ in der Namensliste kämpfst du selbst mit (Überlebensmodus) — auch für dich endet jeder Kampf vor 2 Herzen</td></tr>
-<tr><td><code>/creator tournament bet <Kämpfer></code></td><td>alle</td><td>auf einen Turnier-Teilnehmer wetten, solange der erste Kampf noch nicht läuft: danach wirfst du dem Buchmacher (ein Creator am Platz, der nicht kämpft) Smaragde zu — das ist dein Einsatz. Höchstens 16 Smaragde je Turnier. Gewinnt dein Kämpfer, zahlt er Einsatz × Quote aus seinem eigenen Bestand; reicht der nicht, anteilig. Bei Abbruch kommt der Einsatz zurück. Statt des Befehls geht auch „5 auf Hofmann“ im Chat oder per Stimme, wenn du am Turnier stehst. Wetten sind standardmäßig aus; der Betreiber schaltet sie mit features.tournamentBets=true in server.json ein</td></tr>
+<tr><td><code>/creator tournament bet <Kämpfer></code></td><td>alle</td><td>auf einen Turnier-Teilnehmer wetten, solange der erste Kampf noch nicht läuft: danach wirfst du dem Buchmacher (ein Creator am Platz, der nicht kämpft) Smaragde zu — das ist dein Einsatz. Höchstens 16 Smaragde je Turnier. Gewinnt dein Kämpfer, zahlt er Einsatz × Quote aus seinem eigenen Bestand; reicht der nicht, anteilig. Bei Abbruch kommt der Einsatz zurück. Statt des Befehls geht auch „5 auf Hofmann“ im Chat oder per Stimme, wenn du am Turnier stehst. Wetten sind standardmäßig an; der Betreiber schaltet sie mit features.tournamentBets=false in server.json ab</td></tr>
 <tr><td><code>/creator manhunt start <Jäger…> [fresh] [short]</code></td><td>alle</td><td>Manhunt: 1–3 Creator in deiner Nähe jagen dich; du willst ins End (short: eine Festung finden, nach dem ersten Drachensieg der Creator: den Drachen besiegen). 60 s Vorsprung, alle 5 min erfahren die Jäger deine Position (du bekommst eine Meldung); fresh = alle starten mit leerem Inventar, deins wird verwahrt und kommt garantiert zurück. Du stimmst erst zu, wenn du das Risiko gelesen hast</td></tr>
 <tr><td><code>/creator manhunt accept|decline <id> · /creator manhunt stop</code></td><td>alle</td><td>der Zustimmungsfrage zustimmen oder sie ablehnen (die Knöpfe tun dasselbe); stop bricht eine laufende Jagd ohne Wertung ab</td></tr>
 <tr><td><code>/creator newbie</code></td><td>alle</td><td>noch einmal wie ein Neuling entdecken: die Creator bieten dir alles wieder an, als hättest du es nie benutzt (Ruf, Fehden und Bitten bleiben)</td></tr>

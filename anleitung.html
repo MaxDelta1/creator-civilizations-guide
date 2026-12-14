@@ -267,25 +267,14 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.1.1</h3>
+<h3>Neu in 1.1.2</h3>
 <ul>
-  <li>Eingeschlossene Creator nehmen das passende Werkzeug aus dem Inventar, bauen Blöcke ganz unter Wasser ab, schwimmen zum Fels und zurück zur Luftblase; eine trockene Zelle über Wasser zählt als nasse Tasche.</li>
-  <li>Hinausgraben gilt nach früheren Fehlschlägen nicht mehr als „aussichtslos“.</li>
-  <li>Im gefluteten Schacht rechnen Creator mit ihrer Luft und, nur ohne Treppe, mit dem Ertrinkschaden, den sie überleben. Schächte mit Wasser neben dem oberen Ende lassen sie aus.</li>
-  <li>Ohne Luft tauchen sie zuerst auf, statt zu essen, aufzuheben oder weiterzuarbeiten, und meiden inzwischen geflutete Luftstellen.</li>
-  <li>Nach dem Drachensieg nimmt ein Führer auf der End-Hauptinsel das Ausgangsportal, wenn er hungert oder verletzt ist ohne Heilmittel oder einen Tag festhängt.</li>
-  <li>Führer ohne Endermen-Jagd im Nether gehen dafür nicht immer wieder hinein.</li>
-  <li>Tief unter Tage am Portal geht ein Führer nachts hindurch, statt umzukehren.</li>
-  <li>Vor dem Portalguss in der Tiefe packt er Essen und Ersatzhacke ein, erst mit Feuerzeug, nur aus schnellen Quellen.</li>
-  <li>Kein Hängen mehr am Truhenbau ohne Holz.</li>
-  <li>Versorger bieten keine Lieferung an, die sie nicht schaffen.</li>
-  <li>Ein Führer ohne Haus hält die Siedlung nicht mehr unter der Stadt-Stufe.</li>
-  <li>Der Eisenbedarf zählt alle Mitgliedstruhen.</li>
-  <li>Eine gescheiterte Stelle bleibt den Tag über gemieden, auch wenn dort Weizen wächst.</li>
-  <li>Die Pause nach „kein Bauplatz“ übersteht Neustarts.</li>
-  <li>Führer-Tode: höchstens ein Eintrag je Führer und Stunde, leichter als Gründungen, eine Zeile statt zwei; eine Zeile für den ersten Nether-Gang.</li>
-  <li>Fortschrittstitel in der Sprache des Eintrags; Manhunt-Erzfeind zeigt Text statt Schlüssel.</li>
-  <li>Live-Seite: lesbare Tätigkeiten, Einzelheiten im Tooltip.</li>
+  <li>Creator sprechen dich jetzt in deiner Minecraft-Sprache an (Optionen → Sprache), solange du noch nichts geschrieben hast. Schreibst du Deutsch, Englisch oder Spanisch, antworten sie wie bisher in dieser Sprache.</li>
+  <li>Neue Server-Einstellung: <code>npc.language</code> in <code>config/creatorcivilizations/server.json</code> lässt alle Creator dieselbe Sprache sprechen (<code>"de"</code>, <code>"en"</code> oder <code>"es"</code>). Leer (Standard) behält jeder seine eigene. Stimmen gibt es auf Deutsch und Englisch; mit <code>"es"</code> ist der Chat spanisch.</li>
+  <li>Neue Server starten mit Chronik und Rundmeldungen auf Englisch. Bestehende Server haben beim ersten Start <code>"de"</code> in ihre Konfiguration geschrieben: dort <code>chronicle.language</code> auf <code>"en"</code> setzen.</li>
+  <li>Ein Trichter oder Trichterwagen direkt unter der Truhe eines Creators zählt jetzt als Diebstahl, genau wie Leerräumen von Hand. Besitzer und Verbündete dürfen weiterhin.</li>
+  <li>Kriege zwischen Siedlungen stehen jetzt auf der Projektseite: Fehden wegen Plünderung, Grenzverletzung und Angriffen, ein Ultimatum, dann Krieg.</li>
+  <li>Neuer FAQ-Eintrag: alle auf einmal ansprechen („alle, kommt her“).</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -303,7 +292,7 @@ Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</
 <h3>Für Server-Admins</h3>
 <p><b>Mein macOS-Server spricht nur manche Zeilen.</b><br>Für macOS gibt es keine eigenständige Piper-Binary; der Server lädt mit deiner Zustimmung stattdessen die Sprach-Engine sherpa-onnx und spricht damit die Zeilen außerhalb des Stimmenpakets mit denselben Piper-Stimmen. Spricht nur das Paket, fehlt die Engine: die <code>[assets]</code>-Zeilen im Log sagen warum (keine Zustimmung, Download gescheitert oder <code>assets.autoDownload</code> aus), oder <code>voice.sherpaOnMac</code> steht auf <code>false</code> — eine Info-Zeile im Log sagt, welches (Einzelheiten: Discord #installation).</p>
 <p><b>Wie schalte ich die Live-Seite ein?</b><br>Die Mod liefert Live-Seite (Karte, Führer, Kettenfortschritt, Tode) und Anleitung selbst aus — ohne zusätzliches Programm. <code>"web": {"port": 8000}</code> in <code>config/creatorcivilizations/server.json</code> eintragen und neu starten (Standard <code>0</code> = aus). Spieler öffnen sie im Browser, der Port muss also von außen erreichbar sein (Firewall oder Panel des Hosters; viele Hoster vergeben einen zusätzlichen Port). Erreichen sie den Server unter einer anderen Adresse, <code>web.publicUrl</code> setzen (z. B. <code>"http://play.example.net:8000"</code>) — sonst nennen die Links die Adresse im lokalen Netz. <code>web.bind</code> (Standard <code>"0.0.0.0"</code> = alle Adressen) begrenzt, wo er lauscht. Nur lesend: GET und HEAD, nur Dateien im Ordner <code>client/</code> des Servers. Belegt schon ein anderer Webserver den Port, nutzt die Mod diesen weiter. Ganz aus: <code>-Dcreatorcivilizations.feature.liveWeb=false</code>.</p>
-<p><b>Die Chronik ist auf Deutsch.</b><br><code>chronicle.language</code> in <code>config/creatorcivilizations/server.json</code> auf <code>"en"</code> setzen (Standard <code>"de"</code>).</p>
+<p><b>Die Creator oder die Chronik sprechen die falsche Sprache.</b><br>Creator antworten in der Sprache, in der du schreibst (Deutsch, Englisch, Spanisch). Solange du noch nichts geschrieben hast, richten sie sich nach deiner Minecraft-Sprache (Optionen → Sprache). Sollen alle Creator dieselbe Sprache sprechen, <code>npc.language</code> in <code>config/creatorcivilizations/server.json</code> auf <code>"de"</code>, <code>"en"</code> oder <code>"es"</code> setzen (Standard leer: jeder spricht seine eigene). Chronik und Rundmeldungen folgen <code>chronicle.language</code> (Standard <code>"en"</code>).</p>
 <p><b>Mein Server soll nichts herunterladen.</b><br>Ohne Zustimmung wird nichts geladen: <code>/creator assets decline</code> hält das fest und lässt sich später ändern. <code>assets.autoDownload: false</code> (oder <code>-Dcreatorcivilizations.assets.autoDownload=false</code>) sperrt Downloads unabhängig von der Wahl. Eigene Pfade in <code>voice.piper</code>, <code>voice.voicePack</code>, <code>voice.voices</code> haben immer Vorrang; ohne sie reden die Creator nur im Chat — ein Offline-Paket zum Hochladen von Hand gibt es derzeit nicht.</p>
 <div class="tip">Hängst du fest? Frag im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#help) – Minecraft-Version, Mod-Version und
 <code>logs/latest.log</code> helfen sehr. Klingt etwas komisch, hängt ein Creator fest oder antwortet dumm? Merk dir kurz, was du

@@ -257,25 +257,14 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.1.1</h3>
+<h3>New in 1.1.2</h3>
 <ul>
-  <li>Trapped creators take the right tool from their inventory, mine blocks lying fully under water, swim to rock in reach and back to their air pocket, and treat a dry cell with water below as a flooded pocket.</li>
-  <li>Digging out is no longer skipped as "hopeless" after earlier failures.</li>
-  <li>In a flooded shaft, creators plan with their air and, only without a stairway, with the drowning damage they survive. They skip shafts with water beside the top.</li>
-  <li>Out of air, creators surface before eating, picking up items or working on, and do not swim back to an air spot that has flooded.</li>
-  <li>Once the dragon is defeated, a leader on the End main island takes the exit portal home when hungry or hurt with nothing to heal, or stuck for a day.</li>
-  <li>Leaders who found no enderman hunt in the Nether stop re-entering it for that.</li>
-  <li>Deep underground near his portal, a leader goes through at night instead of turning back.</li>
-  <li>Before a deep portal cast, a leader packs food and a spare pickaxe, once he has flint and steel, from quick sources only.</li>
-  <li>No more getting stuck crafting a chest without wood.</li>
-  <li>Suppliers stop offering deliveries they cannot make.</li>
-  <li>A leader without a house no longer keeps a settlement below City.</li>
-  <li>Iron needs count all member chests.</li>
-  <li>A failed spot stays avoided for the day, even when crops grow there.</li>
-  <li>Pauses after "no building site" survive restarts.</li>
-  <li>Leader deaths: one entry per leader and hour at most, lighter than foundings, one line instead of two; one line for a first Nether trip.</li>
-  <li>Advancement titles in the entry's language; manhunt nemesis shows text, not a key.</li>
-  <li>Live page: plain activities, details in the tooltip.</li>
+  <li>Creators now talk to you in your Minecraft language (Options → Language) until you write something. Write in English, German or Spanish and they answer in that language, as before.</li>
+  <li>New server setting: <code>npc.language</code> in <code>config/creatorcivilizations/server.json</code> makes every creator speak one language (<code>"en"</code>, <code>"de"</code> or <code>"es"</code>). Empty (default) keeps each creator's own language. Voices exist in English and German; with <code>"es"</code> the chat is Spanish.</li>
+  <li>New servers start with the chronicle and server-wide messages in English. Existing servers wrote <code>"de"</code> into their config on first start: set <code>chronicle.language</code> to <code>"en"</code> there.</li>
+  <li>A hopper or hopper minecart placed right under a creator's chest now counts as theft, just like emptying it by hand. Owners and allies may still do it.</li>
+  <li>Wars between settlements are now described on the project page: feuds over plunder, trespassing and attacks, an ultimatum, then war.</li>
+  <li>New FAQ entry: talking to everyone at once ("everyone, follow me").</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -293,7 +282,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <h3>For server admins</h3>
 <p><b>My macOS server only speaks some lines.</b><br>There is no standalone Piper build for macOS; with your consent the server downloads the sherpa-onnx speech engine instead and speaks lines outside the voice pack with the same Piper voices. If only pack lines are spoken, the engine is missing: the <code>[assets]</code> log lines say why (no consent, download failed or <code>assets.autoDownload</code> off), or <code>voice.sherpaOnMac</code> is <code>false</code> — one info line in the log says which (details: Discord #installation).</p>
 <p><b>How do I turn on the live page?</b><br>The mod serves the live page (map, leaders, chain progress, deaths) and the guide itself — no extra program. Set <code>"web": {"port": 8000}</code> in <code>config/creatorcivilizations/server.json</code> and restart (default <code>0</code> = off). Players open it in their browser, so that port must be reachable from outside (firewall or host panel; many hosts hand out an extra port). If they reach the server under a different address, set <code>web.publicUrl</code> (e.g. <code>"http://play.example.net:8000"</code>) — otherwise the links use the server's local network address. <code>web.bind</code> (default <code>"0.0.0.0"</code> = all addresses) limits where it listens. Read-only: GET and HEAD, only files in the server's <code>client/</code> folder. If another web server already holds the port, the mod keeps using that one. Off for good: <code>-Dcreatorcivilizations.feature.liveWeb=false</code>.</p>
-<p><b>The chronicle is in German.</b><br>Set <code>chronicle.language</code> to <code>"en"</code> in <code>config/creatorcivilizations/server.json</code> (default <code>"de"</code>).</p>
+<p><b>The creators or the chronicle speak the wrong language.</b><br>Creators answer in the language you write in (English, German, Spanish). Until you have written something, they follow your Minecraft language (Options → Language). To make every creator speak one language, set <code>npc.language</code> to <code>"en"</code>, <code>"de"</code> or <code>"es"</code> in <code>config/creatorcivilizations/server.json</code> (empty by default: each creator speaks their own). The chronicle and server-wide messages follow <code>chronicle.language</code> (default <code>"en"</code>).</p>
 <p><b>My server must not download anything.</b><br>Nothing is downloaded without consent: <code>/creator assets decline</code> keeps it that way and can be changed later. <code>assets.autoDownload: false</code> (or <code>-Dcreatorcivilizations.assets.autoDownload=false</code>) blocks downloads whatever was chosen. Your own paths in <code>voice.piper</code>, <code>voice.voicePack</code>, <code>voice.voices</code> always win; without them the creators talk in chat only — there is no offline package to upload by hand right now.</p>
 <div class="tip">Still stuck? Ask on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#help) – Minecraft version, mod version and
 <code>logs/latest.log</code> help a lot. Something sounds odd, a creator is stuck or gives a silly answer? Note what you said and

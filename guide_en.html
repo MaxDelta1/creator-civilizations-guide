@@ -59,7 +59,7 @@ personalities and voices are invented or synthetic and not modelled on anyone; a
   <li>Install the mod on the <b>server and on every player's client</b> — one file for both sides (singleplayer: just in your game).</li>
   <li>Join the server, or open your singleplayer world. <b>Singleplayer:</b> as the world's owner you can type <code>go</code> without cheats.</li>
   <li>The creators wait frozen in the <b>start circle</b> at spawn. An <b>operator</b> types <code>go</code> (or <code>los</code>/<code>start</code>) alone in chat — then they set off: wood, tools, food, a shelter before the first night.</li>
-  <li>Talk to a creator by putting their <b>name</b> at the start or end of your chat line (<i>"…, what are you up to?"</i>) — named, they always answer. Voices need no extra mod, once an operator or the world's owner agrees (prompt in chat; volume: <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i>).</li>
+  <li><b>Playing alone?</b> Just write in chat and a creator answers. With other players around, look at a creator or put their <b>name</b> at the start or end of your line (<i>"…, what are you up to?"</i>) — named, they always answer. Voices need no extra mod, once an operator or the world's owner agrees (prompt in chat; volume: <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i>).</li>
   <li><code>/creator menu</code> shows what you can do right now; <code>/live</code> opens the live page with a map, <code>/creator situation</code> sums up the state of the world, <code>/guide</code> links the full guide.</li>
 </ol>
 <div class="tip"><b>Joining:</b> install the mod in your game (the same file as on the server), then join. Talk like this, for example: <code>archvale, what are you up to?</code> – the live page (in game: <code>/live</code>) shows who is doing what.</div>
@@ -257,16 +257,22 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.2.0</h3>
+<h3>New in 1.2.1</h3>
 <ul>
-  <li>You can bring your 26.3 world: creators, settlements, chests and the chronicle are kept. Make a backup first, Minecraft cannot go back to an older version.</li>
-  <li>Update Fabric Loader (0.20.1 or newer), Fabric API and, if you use it, Simple Voice Chat along with the mod.</li>
-  <li>Still on 26.3? Version 1.1.2 stays available. New features come for 26.4 only.</li>
-  <li>Creators know the Frostbite: they treat it as a ranged attacker and raise their shield before it throws.</li>
-  <li>Creators no longer stand around on brittle ice. If they do break through, they cut their way to solid ground.</li>
-  <li>Snowballs now push creators back, just like they push players in 26.4.</li>
-  <li>Creators now lead their shots at the flying dragon's head. In our tests that more than doubled their damage per arrow.</li>
-  <li>Trades, challenges, duel offers, thanks for gifts and calls for help now also use your language.</li>
+  <li>Playing alone? Just write in chat, without a creator's name. The creator you look at answers, otherwise the one you last talked to, otherwise the nearest, no matter how far away.</li>
+  <li>With other players on the server, look at a creator and write. Anything else stays a chat between players.</li>
+  <li>The question about downloading voices and music is now two lines with three buttons. "Details" shows the full list.</li>
+  <li>"Type go to start" is now the last line you see when you join, and the live page link only appears after the start.</li>
+  <li>The creator who welcomes you stays with you, answers your questions and says goodbye before leaving.</li>
+  <li>"Where is everyone?" now gets an answer. Most creators head underground for stone and iron within minutes.</li>
+  <li>A few creators now stay above ground and build their house before they go mining. In our test worlds about nine houses stood by the first evening, before it was one or two.</li>
+  <li>There is a new small house made entirely of wood, so a first home no longer needs a pile of stone.</li>
+  <li>The creators who build first go mining a little later, so they wear less armor on the first evening.</li>
+  <li>After felling a tree, creators take down the dirt pillar they climbed.</li>
+  <li>"Can you bring me some wood?" now really brings it to you, even if it is only part of the amount.</li>
+  <li>A short "hi" is answered in your language.</li>
+  <li>Creators no longer introduce themselves twice, repeat the same news or keep announcing that they are stuck.</li>
+  <li>Offers in chat now show who is making them, and the creator menu lists them too.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -278,7 +284,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <h3>In game</h3>
 <p><b>I can't find anyone at night.</b><br>At night most creators dig a hole, cover it and come out at dawn. <code>/creator info &lt;name&gt;</code> gives coordinates, Tab shows who is online, <code>/live</code> opens the live map.</p>
 <p><b><code>/live</code> says the live page isn't switched on.</b><br>On a server the live page is off until the admin turns it on (see <i>For server admins</i>); until then <code>/guide</code> links the guide online. In singleplayer it is always on, only on your own computer.</p>
-<p><b>A creator doesn't understand me.</b><br>Every creator understands German, English and Spanish and answers in the language you write in. Start or end your line with their name — without it, only creators close by may answer.</p>
+<p><b>A creator doesn't understand me.</b><br>Every creator understands German, English and Spanish and answers in the language you write in. Playing alone, you don't need a name. With other players on the server, look at a creator or start or end your line with their name.</p>
 <p><b><code>/creator list</code> or <code>/creator say</code> says creators are placed but not loaded.</b><br>That's normal when no player is nearby or the server is paused — their area isn't loaded. They're still there.</p>
 <p><b>PvP is too hard.</b><br><code>/creator shield &lt;always|often|sometimes|rarely|never&gt;</code> sets how often creators raise their shield against <i>you</i> (only you, saved).</p>
 <h3>For server admins</h3>
@@ -298,7 +304,9 @@ when – the server log will then show exactly what happened.</div>
   <li>In the middle of a sentence the name only counts if the creator is at most 16 blocks away.</li>
   <li><b>Conversation without a name</b>: up to 60 seconds after his last reply and within 16 blocks your next line goes to him –
       but only if it's an order or a conversation topic. That way chats between players stay unanswered.</li>
-  <li>Without addressing someone, nobody reacts to orders.</li>
+  <li><b>Playing alone?</b> Then you don't need names at all: every line, orders included, goes to the creator you are looking at,
+      otherwise to the one you last talked to or the nearest one. He hears you from far away, too.</li>
+  <li>With other players on the server, look at a creator within 6 blocks and give your order without a name. Otherwise orders need the name.</li>
   <li><b>Everyone at once</b>: start with <code>everyone</code>, <code>everybody</code>, <code>guys</code> or <code>all of you</code> – <code>everyone, follow me</code> · <code>guys, who has iron?</code>. It reaches the creators within 24 blocks (up to 6). For orders each one decides for himself (rank, mood), and only the nearest replies for the group (“3 of us are in, …”); questions are answered by the nearest one.</li>
   <li><b>Language</b>: creators answer in the language you write in (English, German, Spanish). Until you have written something, they talk to you in your Minecraft language (Options → Language).</li>
   <li>If you address a creator by name, <b>he always replies</b> – even if he doesn't understand the sentence. Only
@@ -353,7 +361,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 
 <h2 id="topics">Conversation topics</h2>
 <p>A few examples per topic (German and Spanish work the same way). Typos in unknown words are forgiven.</p>
-<details><summary>Show all 50 topics</summary>
+<details><summary>Show all 51 topics</summary>
 <table><tr><th>You say, for example</th><th>Answer</th></tr>
 <tr><td><code>where is the fortress</code> · <code>where's the fortress</code> · <code>where is a nether fortress</code> · <code>where can i find a fortress</code> · <code>where is the nearest fortress</code></td><td>where a Nether fortress is, if one has been spotted</td></tr>
 <tr><td><code>where is the stronghold</code> · <code>where is the end portal</code> · <code>where's the end portal</code> · <code>where can i find the end portal</code></td><td>where the stronghold with the End portal is, if found</td></tr>
@@ -373,6 +381,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 <tr><td><code>where is it dangerous</code> · <code>what's dangerous</code> · <code>what is dangerous</code> · <code>any dangers</code> · <code>where should i be careful</code> · <code>where did someone die</code></td><td>where it's dangerous – places where creators died, and of what</td></tr>
 <tr><td><code>what do you know</code> · <code>what have you found out</code> · <code>what have you discovered</code> · <code>what do you guys know</code> · <code>tell me what you know</code></td><td>what the creators have found out together (ore spots, dangers, what grows where)</td></tr>
 <tr><td><code>who has</code> · <code>who's got</code> · <code>does anyone have</code> · <code>anyone have</code> · <code>anyone got</code> · <code>do you guys have</code></td><td>which creator has the item right now</td></tr>
+<tr><td><code>where is everyone</code> · <code>where's everyone</code> · <code>where is everybody</code> · <code>where are you all</code> · <code>where are you guys</code> · <code>where are all the creators</code></td><td>where everyone is right now – within minutes most are underground for stone and iron</td></tr>
 <tr><td><code>where are you</code> · <code>where r u</code> · <code>where are you right now</code> · <code>where you at</code></td><td>where he is: distance and direction from you, with height if underground</td></tr>
 <tr><td><code>why</code> · <code>what are you doing</code> · <code>what are you doing there</code> · <code>what are you waiting for</code> · <code>whats going on</code> · <code>what's going on</code></td><td>why he's doing what he's doing – with the reason from his rules (e.g. why he takes a detour)</td></tr>
 <tr><td><code>what's your plan</code> · <code>whats your plan</code> · <code>what are you planning</code> · <code>what's next</code> · <code>whats next</code> · <code>what are you up to</code></td><td>what he plans next (based on his gear level)</td></tr>

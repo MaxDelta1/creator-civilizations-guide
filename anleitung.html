@@ -269,28 +269,12 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.3.0</h3>
+<h3>Neu in 1.3.1</h3>
 <ul>
-  <li>Sag einem Creator „komm mit mir“. Er läuft mit dir, folgt dir durchs Netherportal und greift Monster an, die es auf dich abgesehen haben.</li>
-  <li>Er sorgt für sich selbst: Er isst unterwegs und besorgt sich etwas, wenn er nichts mehr hat.</li>
-  <li>„Warte hier“ und „komm her“ versteht er auch, und „geh nach Hause“ beendet den gemeinsamen Weg. Um Kleinigkeiten wie „hol mir Holz“ kannst du ihn weiter bitten.</li>
-  <li>Jeder Spieler kann einen Begleiter haben. Kann jemand nicht, sagt er dir warum, oder er nennt dir jemanden in der Nähe, der mitkommt.</li>
-  <li>Stirbt dein Begleiter, kommt er zu dir zurück. Nach einem Neustart geht es gemeinsam weiter, wenn er noch in der Nähe ist.</li>
-  <li>Such dir einen schönen Platz mit Wasser, Bäumen und Wiese und sag „lass uns hier ein Dorf gründen“. Den Namen suchst du aus.</li>
-  <li>Creator in der Nähe, die noch kein Zuhause haben, ziehen ein. Freunde verlassen für dich vielleicht sogar ihre alte Siedlung.</li>
-  <li>Haben die Creator schon selbst ein Lager aufgeschlagen? Frag sie dort. Solange es noch klein ist, machen sie dich zum Gründer, und das Lager wird dein Dorf.</li>
-  <li>Passt der Platz nicht, sagen sie dir, was fehlt und wo es besser geht: zum Wasser, zu Bäumen oder zu einem jungen Lager, das noch einen Gründer braucht.</li>
-  <li>Du bist Gründer und Ratgeber deines Dorfs, und es bleibt da, wo du es gegründet hast. Gefällt dir der Name nicht mehr, sag „nenn das Dorf ...“.</li>
-  <li>Dein neues Dorf beginnt mit einem Bauern und Baumeistern, damit oben etwas passiert, während die anderen nach Eisen graben.</li>
-  <li>Wer was macht, entscheidest du: „Du bist jetzt unser Bauer“, oder Baumeister, Bergmann oder Wache. Mit „Wer macht was?“ hörst du die Liste.</li>
-  <li>Wer eine Aufgabe bekommt, fängt gleich an. Bauern und Baumeister kommen dafür tagsüber aus der Mine hoch.</li>
-  <li>Die Wache geht nachts ihre Runden, solange sie Rüstung, eine Waffe und genug zu essen hat.</li>
-  <li>Auch wer eine Aufgabe hat, isst zuerst und bringt sich bei Gefahr in Sicherheit.</li>
-  <li>Jeden Morgen und wenn du zurückkommst, erfährst du, was gebaut wurde, wer eingezogen und wer gestorben ist und was dem Dorf fehlt.</li>
-  <li>Solange du online bist, fragt dich jeder, der einziehen möchte. Antworte mit „ja“ oder „nein“. Sagst du nichts, zieht er nach einem Spieltag ein.</li>
-  <li>Wer nachts unter Tage ist, gräbt weiter, statt sich bis zum Morgen einzugraben, nur weil oben in der Siedlung Arbeit wartet.</li>
-  <li>Auf dem Weg nach unten bleiben Creator nicht mehr vor einer Stufe stehen, die noch nicht ausgegraben ist.</li>
-  <li>Gibt es viel zu schmelzen, stellen sie gleich mehrere Öfen auf und haben ihre Eisenrüstung früher.</li>
+  <li>Bauern, Baumeister und Wachen werden nicht mehr losgeschickt, um Eisen für die Expedition eines anderen zu holen. Das machen zuerst Creator ohne Aufgabe.</li>
+  <li>Ein Baumeister ohne Haus kommt zum Bauen hoch, auch von tief unten aus der Mine, solange er es vor dem Abend schafft.</li>
+  <li>Steht sein Haus, besorgt er sich zuerst ein Schwert und etwas Rüstung und baut dann am Dorf weiter.</li>
+  <li>Wer später einzieht, bekommt ebenfalls eine Aufgabe, falls noch eine offen ist. Du liest davon im nächsten Morgenbericht.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -515,7 +499,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>alle</td><td>dein eigenes Dorf umbenennen (im Chat: „nenn das Dorf Eichenhain“)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>alle</td><td>in deinem eigenen Dorf eine Aufgabe verteilen (im Chat: „du bist jetzt unser Bauer“)</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>alle</td><td>jemanden in dein eigenes Dorf aufnehmen oder ihm absagen, wenn er einziehen möchte (im Chat reicht „ja“ oder „nein“)</td></tr>
-<tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>alle</td><td>Fernsicht (Probephase, auf diesem Server erst nach Freischaltung): du siehst den Creator live, auch weit weg — dein Körper bleibt stehen und ist ungeschützt. Nur im Überlebens-/Abenteuermodus, auf festem Boden, ohne Monster in der Nähe; Schaden oder ein nahes Monster beenden die Ansicht sofort, Esc ebenso. Braucht die aktuelle Mod im Client</td></tr>
+<tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>alle</td><td>Fernsicht: du siehst den Creator live, auch weit weg — dein Körper bleibt stehen und ist ungeschützt. Immer frei in deiner eigenen Welt, für dein Dorf und deinen Begleiter; bei fremden Siedlungen erst ab Ruf Gast. Nur im Überlebens-/Abenteuermodus, auf festem Boden, ohne Monster in der Nähe; Schaden oder ein nahes Monster beenden die Ansicht sofort, Esc ebenso. Braucht die aktuelle Mod im Client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>alle</td><td>Bauweise zeigen: stell dich zu einem Creator, der dich sieht, starte die Aufnahme und bau etwas (höchstens 16 Blöcke je Kante). Mit done wird daraus ein Bauplan — nur deine eigenen, noch stehenden Blöcke. Jeder Creator kann ihn danach bauen, mit eigenem Material: „bau mir &lt;Name&gt;“. Höchstens zehn Baupläne je Spieler</td></tr>
 <tr><td><code>/creator listen &lt;Creator&gt; | stop</code></td><td>alle</td><td>Mithören (Probephase, mit der Fernsicht freigeschaltet): du hörst den Creator und siehst oben Ort, Leben und was er gerade denkt — ohne Bild, auch wenn er im Nether oder End ist. Du spielst dabei normal weiter. Geht ein angesehener Creator durchs Portal, bietet die Meldung [mithören] an</td></tr>
 <tr><td><code>/creator menu</code></td><td>alle</td><td>Creator-Menü (mit Mod im Client): Jetzt (was gerade geht), Mein Dorf (wer macht was, was fehlt), Siedlungen (dein Ruf), Fehden (Revanche), Spielmodi (Turnier, Manhunt), Zuschauen (wer was tut) und Einstellungen. Was gerade nicht geht, steht grau mit Grund da. Eine Taste dafür legst du unter Steuerung → Creator Civilizations fest; jeder Knopf tut dasselbe wie der passende /creator-Befehl</td></tr>

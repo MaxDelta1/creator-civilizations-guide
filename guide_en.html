@@ -259,28 +259,12 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.3.0</h3>
+<h3>New in 1.3.1</h3>
 <ul>
-  <li>Say "come with me" to any creator. They walk with you, follow you through the Nether portal and attack monsters that go after you.</li>
-  <li>They look after themselves: they eat on the way and get food on their own when they run out.</li>
-  <li>"Wait here" and "come here" work too, and "go home" ends the trip together. You can still ask for small things like "get me some wood".</li>
-  <li>Each player can have one companion. If someone can't come, they tell you why or name someone nearby who can.</li>
-  <li>If your companion dies, they come back to you. After a restart you carry on together if they are still nearby.</li>
-  <li>Find a nice spot with water, trees and grass, and say "let's found a village here". You choose the name.</li>
-  <li>Creators nearby who have no home yet move in. Friends may even leave their old settlement for you.</li>
-  <li>Did the creators already set up a camp of their own? Ask there. As long as it is still small, they make you their founder, and the camp becomes your village.</li>
-  <li>If the spot doesn't work, they tell you what's missing and where to go instead: to water, to trees, or to a young camp that still needs a founder.</li>
-  <li>You are the founder and an advisor of your village, and it stays where you put it. Changed your mind about the name? Say "rename the village to ...".</li>
-  <li>Your new village starts with a farmer and builders, so something happens up top while the others dig for iron.</li>
-  <li>You decide who does what: "you are our farmer now", or builder, miner or guard. Ask "who does what?" to hear the list.</li>
-  <li>Whoever gets a job starts right away. Farmers and builders come up from the mine for it during the day.</li>
-  <li>Guards walk their rounds at night, as long as they have armour, a weapon and enough to eat.</li>
-  <li>Someone with a job still eats and stays out of danger first.</li>
-  <li>Every morning, and when you come back, you hear what was built, who moved in, who died and what the village is missing.</li>
-  <li>While you are online, anyone who wants to move in asks you first. Answer "yes" or "no". If you don't answer, they move in after one game day.</li>
-  <li>Creators who are underground at night keep mining instead of digging themselves in until morning because of work up in the settlement.</li>
-  <li>On their way down they no longer stop in front of a step that isn't dug out yet.</li>
-  <li>With a lot to smelt, they set up several furnaces at once and get their iron armour sooner.</li>
+  <li>Farmers, builders and guards are no longer sent off to fetch iron for someone else's expedition. Creators without a job help out first.</li>
+  <li>A builder without a house comes up to build it, even from deep down in the mine, as long as they can make it before evening.</li>
+  <li>Once their house stands, builders first get themselves a sword and some armour, then carry on building the village.</li>
+  <li>Anyone who moves in later gets a job too, if one is still open. You read about it in the next morning's report.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -504,7 +488,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>everyone</td><td>rename your own village (in chat: “rename the village to Oak Hollow”)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>everyone</td><td>hand out a job in your own village (in chat: “you are our farmer now”)</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>everyone</td><td>welcome someone who wants to move into your own village, or turn them away (in chat, “yes” or “no” is enough)</td></tr>
-<tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>everyone</td><td>remote view (trial phase, on this server only once enabled): watch a creator live, even far away — your body stays where it is and is unprotected. Survival/adventure only, on solid ground, no monsters nearby; damage or a nearby monster ends the view at once, as does Esc. Needs the current mod on your client</td></tr>
+<tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>everyone</td><td>remote view: watch a creator live, even far away — your body stays where it is and is unprotected. Always allowed in your own world, for your village and your companion; for other settlements you need guest standing first. Survival/adventure only, on solid ground, no monsters nearby; damage or a nearby monster ends the view at once, as does Esc. Needs the current mod on your client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>everyone</td><td>show a build: stand by a creator who can see you, start recording and build something (at most 16 blocks per side). done turns it into a blueprint — only your own blocks that are still standing. Every creator can then build it with their own material: "build me &lt;name&gt;". At most ten blueprints per player</td></tr>
 <tr><td><code>/creator listen &lt;Creator&gt; | stop</code></td><td>everyone</td><td>listen in (trial phase, enabled together with remote view): you hear the creator and see their location, health and what they are thinking at the top — no picture, even in the Nether or the End. You keep playing normally. When a watched creator goes through a portal, the message offers [listen in]</td></tr>
 <tr><td><code>/creator menu</code></td><td>everyone</td><td>creator menu (needs the mod on your client): Now (what you can do right now), My village (who does what, what is missing), Settlements (your standing), Feuds (rematch), Game modes (tournament, manhunt), Watch (who is doing what) and Settings. Anything unavailable is greyed out with the reason. Bind a key under Controls → Creator Civilizations; every button does the same as the matching /creator command</td></tr>

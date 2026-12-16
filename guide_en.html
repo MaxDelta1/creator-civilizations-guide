@@ -257,22 +257,18 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.2.1</h3>
+<h3>New in 1.2.2</h3>
 <ul>
-  <li>Playing alone? Just write in chat, without a creator's name. The creator you look at answers, otherwise the one you last talked to, otherwise the nearest, no matter how far away.</li>
-  <li>With other players on the server, look at a creator and write. Anything else stays a chat between players.</li>
-  <li>The question about downloading voices and music is now two lines with three buttons. "Details" shows the full list.</li>
-  <li>"Type go to start" is now the last line you see when you join, and the live page link only appears after the start.</li>
-  <li>The creator who welcomes you stays with you, answers your questions and says goodbye before leaving.</li>
-  <li>"Where is everyone?" now gets an answer. Most creators head underground for stone and iron within minutes.</li>
-  <li>A few creators now stay above ground and build their house before they go mining. In our test worlds about nine houses stood by the first evening, before it was one or two.</li>
-  <li>There is a new small house made entirely of wood, so a first home no longer needs a pile of stone.</li>
-  <li>The creators who build first go mining a little later, so they wear less armor on the first evening.</li>
-  <li>After felling a tree, creators take down the dirt pillar they climbed.</li>
-  <li>"Can you bring me some wood?" now really brings it to you, even if it is only part of the amount.</li>
-  <li>A short "hi" is answered in your language.</li>
-  <li>Creators no longer introduce themselves twice, repeat the same news or keep announcing that they are stuck.</li>
-  <li>Offers in chat now show who is making them, and the creator menu lists them too.</li>
+  <li>Creators now found settlements on their own and join existing ones. Until now this only happened when someone accepted their proposal with <code>/creator group accept</code>, which we never told you clearly. Sorry about that!</li>
+  <li>Creators who are enemies don't found a settlement together.</li>
+  <li>Prefer to decide yourself? Set <code>"civilization": {"autoFound": false, "autoJoin": false}</code> in <code>config/creatorcivilizations/server.json</code>.</li>
+  <li>Creators only lay out fields where it is light enough for crops to grow, no longer next to water in dark caves.</li>
+  <li>If someone can't get to a field, the whole settlement looks for another spot. Before, one creator after another tried to reach the same one.</li>
+  <li>Two creators now take on the long journey to the Nether and the dragon on their own, once they have the basics. Until now nobody set out unless a player asked for it in chat.</li>
+  <li>As soon as someone has reached the Nether, every settlement has its own expedition leader, as before.</li>
+  <li>To switch this off, start the server with <code>-Dcreatorcivilizations.feature.expeditionLeaders=0</code> and <code>-Dcreatorcivilizations.feature.leaderPerSettlement=false</code>.</li>
+  <li>When creators talk about their goals, the goal is now in quotation marks. Before, sentences like "I want We Need to Go Deeper" came out.</li>
+  <li>Both changes also apply to worlds you already play. The first settlements can appear within minutes after the update. Please back up your world first.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>

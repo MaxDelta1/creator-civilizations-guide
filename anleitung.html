@@ -59,7 +59,7 @@ und Stimmen sind erfunden bzw. synthetisch und niemandem nachgebildet; fragst du
   <li>Die Mod auf den <b>Server und auf jeden Spieler-Client</b> legen — eine Datei für beide Seiten (Einzelspieler: einfach im Spiel installieren).</li>
   <li>Dem Server beitreten oder die Einzelspielerwelt öffnen. <b>Einzelspieler:</b> als Besitzer der Welt schreibst du <code>go</code> auch ohne Cheats.</li>
   <li>Die Creator warten eingefroren im <b>Startkreis</b> am Spawn. Ein <b>Operator</b> schreibt <code>go</code> (oder <code>los</code>/<code>start</code>) allein in den Chat — dann ziehen sie los: Holz, Werkzeug, Essen, ein Unterschlupf vor der ersten Nacht.</li>
-  <li><b>Allein?</b> Schreib einfach in den Chat, ein Creator antwortet. Sind andere Spieler da, sieh einen Creator an oder setz seinen <b>Namen</b> an den Anfang oder ans Ende der Zeile (<i>„…, was hast du vor?“</i>) — mit Namen antwortet er immer. Stimmen ohne Zusatz-Mod, sobald Operator oder Weltbesitzer zustimmen (Hinweis im Chat; Lautstärke: <i>Optionen → Musik &amp; Geräusche → Erzähler/Stimme &amp; Creator</i>).</li>
+  <li><b>Allein?</b> Schreib einfach in den Chat, ein Creator antwortet. Sind andere Spieler da, sieh einen Creator an oder nenn seinen <b>Namen</b> (<i>„…, was hast du vor?“</i>) — dann antwortet er immer. Stimmen ohne Zusatz-Mod, sobald Operator oder Weltbesitzer zustimmen (Hinweis im Chat; Lautstärke: <i>Optionen → Musik &amp; Geräusche → Erzähler/Stimme &amp; Creator</i>).</li>
   <li><code>/creator menu</code> zeigt, was du gerade tun kannst; <code>/live</code> öffnet die Live-Seite mit Karte, <code>/creator situation</code> fasst die Lage der Welt zusammen, <code>/guide</code> verlinkt die ganze Anleitung.</li>
 </ol>
 <div class="tip"><b>Mitspielen:</b> die Mod in deinem Spiel installieren (dieselbe Datei wie auf dem Server), dann beitreten. Ansprechen zum Beispiel: <code>fernblick, was hast du vor?</code> – die Live-Seite (im Spiel: <code>/live</code>) zeigt, wer was macht.</div>
@@ -267,22 +267,18 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.2.1</h3>
+<h3>Neu in 1.2.2</h3>
 <ul>
-  <li>Spielst du allein? Schreib einfach in den Chat, ohne den Namen eines Creators. Es antwortet der Creator, den du ansiehst, sonst dein letzter Gesprächspartner, sonst der nächste, egal wie weit er weg ist.</li>
-  <li>Sind andere Spieler auf dem Server, sieh einen Creator an und schreib. Alles andere bleibt ein Gespräch unter Spielern.</li>
-  <li>Die Frage nach dem Download von Stimmen und Musik besteht jetzt aus zwei Zeilen mit drei Knöpfen. „Mehr dazu“ zeigt die ganze Liste.</li>
-  <li>Die Zeile „Schreib ‚go‘“ steht beim Betreten jetzt als letzte Zeile im Chat, und der Link zur Live-Seite kommt erst nach dem Start.</li>
-  <li>Der Creator, der dich begrüßt, bleibt bei dir, beantwortet deine Fragen und verabschiedet sich, bevor er geht.</li>
-  <li>Auf „Wo sind alle?“ gibt es jetzt eine Antwort. Die meisten Creator sind nach wenigen Minuten unter der Erde und holen Stein und Eisen.</li>
-  <li>Einige Creator bleiben jetzt oben und bauen ihr Haus, bevor sie in die Mine gehen. In unseren Testwelten standen am ersten Abend rund neun Häuser, vorher waren es ein bis zwei.</li>
-  <li>Neu ist ein kleines Haus ganz aus Holz. Für das erste Zuhause braucht es damit keinen Berg Stein mehr.</li>
-  <li>Wer zuerst baut, geht etwas später in die Mine und trägt am ersten Abend deshalb weniger Rüstung.</li>
-  <li>Nach dem Holzfällen bauen Creator die Erdsäule wieder ab, auf die sie geklettert sind.</li>
-  <li>„Kannst du mir Holz bringen?“ bringt es jetzt wirklich zu dir, auch wenn es nur ein Teil der Menge ist.</li>
-  <li>Auf ein kurzes „hi“ antworten sie in deiner Sprache.</li>
-  <li>Creator stellen sich nicht mehr doppelt vor, wiederholen nicht ständig dieselbe Neuigkeit und melden nicht dauernd, dass sie feststecken.</li>
-  <li>Bei Angeboten im Chat steht jetzt, von wem sie kommen, und das Creator-Menü zeigt sie auch.</li>
+  <li>Creator gründen jetzt von selbst Siedlungen und treten bestehenden bei. Bisher geschah das nur, wenn jemand ihren Vorschlag mit <code>/creator group accept</code> annahm, und das haben wir euch nie deutlich gesagt. Entschuldigung dafür!</li>
+  <li>Verfeindete Creator gründen keine Siedlung zusammen.</li>
+  <li>Du willst lieber selbst entscheiden? Setz in <code>config/creatorcivilizations/server.json</code> den Eintrag <code>"civilization": {"autoFound": false, "autoJoin": false}</code>.</li>
+  <li>Creator legen Felder nur noch dort an, wo es hell genug für Pflanzen ist, und nicht mehr am Wasser in dunklen Höhlen.</li>
+  <li>Kommt jemand nicht zu einem Feld, sucht die ganze Siedlung eine andere Stelle. Bisher versuchte es ein Creator nach dem anderen an derselben.</li>
+  <li>Zwei Creator machen sich jetzt von selbst auf die lange Reise in den Nether und zum Drachen, sobald sie das Nötigste haben. Bisher brach niemand auf, wenn kein Spieler im Chat darum bat.</li>
+  <li>Sobald jemand den Nether erreicht hat, bekommt wie bisher jede Siedlung einen eigenen Expeditionsführer.</li>
+  <li>Abschalten geht mit den Startoptionen <code>-Dcreatorcivilizations.feature.expeditionLeaders=0</code> und <code>-Dcreatorcivilizations.feature.leaderPerSettlement=false</code>.</li>
+  <li>Wenn Creator von ihren Zielen reden, steht das Ziel jetzt in Anführungszeichen. Vorher kamen Sätze heraus wie „ich will Wir müssen noch tiefer“.</li>
+  <li>Beides gilt auch für Welten, in denen du schon spielst. Die ersten Siedlungen können wenige Minuten nach dem Update entstehen. Mach vorher bitte eine Sicherung deiner Welt.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>

@@ -112,6 +112,8 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li><b>Defence nights</b>: on some nights (about every seventh, at the earliest two days after founding, only if a player is
       within 160 blocks) three monster waves attack a settlement. The leader announces it in the evening, the armed members
       gather in the centre. The result appears in chat and the chronicle in the morning.</li>
+  <li><b>Moving in</b>: once his house is finished, he brings his bed and his empty furnace inside and adds a chest. He never touches your
+      beds, furnaces or chests while doing so.</li>
   <li><b>Sleeping</b>: anyone with a house and their own bed lies down in it at night. Nearby monsters, a hit or being
       spoken to wake him; in the morning he gets up.</li>
   <li><b>Gifts</b>: toss a creator something useful for what he's doing (wood, stone, iron, coal, food) – he says thanks
@@ -150,7 +152,9 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
       days at the latest. Never want to be asked: <code>/creator war never</code> (undo with <code>/creator war allow</code>).
       Wars between two settlements only start once an operator approves them (<code>/creator war approve &lt;id&gt;</code>).</li>
   <li><b>Death</b>: the inventory drops like a player's; after 10 seconds he respawns at his own bed (otherwise at world spawn).
-      Relationships and memberships remain.</li>
+      Relationships and memberships remain. In a <b>Hardcore world</b> he only has one life, just like you: whoever dies doesn't come back.
+      You can change that in <code>config/creatorcivilizations/server.json</code> under <code>"npc": {"deathMode": …}</code>:
+      <code>"ALWAYS_RESPAWN"</code> = always comes back, <code>"PERMADEATH"</code> = one life in every world.</li>
   <li>Creators move like players: walking, climbing, mining – no teleporting, no free items.</li>
   <li>The <b>Tab key</b> shows all creators with their heads in the player list.</li>
 </ul>
@@ -259,22 +263,11 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.3.4</h3>
+<h3>New in 1.3.5</h3>
 <ul>
-  <li><b>Manhunt with everyone.</b> Until now only three creators joined a manhunt, no matter how many you named. Now everyone you name hunts you. Or go all in with <code>/creator manhunt start all</code>, also as a button in the creator menu. If you play alone, every creator in your world comes after you. With other players on the server, it's the creators near you. Thanks to the player who asked for it!</li>
-  <li><b>Hunters get going right away.</b> Many hunters gave up the moment your head start ended and went back to mining for a while. Now they come straight for you, and those who are deep in a mine climb out first.</li>
-  <li><b>They stay on your trail.</b> The hunters now learn your position every minute instead of every five. The bar at the top shows when. And they take a boat when there's water in the way. So keep moving!</li>
-  <li><b>Clearer question before the hunt.</b> It now lists only the creators who really join, and tells you who is busy or too far away.</li>
-  <li><b>Smarter miners.</b> Creators used to stop digging as soon as they had what they came for, even with diamonds right in front of them. Now they finish the vein, and pick up diamonds they pass on the way home. They also reuse each other's staircases and don't search the same empty cave twice.</li>
-  <li><b>Less wandering for food.</b> A creator who is full and still carries food no longer walks off to look for animals in an area that's already empty.</li>
-  <li><b>Bigger fields, better harvests.</b> Creators used to squeeze a few plants in next to the nearest puddle, or plant between beds and front doors where everyone trampled them. Now they look for enough space and bring their own water in a bucket. They also walk around a field instead of jumping down onto it.</li>
-  <li><b>Getting to the Nether.</b> Creators no longer give up on a lava lake they only saw the edge of, and dig down right above the lava instead of far away from it.</li>
-  <li><b>More buildings get finished.</b> After a night's sleep or a fight, creators forgot which part of the hill they still had to clear for a new building, and stood in front of it for hours. Now they pick up right where they left off. For tanneries they build the rest first and add the cauldrons one by one, instead of waiting for all the iron at once.</li>
-  <li><b>More creators get a house.</b> A single block of dirt outside the front door used to lock creators in while they were still building, so the roof never got finished. Now they dig a way out first, and they don't block a neighbor's door either. In the hills they also level a bit more ground instead of living without a house, and a flower meadow counts as a building site. And anyone who moves to a new settlement builds there, instead of putting up one house after another in the old place.</li>
-  <li><b>Animals stay in their pens.</b> Creators used to break through their own fence when it was in the way, and the animals walked out. Now they use the gate, mend holes before they bring in a new animal, and give up on one that's stuck instead of waiting beside it all day.</li>
-  <li><b>Brighter villages, less standing around.</b> Creators no longer spend half the day trying to reach a dark spot up in a tree. They note it for everyone and light the next one. They also only pick glow berries from vines that actually carry some.</li>
-  <li><b>Fewer things left half done.</b> Creators climb hanging vines all the way up instead of slipping off and falling. Armor made for someone else now reaches the village chest instead of being worn by whoever made it. If the furnace runs out of coal, they'll burn their boat rather than give up. And a meadow full of wildflowers no longer stops them from digging a shelter for the night.</li>
-  <li><b>English when in doubt.</b> Creators still talk to you in your own language. But when players with different languages stood together, half of the creators switched to German. Now they all speak English then. During siege nights, settlement leaders also use your language now. If you run a server and prefer the old mix, set <code>npc.language</code> to <code>"own"</code>.</li>
+  <li><b>Creators move into their houses.</b> Until now they often put their bed down outside, even right next to their finished house. Now the bed goes inside. Once the house is done, they also bring in their furnace and add a chest. Your own beds, furnaces and chests stay where they are. In worlds you've already played, old beds and furnaces stay outside, because the mod can't tell whose they are.</li>
+  <li><b>One life in Hardcore.</b> In Hardcore worlds, creators now have only one life, just like you. If they die, they're gone for good. This also applies to Hardcore worlds you already have. If you'd rather have them come back, set <code>"npc": {"deathMode": "ALWAYS_RESPAWN"}</code> in <code>config/creatorcivilizations/server.json</code>. With <code>/creator spawn &lt;name&gt;</code> you can bring back a single creator.</li>
+  <li><b>All commands at a click.</b> <code>/guide</code> now takes you straight to the online guide with every command, even if the live page isn't switched on on your server. Until now you ended up on the project page, where the list is missing. Thanks to the player who asked where to find them!</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>

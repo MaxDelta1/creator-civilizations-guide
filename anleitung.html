@@ -115,6 +115,8 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
   <li><b>Verteidigungsnächte</b>: in manchen Nächten (etwa jede siebte, frühestens zwei Tage nach der Gründung, nur wenn ein Spieler in
       160 Blöcken ist) greifen drei Monsterwellen eine Siedlung an. Der Anführer kündigt es am Abend an, die Bewaffneten
       sammeln sich in der Mitte. Ergebnis am Morgen in Chat und Chronik.</li>
+  <li><b>Einrichten</b>: steht das Haus, holt er sein Bett und seinen leeren Ofen von draußen herein und stellt eine Truhe dazu. Deine Betten,
+      Öfen und Truhen fasst er dabei nicht an.</li>
   <li><b>Schlafen</b>: wer ein Haus mit eigenem Bett hat, legt sich nachts hinein. Monster in der Nähe, ein Treffer oder
       Ansprechen wecken ihn; morgens steht er auf.</li>
   <li><b>Geschenke</b>: wirf einem Creator etwas Brauchbares für sein Vorhaben hin (Holz, Stein, Eisen, Kohle, Essen) – er
@@ -160,7 +162,9 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
       <code>/creator war allow</code>). Kriege zwischen zwei Siedlungen beginnen erst, wenn ein Operator sie genehmigt
       (<code>/creator war approve &lt;id&gt;</code>).</li>
   <li><b>Tod</b>: das Inventar fällt wie bei einem Spieler, nach 10 Sekunden erscheint er am eigenen Bett (sonst am Weltspawn).
-      Beziehungen und Mitgliedschaften bleiben.</li>
+      Beziehungen und Mitgliedschaften bleiben. In einer <b>Hardcore-Welt</b> hat er nur ein Leben, wie du: wer stirbt, kommt nicht zurück.
+      Umstellen lässt sich das in <code>config/creatorcivilizations/server.json</code> unter <code>"npc": {"deathMode": …}</code>:
+      <code>"ALWAYS_RESPAWN"</code> = immer wieder da, <code>"PERMADEATH"</code> = überall nur ein Leben.</li>
   <li>Creator bewegen sich wie Spieler: laufen, klettern, abbauen – kein Teleport, keine geschenkten Gegenstände.</li>
   <li><b>Tab-Taste</b> zeigt alle Creator mit Kopf in der Spielerliste.</li>
 </ul>
@@ -269,22 +273,11 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.3.4</h3>
+<h3>Neu in 1.3.5</h3>
 <ul>
-  <li><b>Manhunt mit allen.</b> Bisher machten höchstens drei Creator mit, egal wie viele du genannt hast. Jetzt jagen dich alle, die du nennst. Oder gleich alle auf einmal: <code>/creator manhunt start all</code>, auch als Knopf im Creator-Menü. Spielst du allein, kommen alle Creator deiner Welt. Sind andere Spieler auf dem Server, kommen die in deiner Nähe. Danke an den Spieler, der sich das gewünscht hat!</li>
-  <li><b>Die Jäger legen sofort los.</b> Viele gaben genau dann auf, wenn dein Vorsprung endete, und gingen erst wieder Stein abbauen. Jetzt kommen sie direkt, und wer tief in einer Mine steckt, klettert erst heraus.</li>
-  <li><b>Sie bleiben dir auf der Spur.</b> Die Jäger erfahren jetzt jede Minute, wo du bist, statt nur alle fünf. Die Leiste oben zeigt, wann. Und sie nehmen ein Boot, wenn Wasser im Weg ist. Also bleib in Bewegung!</li>
-  <li><b>Klarere Frage vor der Jagd.</b> Sie nennt nur noch die Creator, die wirklich mitmachen, und sagt dir, wer beschäftigt oder zu weit weg ist.</li>
-  <li><b>Klügere Bergleute.</b> Bisher hörten Creator auf zu graben, sobald sie genug hatten, auch wenn direkt vor ihnen noch Diamanten lagen. Jetzt bauen sie die Ader zu Ende ab und nehmen Diamanten mit, an denen sie auf dem Heimweg vorbeikommen. Außerdem benutzen sie gegenseitig ihre Treppen und suchen dieselbe leere Höhle nicht zweimal ab.</li>
-  <li><b>Weniger Umherirren für Essen.</b> Wer satt ist und noch Essen dabeihat, zieht nicht mehr los, um in einer leeren Gegend nach Tieren zu suchen.</li>
-  <li><b>Größere Felder, mehr Ernte.</b> Bisher quetschten Creator ein paar Pflanzen an die nächste Pfütze oder säten zwischen Betten und Haustüren, wo alle darüberliefen. Jetzt suchen sie sich genug Platz und bringen das Wasser im Eimer mit. Außerdem gehen sie um ein Feld herum, statt darauf hinunterzuspringen.</li>
-  <li><b>Auf dem Weg in den Nether.</b> Creator geben einen Lavasee nicht mehr auf, von dem sie erst den Rand gesehen haben, und graben direkt über der Lava statt weit daneben.</li>
-  <li><b>Mehr Gebäude werden fertig.</b> Nach einer Nacht oder einem Kampf wussten Creator nicht mehr, welchen Teil des Hügels sie für ein neues Gebäude noch abtragen mussten, und standen stundenlang davor. Jetzt machen sie da weiter, wo sie aufgehört haben. Bei Gerbereien bauen sie erst alles andere und setzen die Kessel nach und nach, statt auf das ganze Eisen zu warten.</li>
-  <li><b>Mehr Creator bekommen ein Haus.</b> Ein einziger Erdblock vor der Haustür reichte bisher, und der Creator saß beim Bauen im eigenen Haus fest. Das Dach wurde dann nie fertig. Jetzt gräbt er den Weg vor der Tür gleich mit frei und stellt auch den Nachbarn die Tür nicht zu. Am Hang ebnet er etwas mehr Boden ein, statt ganz ohne Haus zu leben, und auf einer Blumenwiese baut er jetzt auch. Und wer in ein neues Dorf zieht, baut auch dort, statt am alten Ort ein Haus nach dem anderen hinzustellen.</li>
-  <li><b>Tiere bleiben im Gehege.</b> Bisher brachen Creator durch ihren eigenen Zaun, wenn er im Weg war, und die Tiere liefen davon. Jetzt nehmen sie das Tor, flicken Löcher, bevor sie ein neues Tier holen, und geben eines auf, das festhängt, statt den ganzen Tag daneben zu warten.</li>
-  <li><b>Hellere Dörfer, weniger Herumstehen.</b> Creator versuchen nicht mehr den halben Tag, eine dunkle Stelle oben in einem Baum zu erreichen. Sie merken sie sich für alle und beleuchten die nächste. Leuchtbeeren pflücken sie nur noch von Ranken, an denen auch welche hängen.</li>
-  <li><b>Weniger halbe Sachen.</b> Creator klettern an hängenden Ranken bis ganz nach oben, statt abzurutschen und zu fallen. Rüstung, die jemand für einen anderen schmiedet, landet jetzt im Lager des Dorfes, statt dass er sie selbst anzieht. Geht am Ofen die Kohle aus, verbrennen sie lieber ihr Boot, als aufzugeben. Und eine Wiese voller Wildblumen hält sie nicht mehr davon ab, sich für die Nacht einen Unterschlupf zu graben.</li>
-  <li><b>Im Zweifel Englisch.</b> Creator sprechen weiter in deiner Sprache mit dir. Standen aber Spieler mit verschiedenen Sprachen zusammen, redete die Hälfte der Creator Deutsch und die andere Englisch. Jetzt sprechen dann alle Englisch. Auch in Belagerungsnächten richten sich die Anführer jetzt nach deiner Sprache. Wer auf seinem Server lieber die alte Mischung hat, setzt <code>npc.language</code> auf <code>"own"</code>.</li>
+  <li><b>Creator ziehen in ihre Häuser ein.</b> Bisher stellten sie ihr Bett oft draußen auf, sogar direkt neben dem fertigen Haus. Jetzt kommt es hinein. Steht das Haus, holen sie auch ihren Ofen herein und stellen eine Truhe dazu. Deine eigenen Betten, Öfen und Truhen bleiben, wo sie sind. In Welten, in denen du schon gespielt hast, bleiben alte Betten und Öfen draußen stehen, weil die Mod nicht weiß, wem sie gehören.</li>
+  <li><b>Nur ein Leben in Hardcore.</b> In Hardcore-Welten haben Creator jetzt nur noch ein Leben, genau wie du. Wer stirbt, kommt nicht zurück. Das gilt auch für Hardcore-Welten, die du schon hast. Sollen sie wiederkommen, setze <code>"npc": {"deathMode": "ALWAYS_RESPAWN"}</code> in <code>config/creatorcivilizations/server.json</code>. Mit <code>/creator spawn &lt;Name&gt;</code> holst du einen einzelnen Creator zurück.</li>
+  <li><b>Alle Befehle mit einem Klick.</b> <code>/guide</code> führt jetzt direkt zur Online-Anleitung mit allen Befehlen, auch wenn die Live-Seite auf deinem Server nicht eingeschaltet ist. Bisher kamst du auf die Projektseite, wo die Liste fehlt. Danke an den Spieler, der danach gefragt hat!</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>

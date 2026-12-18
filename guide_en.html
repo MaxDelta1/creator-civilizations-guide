@@ -60,7 +60,7 @@ personalities and voices are invented or synthetic and not modelled on anyone; a
   <li>Join the server, or open your singleplayer world. <b>Singleplayer:</b> as the world's owner you can type <code>go</code> without cheats.</li>
   <li>The creators wait frozen in the <b>start circle</b> at spawn. An <b>operator</b> types <code>go</code> (or <code>los</code>/<code>start</code>) alone in chat — then they set off: wood, tools, food, a shelter before the first night.</li>
   <li><b>Playing alone?</b> Just write in chat and a creator answers. With other players around, look at a creator or put their <b>name</b> at the start or end of your line (<i>"…, what are you up to?"</i>) — named, they always answer. Voices need no extra mod, once an operator or the world's owner agrees (prompt in chat; volume: <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i>).</li>
-  <li><code>/creator menu</code> shows what you can do right now; <code>/live</code> opens the live page with a map, <code>/creator situation</code> sums up the state of the world, <code>/guide</code> links the full guide.</li>
+  <li>Key <b>K</b> (or <code>/creator menu</code>) shows what you can do right now; <code>/live</code> opens the live page with a map, <code>/creator situation</code> sums up the state of the world, <code>/guide</code> links the full guide.</li>
 </ol>
 <div class="tip"><b>Joining:</b> install the mod in your game (the same file as on the server), then join. Talk like this, for example: <code>archvale, what are you up to?</code> – the live page (in game: <code>/live</code>) shows who is doing what.</div>
 <h3>More about the start</h3>
@@ -278,25 +278,38 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.4.0</h3>
+<h3>New in 1.4.1</h3>
 <ul>
-  <li><b>Villages live day and night.</b> Creators now use their village's chests: before they dig or chop for something, they look for it there first: stone, copper, wood, seeds, food or a piece of armor. What they don't need goes back in. In the evening they go home instead of wandering around. At night, guards walk their rounds, and the others work inside. Villages put up more torches. If a creator dies, they now always try to get their things back before they disappear, not just on an expedition. Monsters on the way can still stop them.</li>
-  <li><b>New villages and roads.</b> When a village is full and has enough food, a few villagers leave and found a daughter village nearby. Creators without a home now look for new land, too. Neighboring villages build a road to each other and light it with torches.</li>
-  <li><b>Palisades.</b> A bigger village protects itself with a fence of tree trunks, gates first. Your own buildings are left alone. In a village you founded, the creators ask you first. You can change your mind at any time with <code>/creator village wall yes</code> or <code>no</code>, or in the <code>/creator</code> menu.</li>
-  <li><b>Quarrels, raids and spies.</b> Villages can now fall out with each other over stolen food, or over hunting and logging too close to home. Then comes an ultimatum, and if nobody gives in, a raid:</li>
-  <li>There's always a warning about a minute ahead, and raids only happen by day. You can help defend the village.</li>
-  <li>If they get through, raiders take part of the stores, trample a few crops and let animals out. At most, they break a door, a window and a few torches. Walls, roofs and furniture stay, and the village repairs the rest itself.</li>
-  <li>Your own buildings and chests are off limits. A village you founded is only raided while you're online and nearby.</li>
-  <li>A village only sets out when its party outnumbers the defenders, and the party gathers before it marches. Badly hurt raiders pull back instead of fighting to the death, and nobody chases them.</li>
-  <li>After a raid, a village has at least ten days of peace.</li>
-  <li>At night, a spy may sneak over, steal a single item or open a gate. Guards can catch them.</li>
-  <li><b>Uprisings.</b> If a village goes hungry for too long or too many people die, the villagers get angry and demand a change. Put food in their chests and they'll calm down. Otherwise they elect a new leader, and the second time, some of them leave for good. In a village you founded, nobody votes you out. They just tell you what's wrong.</li>
-  <li>Creators say what they're actually doing instead of "busy", in chat and on the live page. The live page also shows what someone was doing when they died.</li>
-  <li>News of a find sounds like a person talking: "iron ore, about 80 blocks north of here" instead of coordinates. Wood and stone are no longer announced.</li>
-  <li>In the first ten minutes, stunts only go into the chronicle, not into the chat. An ordinary creator's death only shows in chat if you're nearby or it's your village. Expedition leaders are still announced.</li>
-  <li>Ultimatums, raids and wars say what really happened, without internal IDs. A raiding party that never arrived is no longer reported as "fought off".</li>
-  <li>More messages now arrive in your own language, even if the server is set to another one.</li>
-  <li>The tip about the live page now tells you to type <code>/live</code>, and only appears if the server has the page switched on.</li>
+  <li><b>Village festivals.</b> A village that fights off a raid now celebrates the next afternoon, unless it's going hungry. The chronicle, the speech and the invitation say what they're celebrating: fighting off a raid, winning the building contest, bringing home the dragon egg, or the village's rise. One creator builds a campfire next to the village center from their own supplies, on a fire-safe spot away from wood, paths and your buildings. Guests gather there, and later festivals meet at the same fire. A village that is well lit and guarded, or the one you founded, holds its festival at dusk instead of the afternoon. In chat, the builder says when the fire is lit, a few guests chat at the fire, and asking a creator about the festival tells you when and where it happens. A creator who has spare gunpowder and paper makes a few rockets at the end of the festival and sets one off. They never farm for it, and they always keep enough paper for a book.</li>
+  <li>If they died in a dark cave and only lack torches, they make torches first instead of giving up, and say so in chat.</li>
+  <li>A fight on the way no longer ends the trip: they pick it up again afterwards.</li>
+  <li>Being chased off the same spot several times in a row counts as one attempt, not three.</li>
+  <li>With a full pack, they drop a few blocks of junk to make room for their gear instead of leaving it behind.</li>
+  <li>If coal is missing for torches, they burn a log into charcoal in a furnace.</li>
+  <li>If a monster killed them and they have no weapon, they make a stone sword first instead of waiting, and say so in chat. With an empty pack after respawning, they fetch a weapon or the stone and wood for it from a nearby chest.</li>
+  <li><b>Starter kit.</b> Operators can give every creator stone tools, bread, torches and some wood with <code>/kit starter all</code>. Instead of <code>all</code>, <code>/kit</code> also takes a selector like <code>@e[type=creatorcivilizations:creator,distance=..30]</code>. Without a kit, creators still start with an empty inventory. If a player hands out the kit, the nearest creator thanks them by name, and the command answers in your language.</li>
+  <li>A creator who couldn't find a spot for a torch beside a road no longer keeps trying the same spot over and over. Before, this could keep a creator busy for a whole day.</li>
+  <li>A festival starts on the evening it was planned for, even if everyone slept through the night before. Before, a night skip pushed it back a full day.</li>
+  <li>The night is not skipped during an evening festival until the fireworks have gone off, if someone at the festival can make rockets (at most about 50 seconds longer).</li>
+  <li>A creator on the way to an evening festival no longer swings back and forth between two spots on a shore.</li>
+  <li>Creators standing on dry land no longer swim out for loot floating in deep water. At night this kept them going back and forth between the shore and the water for hours.</li>
+  <li>When a raid ends, raiders and defenders stop fighting each other right away instead of trading blows for another minute. Defenders who catch the raiders before they reach the village now count as a repelled raid.</li>
+  <li>A war between two villages now says why it started: the loot was never returned, or there was new trouble after the deadline.</li>
+  <li>A raid message names the loot (for example "14× cobblestone and 12× wheat"), or says the raiders got away with nothing.</li>
+  <li>The raid alarm waits until the big title has faded, and the boss bar shows who is coming and the time left.</li>
+  <li>If a village demands its loot back from your village, the message lists the items.</li>
+  <li>Night guards and overnight guests now say what they're doing, and guests name their host.</li>
+  <li>When a village grumbles, a different creator speaks each day and says what's wrong: food, beds, or safety.</li>
+  <li>Two thieves in one night make one morning report, not two.</li>
+  <li>A creator who has moved bed, chest and furnace into their house says so once. "My bed is set" now comes at most once a day.</li>
+  <li>Asking "how's the village?" also tells you about a recent raid, a quarrel with a neighbour (and what it was about), or what the villagers are demanding.</li>
+  <li>Activity names in status messages are short phrases now, so sentences built from them read correctly.</li>
+  <li><code>/guide</code> is mentioned when you ask a creator for help.</li>
+  <li>The creator menu is easier to find: it now opens with the <b>K</b> key (change it under Controls → Creator Civilizations). Until you have opened it once, a line with a clickable [open] appears when you join. Asking a creator "what can I do with you?" also shows it, and the creators mention the key when they hand out village jobs.</li>
+  <li>At festivals, the creators who set off rockets speak first, and at most three cheer, so the queue doesn't swallow the lines.</li>
+  <li>Names in a line no longer push the voice into the wrong language (a German creator saying an English village name stays German).</li>
+  <li>Spanish lines say "el asentamiento de X" instead of the German settlement name, in chat and in voice. War titles (ultimatum, war, duel, victory, peace) are in Spanish too.</li>
+  <li>Thank-you lines are spoken in a happy tone.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -490,7 +503,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 81 commands</summary>
+<details><summary>Show all 82 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -575,6 +588,7 @@ matches several, you get the normal error message.</p>
 <tr class=grp><th colspan=3>Equipment</th></tr>
 <tr><td><code>/kit [name]</code></td><td>operator</td><td>a kit for you (without a name: netherite armour); tab completion lists all kits</td></tr>
 <tr><td><code>/kit &lt;name&gt; &lt;target&gt;</code></td><td>operator</td><td>give a kit to a creator or player – equip both sides the same for arranged fights</td></tr>
+<tr><td><code>/kit starter all</code></td><td>operator</td><td>starter kit (stone tools, bread, torches, wood) for every creator; instead of “all” a selector like @e[type=creatorcivilizations:creator,distance=..30] works too. Without a kit, creators start with an empty inventory</td></tr>
 <tr><td><code>/give &lt;creator&gt; &lt;item&gt; [count]</code></td><td>operator</td><td>put an item into a creator's inventory (like for players)</td></tr>
 <tr class=grp><th colspan=3>Testing &amp; maintenance</th></tr>
 <tr><td><code>/creator siege start</code></td><td>operator</td><td>announce a defence night at the nearest settlement</td></tr>

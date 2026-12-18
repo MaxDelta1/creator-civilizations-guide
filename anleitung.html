@@ -88,9 +88,11 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
   <li>Ein funktionierendes Dorf braucht je Mitglied ein Bett, Vorrat für ein paar Tage, bewässerte Felder und mindestens drei Dorfbauwerke — die Bauern verteilen sich auf eigene Felder, ein Creator holt die Herde ins Gehege. Den Stand zeigt die Live-Seite.</li>
   <li>Bauen im Stil des Bioms — oder nach deinen eigenen <code>.nbt</code>-/<code>.schem</code>-Bauplänen</li>
   <li>Gemeinsames Lager, Handel, Geschenke, Nahrungshilfe zwischen Siedlungen — wirf einem Creator etwas Brauchbares hin, und eure Beziehung steigt</li>
+  <li><b>Tag und Nacht:</b> Creator ziehen in ihre Häuser ein, mit Bett, Ofen und Truhe, und gehen abends heim. Nachts drehen Wachen ihre Runden, die anderen arbeiten drinnen. Für Stein, Holz, Saat und Essen schauen sie zuerst in die Truhen des Dorfs</li>
   <li>Verteidigungsnächte gegen Monsterwellen — der Anführer kündigt sie am Abend an, die Bewaffneten sammeln sich in der Mitte</li>
   <li>Herausforderungen und Clan-Einladungen — auch für dich</li>
-  <li>Krieg nur mit deiner Zustimmung: Ablehnen ist folgenlos, <code>/creator war never</code> schaltet Kriegserklärungen an dich ganz ab</li>
+  <li><b>Dörfer mit Geschichte:</b> Nachbardörfer bauen Wege zueinander, gründen Tochterdörfer und schützen sich mit Palisaden. Sie können sich auch zerstreiten, Ultimaten stellen und einander überfallen, nachts schleichen Spione herüber. Vor jedem Überfall gibt es eine Warnung, und deine eigenen Bauten sind tabu. Hungert ein Dorf zu lange, begehren die Bewohner auf und wählen einen neuen Anführer</li>
+  <li>Krieg gegen dich nur mit deiner Zustimmung: Ablehnen ist folgenlos, <code>/creator war never</code> schaltet Kriegserklärungen an dich ganz ab</li>
 </ul>
 <h3>Im Einzelnen</h3>
 <ul>
@@ -133,7 +135,7 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
   <li><b>Tipps</b>: ab und zu erwähnt ein Creator in deiner Nähe, was du mit ihm machen kannst – was er gerade baut, dass er
       dir etwas bauen kann, wie du seiner Siedlung beitrittst. Höchstens alle fünf Minuten, und nichts, was du schon benutzt
       hast.</li>
-  <li><b>Wettrennen</b>: wer einen Fortschritt des Spiels als Erster in dieser Welt schafft (etwa die ersten Diamanten
+  <li><b>Wettrennen</b>: welcher Creator einen Fortschritt des Spiels als Erster schafft (etwa die ersten Diamanten
       oder die erste Eisenrüstung) oder als Erster eine neue Wirkung herausfindet (etwas an einem Tier benutzen), wird allen im Chat
       gemeldet und steht in der Chronik.</li>
   <li><b>Live-Seite</b>: unter live.html (im Spiel: <code>/live</code>) – im Spiel mit <code>/live</code> als anklickbarer Link, auch
@@ -159,8 +161,22 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
       Hast du ihnen etwas gestohlen, wollen sie es zurück: wirf es einem Mitglied zu, dann ist Frieden. Vorbei ist er mit
       „Frieden“ oder „ich gebe auf“ (oder <code>/creator war peace|surrender &lt;id&gt;</code>), wenn du den Server verlässt,
       spätestens nach 3 Spieltagen. Willst du nie gefragt werden: <code>/creator war never</code> (zurück mit
-      <code>/creator war allow</code>). Kriege zwischen zwei Siedlungen beginnen erst, wenn ein Operator sie genehmigt
-      (<code>/creator war approve &lt;id&gt;</code>).</li>
+      <code>/creator war allow</code>).</li>
+  <li><b>Alltag</b>: Creator schauen erst in den Truhen ihres Dorfs nach, bevor sie Stein, Holz, Saat oder Essen neu besorgen, und legen Überzähliges hinein. Abends gehen sie heim;
+      nachts drehen Wachen ihre Runden, die anderen arbeiten drinnen.</li>
+  <li><b>Wege und Tochterdörfer</b>: Benachbarte Dörfer bauen einen beleuchteten Weg zueinander. Ist ein Dorf voll und satt, ziehen ein paar
+      Bewohner los und gründen in der Nähe ein neues. Auch Creator ohne Zuhause suchen sich neues Land.</li>
+  <li><b>Palisade</b>: ab der Stufe Dorf baut eine Siedlung einen Zaun aus Baumstämmen um sich, die Tore zuerst, und lässt deine Bauten in
+      Ruhe. In deinem eigenen Dorf wirst du vorher gefragt (<code>/creator village wall yes|no</code>).</li>
+  <li><b>Streit und Überfälle</b>: Dörfer zerstreiten sich über gestohlenes Essen oder wenn jemand zu nah am anderen Dorf jagt und Holz fällt.
+      Auf ein Ultimatum kann ein Überfall folgen, immer bei Tag und mit etwa einer Minute Vorwarnung. Kommen die Räuber durch, nehmen sie einen Teil der Vorräte,
+      zertrampeln ein paar Pflanzen und lassen Tiere frei. Höchstens gehen eine Tür, ein Fenster und ein paar Fackeln kaputt; das repariert das Dorf
+      selbst. Deine Bauten und Truhen sind tabu, und dein eigenes Dorf wird nur überfallen, wenn du online und in der Nähe bist. Danach hat ein
+      Dorf 10 Spieltage Ruhe. Nachts schleicht sich manchmal ein <b>Spion</b> herüber. Abschalten: <code>"war": {"raids": false}</code> in
+      <code>server.json</code>.</li>
+  <li><b>Aufstand</b>: Hungert ein Dorf zu lange oder sterben zu viele, fordern die Bewohner, dass sich etwas ändert. Leg Essen in ihre Truhen,
+      und sie beruhigen sich. Sonst wählen sie nach drei Tagen einen neuen Anführer, und beim zweiten Mal gehen einige für immer. Dich als Gründer
+      wählt niemand ab. Abschalten: <code>"civilization": {"uprisings": false}</code>.</li>
   <li><b>Tod</b>: das Inventar fällt wie bei einem Spieler, nach 10 Sekunden erscheint er am eigenen Bett (sonst am Weltspawn).
       Beziehungen und Mitgliedschaften bleiben. In einer <b>Hardcore-Welt</b> hat er nur ein Leben, wie du: wer stirbt, kommt nicht zurück.
       Umstellen lässt sich das in <code>config/creatorcivilizations/server.json</code> unter <code>"npc": {"deathMode": …}</code>:
@@ -273,11 +289,25 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.3.5</h3>
+<h3>Neu in 1.4.0</h3>
 <ul>
-  <li><b>Creator ziehen in ihre Häuser ein.</b> Bisher stellten sie ihr Bett oft draußen auf, sogar direkt neben dem fertigen Haus. Jetzt kommt es hinein. Steht das Haus, holen sie auch ihren Ofen herein und stellen eine Truhe dazu. Deine eigenen Betten, Öfen und Truhen bleiben, wo sie sind. In Welten, in denen du schon gespielt hast, bleiben alte Betten und Öfen draußen stehen, weil die Mod nicht weiß, wem sie gehören.</li>
-  <li><b>Nur ein Leben in Hardcore.</b> In Hardcore-Welten haben Creator jetzt nur noch ein Leben, genau wie du. Wer stirbt, kommt nicht zurück. Das gilt auch für Hardcore-Welten, die du schon hast. Sollen sie wiederkommen, setze <code>"npc": {"deathMode": "ALWAYS_RESPAWN"}</code> in <code>config/creatorcivilizations/server.json</code>. Mit <code>/creator spawn &lt;Name&gt;</code> holst du einen einzelnen Creator zurück.</li>
-  <li><b>Alle Befehle mit einem Klick.</b> <code>/guide</code> führt jetzt direkt zur Online-Anleitung mit allen Befehlen, auch wenn die Live-Seite auf deinem Server nicht eingeschaltet ist. Bisher kamst du auf die Projektseite, wo die Liste fehlt. Danke an den Spieler, der danach gefragt hat!</li>
+  <li><b>Dörfer leben Tag und Nacht.</b> Creator nutzen jetzt die Truhen ihres Dorfs: Bevor sie etwas abbauen, schauen sie erst dort nach: Stein, Kupfer, Holz, Saat, Essen oder ein Rüstungsteil. Was sie nicht brauchen, legen sie wieder hinein. Abends gehen sie nach Hause, statt herumzulaufen. Nachts drehen Wachen ihre Runden, die anderen arbeiten drinnen. Dörfer stellen mehr Fackeln auf. Stirbt ein Creator, versucht er jetzt immer, seine Sachen zu holen, bevor sie verschwinden, nicht nur auf Expeditionen. Monster unterwegs können ihn trotzdem aufhalten.</li>
+  <li><b>Neue Dörfer und Wege.</b> Ist ein Dorf voll und satt, ziehen ein paar Bewohner los und gründen in der Nähe ein Tochterdorf. Auch Creator ohne Zuhause suchen sich jetzt neues Land. Benachbarte Dörfer bauen einen Weg zueinander und beleuchten ihn mit Fackeln.</li>
+  <li><b>Palisaden.</b> Ein größeres Dorf schützt sich mit einem Zaun aus Baumstämmen, die Tore zuerst. Deine eigenen Bauten bleiben unberührt. In einem Dorf, das du gegründet hast, fragen dich die Creator vorher. Mit <code>/creator village wall yes</code> oder <code>no</code> oder im Menü <code>/creator</code> kannst du es dir jederzeit anders überlegen.</li>
+  <li><b>Streit, Überfälle und Spione.</b> Dörfer können sich jetzt zerstreiten: über gestohlenes Essen oder weil jemand zu nah am anderen Dorf jagt und Holz fällt. Dann kommt ein Ultimatum, und wenn niemand nachgibt, ein Überfall:</li>
+  <li>Es gibt immer etwa eine Minute vorher eine Warnung, und Überfälle kommen nur bei Tag. Du kannst das Dorf mit verteidigen.</li>
+  <li>Kommen sie durch, nehmen die Räuber einen Teil der Vorräte, zertrampeln ein paar Pflanzen und lassen Tiere frei. Höchstens gehen eine Tür, ein Fenster und ein paar Fackeln kaputt. Wände, Dächer und Möbel bleiben, den Rest repariert das Dorf selbst.</li>
+  <li>Deine eigenen Bauten und Truhen sind tabu. Ein Dorf, das du gegründet hast, wird nur überfallen, wenn du online und in der Nähe bist.</li>
+  <li>Ein Dorf zieht nur los, wenn sein Trupp in der Überzahl ist, und der Trupp sammelt sich vor dem Abmarsch. Schwer verletzte Räuber ziehen sich zurück, statt bis zum Tod zu kämpfen, und niemand verfolgt sie.</li>
+  <li>Nach einem Überfall hat ein Dorf mindestens zehn Tage Ruhe.</li>
+  <li>Nachts schleicht sich manchmal ein Spion herüber, stiehlt eine einzige Sache oder öffnet ein Gatter. Wachen können ihn erwischen.</li>
+  <li><b>Aufstände.</b> Hungert ein Dorf zu lange oder sterben zu viele, werden die Bewohner wütend und fordern, dass sich etwas ändert. Leg Essen in ihre Truhen, und sie beruhigen sich. Sonst wählen sie einen neuen Anführer, und beim zweiten Mal gehen einige für immer. In einem Dorf, das du gegründet hast, wählt dich niemand ab. Sie sagen dir nur, was fehlt.</li>
+  <li>Creator sagen, was sie gerade wirklich tun, statt „beschäftigt“, im Chat und auf der Live-Seite. Die Live-Seite zeigt auch, wobei jemand gestorben ist.</li>
+  <li>Fundmeldungen klingen wie gesprochen: „Eisenerz, etwa 80 Blöcke nördlich von hier“ statt Koordinaten. Holz und Stein werden nicht mehr ausgerufen.</li>
+  <li>In den ersten zehn Minuten landen Kunststücke nur in der Chronik, nicht im Chat. Der Tod eines gewöhnlichen Creators steht nur im Chat, wenn du in der Nähe bist oder es dein Dorf ist. Expeditionsführer werden weiter gemeldet.</li>
+  <li>Ultimaten, Überfälle und Kriege sagen, was wirklich passiert ist, ohne interne Kennungen. Ein Trupp, der nie ankam, gilt nicht mehr als „abgewehrt“.</li>
+  <li>Mehr Meldungen kommen jetzt in deiner Sprache, auch wenn der Server auf eine andere eingestellt ist.</li>
+  <li>Der Hinweis auf die Live-Seite sagt jetzt, dass du <code>/live</code> tippen kannst, und kommt nur, wenn der Server die Seite eingeschaltet hat.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -472,7 +502,7 @@ Clan. Nicht bestanden: −5, neuer Versuch nach einem halben Spieltag. Challenge
 In allen Befehlen mit Spieler oder Creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) reicht der <b>Name</b> (auch ohne Umlaute, „feldhueter“) oder ein <b>eindeutiger Anfang</b> („fern“); passt der Anfang
 auf mehrere, kommt die normale Fehlermeldung.</p>
-<details><summary>Alle 80 Befehle zeigen</summary>
+<details><summary>Alle 81 Befehle zeigen</summary>
 <table><tr><th>Befehl</th><th>Wer darf</th><th>Wofür</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>Operator oder start.ownerUuids</td><td>Creator im Startkreis loslaufen lassen</td></tr>
@@ -501,6 +531,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator village found [Name]</code></td><td>alle</td><td>hier mit den Creatorn in der Nähe ein eigenes Dorf gründen (im Chat: „lass uns hier ein Dorf gründen“)</td></tr>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>alle</td><td>dein eigenes Dorf umbenennen (im Chat: „nenn das Dorf Eichenhain“)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>alle</td><td>in deinem eigenen Dorf eine Aufgabe verteilen (im Chat: „du bist jetzt unser Bauer“)</td></tr>
+<tr><td><code>/creator village wall yes | no</code></td><td>alle</td><td>Palisade um dein eigenes Dorf: erlauben oder verbieten, jederzeit änderbar</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>alle</td><td>jemanden in dein eigenes Dorf aufnehmen oder ihm absagen, wenn er einziehen möchte (im Chat reicht „ja“ oder „nein“)</td></tr>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>alle</td><td>Fernsicht: du siehst den Creator live, auch weit weg — dein Körper bleibt stehen und ist ungeschützt. Immer frei in deiner eigenen Welt, für dein Dorf und deinen Begleiter; bei fremden Siedlungen erst ab Ruf Gast. Nur im Überlebens-/Abenteuermodus, auf festem Boden, ohne Monster in der Nähe; Schaden oder ein nahes Monster beenden die Ansicht sofort, Esc ebenso. Braucht die aktuelle Mod im Client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>alle</td><td>Bauweise zeigen: stell dich zu einem Creator, der dich sieht, starte die Aufnahme und bau etwas (höchstens 16 Blöcke je Kante). Mit done wird daraus ein Bauplan — nur deine eigenen, noch stehenden Blöcke. Jeder Creator kann ihn danach bauen, mit eigenem Material: „bau mir &lt;Name&gt;“. Höchstens zehn Baupläne je Spieler</td></tr>

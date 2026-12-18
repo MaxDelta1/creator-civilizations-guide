@@ -88,9 +88,11 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li>A working village needs a bed per member, food for a few days, watered fields and at least three village buildings — farmers spread out to fields of their own, one creator brings the herd into the pen. The live page shows how far they are.</li>
   <li>Builds in the style of the local biome — or your own <code>.nbt</code> / <code>.schem</code> blueprints</li>
   <li>Shared storage, trading, gifts, food aid between settlements — toss a creator something useful and your relationship improves</li>
+  <li><b>Day and night:</b> Creators move into their houses with bed, furnace and chest, and go home in the evening. At night guards walk their rounds while the others work inside. For stone, wood, seeds and food they check the village chests first</li>
   <li>Defence nights against monster waves — the leader announces them in the evening, the armed members gather in the centre</li>
   <li>Challenges and clan invites — for you, too</li>
-  <li>War only with your consent: declining has no consequences, <code>/creator war never</code> turns war declarations to you off for good</li>
+  <li><b>Villages with a story:</b> Neighboring villages build roads to each other, found daughter villages and protect themselves with palisades. They can also fall out, send ultimatums and raid each other, and at night spies sneak over. There's a warning before every raid, and your own buildings are off limits. If a village goes hungry for too long, its people rise up and elect a new leader</li>
+  <li>War against you only with your consent: declining has no consequences, <code>/creator war never</code> turns war declarations to you off for good</li>
 </ul>
 <h3>In detail</h3>
 <ul>
@@ -127,7 +129,7 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li><b>Cushions</b>: if you put cushions in a settlement, creators with nothing to do sit on them for half a minute during the day.</li>
   <li><b>Tips</b>: now and then a creator near you mentions what you can do with him – what he's building, that he can build
       something for you, how to join his settlement. At most every five minutes, and nothing you've already used.</li>
-  <li><b>Races</b>: whoever is first in this world to get a game advancement (say the first diamonds or the first iron armour)
+  <li><b>Races</b>: which creator is first to get a game advancement (say the first diamonds or the first iron armour)
       or first to discover a new effect (using something on an animal) is announced to everyone in chat and goes into the chronicle.</li>
   <li><b>Live page</b>: at live.html (in game: <code>/live</code>) – in game a clickable link with <code>/live</code>, also when
       you join – you see what every creator is doing, his settlement, health and advancements, the settlements with their
@@ -150,7 +152,20 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
       neutral players. If you stole from them, they want it back: throw it to a member and there is peace. It ends with “peace” or
       “I give up” (or <code>/creator war peace|surrender &lt;id&gt;</code>), when you leave the server, or after 3 game
       days at the latest. Never want to be asked: <code>/creator war never</code> (undo with <code>/creator war allow</code>).
-      Wars between two settlements only start once an operator approves them (<code>/creator war approve &lt;id&gt;</code>).</li>
+  <li><b>Everyday life</b>: creators look in their village's chests before they gather stone, wood, seeds or food from scratch, and put spare items in. In the evening they
+      go home; at night guards walk their rounds while the others work inside.</li>
+  <li><b>Roads and daughter villages</b>: neighboring villages build a lit road to each other. When a village is full and has enough food, a few
+      villagers leave and found a new one nearby. Creators without a home look for new land, too.</li>
+  <li><b>Palisade</b>: from the village tier on, a settlement builds a fence of tree trunks around itself, gates first, and leaves your buildings
+      alone. In your own village they ask you first (<code>/creator village wall yes|no</code>).</li>
+  <li><b>Quarrels and raids</b>: villages fall out over stolen food, or when someone hunts and logs too close to the other village. An ultimatum can
+      lead to a raid, always by day and with about a minute's warning. If they get through, raiders take part of the stores, trample a few crops and let animals out. At
+      most, a door, a window and a few torches break, and the village repairs them itself. Your buildings and chests are off limits, and your own
+      village is only raided while you're online and nearby. Afterwards a village has 10 game days of peace. At night, a <b>spy</b>
+      sometimes sneaks over. To turn it off: <code>"war": {"raids": false}</code> in <code>server.json</code>.</li>
+  <li><b>Uprisings</b>: if a village goes hungry for too long or too many people die, the villagers demand a change. Put food in their chests and
+      they'll calm down. Otherwise they elect a new leader after three days, and the second time, some of them leave for good. Nobody votes you out
+      of a village you founded. To turn it off: <code>"civilization": {"uprisings": false}</code>.</li>
   <li><b>Death</b>: the inventory drops like a player's; after 10 seconds he respawns at his own bed (otherwise at world spawn).
       Relationships and memberships remain. In a <b>Hardcore world</b> he only has one life, just like you: whoever dies doesn't come back.
       You can change that in <code>config/creatorcivilizations/server.json</code> under <code>"npc": {"deathMode": …}</code>:
@@ -263,11 +278,25 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.3.5</h3>
+<h3>New in 1.4.0</h3>
 <ul>
-  <li><b>Creators move into their houses.</b> Until now they often put their bed down outside, even right next to their finished house. Now the bed goes inside. Once the house is done, they also bring in their furnace and add a chest. Your own beds, furnaces and chests stay where they are. In worlds you've already played, old beds and furnaces stay outside, because the mod can't tell whose they are.</li>
-  <li><b>One life in Hardcore.</b> In Hardcore worlds, creators now have only one life, just like you. If they die, they're gone for good. This also applies to Hardcore worlds you already have. If you'd rather have them come back, set <code>"npc": {"deathMode": "ALWAYS_RESPAWN"}</code> in <code>config/creatorcivilizations/server.json</code>. With <code>/creator spawn &lt;name&gt;</code> you can bring back a single creator.</li>
-  <li><b>All commands at a click.</b> <code>/guide</code> now takes you straight to the online guide with every command, even if the live page isn't switched on on your server. Until now you ended up on the project page, where the list is missing. Thanks to the player who asked where to find them!</li>
+  <li><b>Villages live day and night.</b> Creators now use their village's chests: before they dig or chop for something, they look for it there first: stone, copper, wood, seeds, food or a piece of armor. What they don't need goes back in. In the evening they go home instead of wandering around. At night, guards walk their rounds, and the others work inside. Villages put up more torches. If a creator dies, they now always try to get their things back before they disappear, not just on an expedition. Monsters on the way can still stop them.</li>
+  <li><b>New villages and roads.</b> When a village is full and has enough food, a few villagers leave and found a daughter village nearby. Creators without a home now look for new land, too. Neighboring villages build a road to each other and light it with torches.</li>
+  <li><b>Palisades.</b> A bigger village protects itself with a fence of tree trunks, gates first. Your own buildings are left alone. In a village you founded, the creators ask you first. You can change your mind at any time with <code>/creator village wall yes</code> or <code>no</code>, or in the <code>/creator</code> menu.</li>
+  <li><b>Quarrels, raids and spies.</b> Villages can now fall out with each other over stolen food, or over hunting and logging too close to home. Then comes an ultimatum, and if nobody gives in, a raid:</li>
+  <li>There's always a warning about a minute ahead, and raids only happen by day. You can help defend the village.</li>
+  <li>If they get through, raiders take part of the stores, trample a few crops and let animals out. At most, they break a door, a window and a few torches. Walls, roofs and furniture stay, and the village repairs the rest itself.</li>
+  <li>Your own buildings and chests are off limits. A village you founded is only raided while you're online and nearby.</li>
+  <li>A village only sets out when its party outnumbers the defenders, and the party gathers before it marches. Badly hurt raiders pull back instead of fighting to the death, and nobody chases them.</li>
+  <li>After a raid, a village has at least ten days of peace.</li>
+  <li>At night, a spy may sneak over, steal a single item or open a gate. Guards can catch them.</li>
+  <li><b>Uprisings.</b> If a village goes hungry for too long or too many people die, the villagers get angry and demand a change. Put food in their chests and they'll calm down. Otherwise they elect a new leader, and the second time, some of them leave for good. In a village you founded, nobody votes you out. They just tell you what's wrong.</li>
+  <li>Creators say what they're actually doing instead of "busy", in chat and on the live page. The live page also shows what someone was doing when they died.</li>
+  <li>News of a find sounds like a person talking: "iron ore, about 80 blocks north of here" instead of coordinates. Wood and stone are no longer announced.</li>
+  <li>In the first ten minutes, stunts only go into the chronicle, not into the chat. An ordinary creator's death only shows in chat if you're nearby or it's your village. Expedition leaders are still announced.</li>
+  <li>Ultimatums, raids and wars say what really happened, without internal IDs. A raiding party that never arrived is no longer reported as "fought off".</li>
+  <li>More messages now arrive in your own language, even if the server is set to another one.</li>
+  <li>The tip about the live page now tells you to type <code>/live</code>, and only appears if the server has the page switched on.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -461,7 +490,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 80 commands</summary>
+<details><summary>Show all 81 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -490,6 +519,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator village found [Name]</code></td><td>everyone</td><td>found your own village here with the creators nearby (in chat: “let's found a village here”)</td></tr>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>everyone</td><td>rename your own village (in chat: “rename the village to Oak Hollow”)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>everyone</td><td>hand out a job in your own village (in chat: “you are our farmer now”)</td></tr>
+<tr><td><code>/creator village wall yes | no</code></td><td>everyone</td><td>palisade around your own village: allow or forbid it, change it at any time</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>everyone</td><td>welcome someone who wants to move into your own village, or turn them away (in chat, “yes” or “no” is enough)</td></tr>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>everyone</td><td>remote view: watch a creator live, even far away — your body stays where it is and is unprotected. Always allowed in your own world, for your village and your companion; for other settlements you need guest standing first. Survival/adventure only, on solid ground, no monsters nearby; damage or a nearby monster ends the view at once, as does Esc. Needs the current mod on your client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>everyone</td><td>show a build: stand by a creator who can see you, start recording and build something (at most 16 blocks per side). done turns it into a blueprint — only your own blocks that are still standing. Every creator can then build it with their own material: "build me &lt;name&gt;". At most ten blueprints per player</td></tr>

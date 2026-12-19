@@ -282,27 +282,12 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.4.2</h3>
+<h3>New in 1.4.3</h3>
 <ul>
-  <li><b>No Mercy (opt-in, per player).</b> Several players asked for creators that don't hold back. You can now choose that for yourself with <code>/creator war nomercy on</code> or in the creator menu (K → Game modes). It only applies to you, only with pvp on, and operators can turn it off for the server (<code>war.noMercy</code>). <code>/creator war nomercy off</code> takes it back at any time. Players who don't choose it play exactly as before.</li>
-  <li><b>Raids without mercy.</b> Raiders take everything they can carry (up to nine stacks), also from your own chests in your village, never from other players' chests (spies don't either), and wounded raiders don't break off. The raid alarm says so.</li>
-  <li><b>War without asking.</b> A war declared on you starts by itself after the 50-second raid warning instead of asking you first. If you switch No Mercy off during the warning, you get the normal question with the full deadline.</li>
-  <li><b>Greed.</b> If you carry something valuable outside the villages (diamond, netherite, enchanted or rare gear) and a group of armed creators is clearly stronger than you, they attack. The smallest group that can win comes, the others stay out of it. They stand their ground instead of retreating one by one. If you fall, that group may take your things, nobody else. After that you get five minutes of peace. Fighting back is never counted as an attack on them, even for a short while after the hunt. Villages, duels, events, keepInventory and Peaceful difficulty keep you safe.</li>
-  <li><b>Ambush.</b> While you look away, the greedy group sneaks up crouched at sneaking speed, like a player would. Once you see them, they stand up and charge. Mining is loud: they hear you break blocks up to 16 blocks away, through walls.</li>
-  <li><b>Wars end properly.</b> Most wars used to fizzle out with "raid over" and no winner. Now a raid decides the war: if it succeeds, the attackers win; if the village fights it off, the attackers lose and pay tribute. If a whole in-game day passes without a raid, the stronger side calls for a champions' duel. The winner's title stays on screen instead of being replaced by "Peace", and each pair of villages remembers who won how often.</li>
-  <li>After <code>/creator manhunt stop</code> and a new start, the hunters really wait out your head start. Before, the old hunt kept going and they attacked right away.</li>
-  <li>Hunters near your last known position plan all the way to you, so they find the door into your hut instead of standing at the back wall.</li>
-  <li>They also take down a fresh pillar in Manhunt, tournaments and flag raids, not just in fights and wars.</li>
-  <li>If you take a portal, they follow. With three or more hunters, one waits at the portal for you to come back.</li>
-  <li>A hunter stuck at a wall says something that fits the hunt instead of "How do I get out of here?".</li>
-  <li><b>Look into a creator's inventory.</b> <code>/creator inv [name]</code> shows a creator's inventory, armour and both hands, view only. Without a name it shows the creator you are spectating. Works in spectator or creative mode, or as operator.</li>
-  <li><b>Village spacing.</b> New villages now keep at least 96 blocks from existing ones (was 48), so settlements no longer sit on top of each other. Server owners can change this with <code>civilization.villageSpacing</code> in <code>server.json</code> (applies when creators settle, to the scout, and to daughter villages); 0 brings back the old spacing.</li>
-  <li>New voice pack: about 24,000 lines that were added since the last pack in October (festivals, raids, wars, village life and more) are now spoken in each creator's own voice instead of the simpler built-in voice. Older mod versions pick up the new pack too. Spanish keeps the existing voices.</li>
-  <li>Voices carry the mood of the moment: the raid alarm sounds scared, a caught spy and grumbling villagers sound angry, a new leader and the victory speech sound happy. This also works for the simpler built-in voice.</li>
-  <li>When a creator talks about their own village and the voice pack has no line with that village's name, they say "our settlement" in their own voice. The chat still shows the name.</li>
-  <li>Each line is spoken in one language. Names with umlauts (like Feldhüter) no longer switch an English line to a German voice.</li>
-  <li>Event tasks (manhunt, tournament, flag raid, building contest, festival) end when the event ends.</li>
-  <li>If you switch No Mercy off during a raid, your chests are protected again right away.</li>
+  <li><b>Creator menu opens from chat.</b> The <b>[open]</b> link in the welcome chat now opens the creator menu. Before, only the K key or typing <code>/creator menu</code> worked.</li>
+  <li><b>Menu tabs are no longer covered.</b> Minecraft's tutorial hints in the top right corner used to hide the tabs of the creator menu. The tabs now sit below them.</li>
+  <li><b>Creators are easier to understand in a second language.</b> German creators speaking English were often hard to make out. In our speech recognition test, 94 % of the words are now understood instead of 28 %. German and Spanish improved too. Creators speaking their own language and the voice pack are unchanged.</li>
+  <li><b>Creators talk about their own experiences in the first person</b>, for example "I burned to death in the Lush Caves" instead of "Stollenwirt burned to death (Lush Caves)".</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>

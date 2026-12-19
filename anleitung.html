@@ -292,27 +292,12 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.4.2</h3>
+<h3>Neu in 1.4.3</h3>
 <ul>
-  <li><b>Keine Gnade (freiwillig, je Spieler).</b> Mehrere Spieler wollten Creator, die sich nicht zurückhalten. Das kannst du jetzt für dich selbst wählen, mit <code>/creator war nomercy on</code> oder im Creator-Menü (K → Spielmodi). Es gilt nur für dich, nur mit pvp an, und Operatoren können es für den Server abschalten (<code>war.noMercy</code>). <code>/creator war nomercy off</code> nimmt es jederzeit zurück. Wer es nicht wählt, spielt genau wie bisher.</li>
-  <li><b>Überfälle ohne Gnade.</b> Räuber nehmen alles mit, was sie tragen können (bis zu neun Stapel), auch aus deinen eigenen Truhen in deinem Dorf, nie aus den Truhen anderer Spieler (Spione auch nicht), und verletzte Räuber brechen nicht ab. Der Überfall-Alarm sagt es an.</li>
-  <li><b>Krieg ohne Nachfrage.</b> Ein Krieg gegen dich beginnt nach der 50-Sekunden-Warnung von selbst, statt dich vorher zu fragen. Schaltest du Keine Gnade während der Warnung ab, bekommst du die normale Frage mit voller Frist.</li>
-  <li><b>Gier.</b> Trägst du außerhalb der Dörfer etwas Wertvolles (Diamant, Netherit, verzauberte oder seltene Ausrüstung) und ist eine Gruppe bewaffneter Creator klar stärker als du, greift sie an. Es kommt die kleinste Gruppe, die gewinnen kann, die anderen halten sich raus. Sie halten die Stellung, statt einzeln abzuziehen. Fällst du, darf nur diese Gruppe deine Sachen nehmen. Danach hast du fünf Minuten Ruhe. Wehrst du dich, zählt das nie als Angriff auf sie, auch kurz nach der Jagd nicht. Dörfer, Duelle, Ereignisse, keepInventory und Friedlich schützen dich.</li>
-  <li><b>Hinterhalt.</b> Solange du wegschaust, schleicht sich die gierige Gruppe geduckt im Schleichtempo an, wie ein Spieler. Siehst du sie, stehen sie auf und stürmen los. Abbauen ist laut: Sie hören dich Blöcke abbauen, bis 16 Blöcke weit und durch Wände.</li>
-  <li><b>Kriege enden richtig.</b> Die meisten Kriege verliefen früher mit „Überfall vorbei“ ohne Sieger im Sand. Jetzt entscheidet ein Überfall den Krieg: Gelingt er, gewinnen die Angreifer; wehrt das Dorf ihn ab, verlieren sie und zahlen Tribut. Vergeht ein ganzer Spieltag ohne Überfall, ruft die stärkere Seite zum Duell der Besten. Der Titel des Siegers bleibt auf dem Bildschirm, statt von „Frieden“ ersetzt zu werden, und jedes Dorfpaar merkt sich, wer wie oft gewonnen hat.</li>
-  <li>Nach <code>/creator manhunt stop</code> und neuem Start warten die Jäger deinen Vorsprung wirklich ab. Vorher lief die alte Jagd weiter und sie griffen sofort an.</li>
-  <li>Jäger nahe deiner letzten bekannten Position planen bis zu dir hin und finden so die Tür in deine Hütte, statt an der Rückwand zu stehen.</li>
-  <li>Auch bei Manhunt, Turnier und Flaggenraub reißen sie eine frisch gebaute Säule ein, nicht nur in Kämpfen und Kriegen.</li>
-  <li>Nimmst du ein Portal, folgen sie dir. Ab drei Jägern wartet einer am Portal, bis du zurückkommst.</li>
-  <li>Ein Jäger, der an einer Wand festhängt, sagt etwas Passendes zur Jagd statt „Wie komme ich hier raus?“.</li>
-  <li><b>Ins Inventar eines Creators schauen.</b> <code>/creator inv [Name]</code> zeigt Inventar, Rüstung und beide Hände eines Creators, nur zum Ansehen. Ohne Namen zeigt es den Creator, den du gerade beobachtest. Geht im Zuschauer- oder Kreativmodus oder als Operator.</li>
-  <li><b>Dorfabstand.</b> Neue Dörfer halten jetzt mindestens 96 Blöcke Abstand zu bestehenden (vorher 48), Siedlungen kleben nicht mehr aufeinander. Serverbetreiber stellen das mit <code>civilization.villageSpacing</code> in <code>server.json</code> ein (gilt beim Sesshaftwerden, für den Kundschafter und für Tochterdörfer); 0 stellt den alten Abstand wieder her.</li>
-  <li>Neues Stimmenpaket: rund 24.000 Zeilen, die seit dem letzten Paket im Oktober dazukamen (Feste, Überfälle, Kriege, Dorfleben und mehr), sprechen die Creator jetzt mit ihrer eigenen Stimme statt mit der einfachen eingebauten. Ältere Mod-Versionen holen sich das neue Paket ebenfalls. Spanisch behält die bisherigen Stimmen.</li>
-  <li>Stimmen tragen die Stimmung des Moments: Der Überfall-Alarm klingt ängstlich, ein ertappter Spion und murrende Dorfbewohner klingen wütend, ein neuer Anführer und die Siegesrede klingen fröhlich. Das gilt auch für die einfache eingebaute Stimme.</li>
-  <li>Spricht ein Creator über sein eigenes Dorf und das Stimmenpaket hat keine Zeile mit diesem Dorfnamen, sagt er „unsere Siedlung“ mit seiner eigenen Stimme. Im Chat steht weiter der Name.</li>
-  <li>Jede Zeile wird in einer Sprache gesprochen. Namen mit Umlaut (wie Feldhüter) schalten eine englische Zeile nicht mehr auf eine deutsche Stimme um.</li>
-  <li>Ereignis-Aufgaben (Manhunt, Turnier, Flaggenraub, Bauwettbewerb, Fest) enden mit dem Ereignis.</li>
-  <li>Schaltest du Keine Gnade während eines Überfalls ab, sind deine Truhen sofort wieder geschützt.</li>
+  <li><b>Creator-Menü öffnet sich aus dem Chat.</b> Der Link <b>[öffnen]</b> im Begrüßungschat öffnet jetzt das Creator-Menü. Bisher ging das nur mit der Taste K oder getipptem <code>/creator menu</code>.</li>
+  <li><b>Menü-Reiter werden nicht mehr verdeckt.</b> Die Tutorial-Hinweise von Minecraft rechts oben lagen über den Reitern des Creator-Menüs. Die Reiter sitzen jetzt darunter.</li>
+  <li><b>Creator sind in einer Fremdsprache besser zu verstehen.</b> Deutsche Creator waren auf Englisch oft kaum zu verstehen. In unserem Test mit Spracherkennung werden jetzt 94 % der Wörter erkannt statt 28 %. Auch Deutsch und Spanisch sind besser geworden. Creator in ihrer eigenen Sprache und das Stimmenpaket sind unverändert.</li>
+  <li><b>Creator erzählen eigene Erlebnisse in der Ich-Form</b>, zum Beispiel „ich verbrannte“ statt „Stollenwirt verbrannte“.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>

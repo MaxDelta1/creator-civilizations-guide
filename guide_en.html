@@ -161,11 +161,15 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li><b>Quarrels and raids</b>: villages fall out over stolen food, or when someone hunts and logs too close to the other village. An ultimatum can
       lead to a raid, always by day and with about a minute's warning. If they get through, raiders take part of the stores, trample a few crops and let animals out. At
       most, a door, a window and a few torches break, and the village repairs them itself. Your buildings and chests are off limits, and your own
-      village is only raided while you're online and nearby. Afterwards a village has 10 game days of peace. At night, a <b>spy</b>
-      sometimes sneaks over. To turn it off: <code>"war": {"raids": false}</code> in <code>server.json</code>.</li>
+      village is only raided while you're online and nearby. Afterwards a village has 10 game days of peace. The raid decides the war: if it succeeds, the attackers win; if it is repelled, the defenders win and the attackers pay tribute. If no raid happens for a whole game day, the stronger side calls for a champions' duel, and the winner gets tribute. At night, a <b>spy</b>
+      sometimes sneaks over. To turn it off: <code>"war": {"raids": false}</code> in <code>server.json</code>. Want it harder? With <b>No Mercy</b>
+      (<code>/creator war nomercy on</code> or in the menu, key K) raiders take everything in your village, your chests included, and don't
+      back off when wounded. War declarations against you then start after a 50-second warning, without asking you. If you carry valuables (diamond, netherite, enchanted or rare gear) outside villages and a group of armed creators is clearly stronger than you, they attack (sneaking up crouched while you look away; they hear you mining 16 blocks away, even through walls) and take your gear if you fall; afterwards you get five minutes of peace. It applies only to you, only with pvp on, and the alarm says so.</li>
   <li><b>Uprisings</b>: if a village goes hungry for too long or too many people die, the villagers demand a change. Put food in their chests and
       they'll calm down. Otherwise they elect a new leader after three days, and the second time, some of them leave for good. Nobody votes you out
       of a village you founded. To turn it off: <code>"civilization": {"uprisings": false}</code>.</li>
+  <li><b>Distance between villages</b>: new settlements keep at least 48 blocks from existing ones (scouts 64, daughter villages 96 to 192). For more room
+      between villages: <code>"civilization": {"villageSpacing": 128}</code> in <code>server.json</code>; values below the default have no effect.</li>
   <li><b>Death</b>: the inventory drops like a player's; after 10 seconds he respawns at his own bed (otherwise at world spawn).
       Relationships and memberships remain. In a <b>Hardcore world</b> he only has one life, just like you: whoever dies doesn't come back.
       You can change that in <code>config/creatorcivilizations/server.json</code> under <code>"npc": {"deathMode": …}</code>:
@@ -278,38 +282,27 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.4.1</h3>
+<h3>New in 1.4.2</h3>
 <ul>
-  <li><b>Village festivals.</b> A village that fights off a raid now celebrates the next afternoon, unless it's going hungry. The chronicle, the speech and the invitation say what they're celebrating: fighting off a raid, winning the building contest, bringing home the dragon egg, or the village's rise. One creator builds a campfire next to the village center from their own supplies, on a fire-safe spot away from wood, paths and your buildings. Guests gather there, and later festivals meet at the same fire. A village that is well lit and guarded, or the one you founded, holds its festival at dusk instead of the afternoon. In chat, the builder says when the fire is lit, a few guests chat at the fire, and asking a creator about the festival tells you when and where it happens. A creator who has spare gunpowder and paper makes a few rockets at the end of the festival and sets one off. They never farm for it, and they always keep enough paper for a book.</li>
-  <li>If they died in a dark cave and only lack torches, they make torches first instead of giving up, and say so in chat.</li>
-  <li>A fight on the way no longer ends the trip: they pick it up again afterwards.</li>
-  <li>Being chased off the same spot several times in a row counts as one attempt, not three.</li>
-  <li>With a full pack, they drop a few blocks of junk to make room for their gear instead of leaving it behind.</li>
-  <li>If coal is missing for torches, they burn a log into charcoal in a furnace.</li>
-  <li>If a monster killed them and they have no weapon, they make a stone sword first instead of waiting, and say so in chat. With an empty pack after respawning, they fetch a weapon or the stone and wood for it from a nearby chest.</li>
-  <li><b>Starter kit.</b> Operators can give every creator stone tools, bread, torches and some wood with <code>/kit starter all</code>. Instead of <code>all</code>, <code>/kit</code> also takes a selector like <code>@e[type=creatorcivilizations:creator,distance=..30]</code>. Without a kit, creators still start with an empty inventory. If a player hands out the kit, the nearest creator thanks them by name, and the command answers in your language.</li>
-  <li>A creator who couldn't find a spot for a torch beside a road no longer keeps trying the same spot over and over. Before, this could keep a creator busy for a whole day.</li>
-  <li>A festival starts on the evening it was planned for, even if everyone slept through the night before. Before, a night skip pushed it back a full day.</li>
-  <li>The night is not skipped during an evening festival until the fireworks have gone off, if someone at the festival can make rockets (at most about 50 seconds longer).</li>
-  <li>A creator on the way to an evening festival no longer swings back and forth between two spots on a shore.</li>
-  <li>Creators standing on dry land no longer swim out for loot floating in deep water. At night this kept them going back and forth between the shore and the water for hours.</li>
-  <li>When a raid ends, raiders and defenders stop fighting each other right away instead of trading blows for another minute. Defenders who catch the raiders before they reach the village now count as a repelled raid.</li>
-  <li>A war between two villages now says why it started: the loot was never returned, or there was new trouble after the deadline.</li>
-  <li>A raid message names the loot (for example "14× cobblestone and 12× wheat"), or says the raiders got away with nothing.</li>
-  <li>The raid alarm waits until the big title has faded, and the boss bar shows who is coming and the time left.</li>
-  <li>If a village demands its loot back from your village, the message lists the items.</li>
-  <li>Night guards and overnight guests now say what they're doing, and guests name their host.</li>
-  <li>When a village grumbles, a different creator speaks each day and says what's wrong: food, beds, or safety.</li>
-  <li>Two thieves in one night make one morning report, not two.</li>
-  <li>A creator who has moved bed, chest and furnace into their house says so once. "My bed is set" now comes at most once a day.</li>
-  <li>Asking "how's the village?" also tells you about a recent raid, a quarrel with a neighbour (and what it was about), or what the villagers are demanding.</li>
-  <li>Activity names in status messages are short phrases now, so sentences built from them read correctly.</li>
-  <li><code>/guide</code> is mentioned when you ask a creator for help.</li>
-  <li>The creator menu is easier to find: it now opens with the <b>K</b> key (change it under Controls → Creator Civilizations). Until you have opened it once, a line with a clickable [open] appears when you join. Asking a creator "what can I do with you?" also shows it, and the creators mention the key when they hand out village jobs.</li>
-  <li>At festivals, the creators who set off rockets speak first, and at most three cheer, so the queue doesn't swallow the lines.</li>
-  <li>Names in a line no longer push the voice into the wrong language (a German creator saying an English village name stays German).</li>
-  <li>Spanish lines say "el asentamiento de X" instead of the German settlement name, in chat and in voice. War titles (ultimatum, war, duel, victory, peace) are in Spanish too.</li>
-  <li>Thank-you lines are spoken in a happy tone.</li>
+  <li><b>No Mercy (opt-in, per player).</b> Several players asked for creators that don't hold back. You can now choose that for yourself with <code>/creator war nomercy on</code> or in the creator menu (K → Game modes). It only applies to you, only with pvp on, and operators can turn it off for the server (<code>war.noMercy</code>). <code>/creator war nomercy off</code> takes it back at any time. Players who don't choose it play exactly as before.</li>
+  <li><b>Raids without mercy.</b> Raiders take everything they can carry (up to nine stacks), also from your own chests in your village, never from other players' chests (spies don't either), and wounded raiders don't break off. The raid alarm says so.</li>
+  <li><b>War without asking.</b> A war declared on you starts by itself after the 50-second raid warning instead of asking you first. If you switch No Mercy off during the warning, you get the normal question with the full deadline.</li>
+  <li><b>Greed.</b> If you carry something valuable outside the villages (diamond, netherite, enchanted or rare gear) and a group of armed creators is clearly stronger than you, they attack. The smallest group that can win comes, the others stay out of it. They stand their ground instead of retreating one by one. If you fall, that group may take your things, nobody else. After that you get five minutes of peace. Fighting back is never counted as an attack on them, even for a short while after the hunt. Villages, duels, events, keepInventory and Peaceful difficulty keep you safe.</li>
+  <li><b>Ambush.</b> While you look away, the greedy group sneaks up crouched at sneaking speed, like a player would. Once you see them, they stand up and charge. Mining is loud: they hear you break blocks up to 16 blocks away, through walls.</li>
+  <li><b>Wars end properly.</b> Most wars used to fizzle out with "raid over" and no winner. Now a raid decides the war: if it succeeds, the attackers win; if the village fights it off, the attackers lose and pay tribute. If a whole in-game day passes without a raid, the stronger side calls for a champions' duel. The winner's title stays on screen instead of being replaced by "Peace", and each pair of villages remembers who won how often.</li>
+  <li>After <code>/creator manhunt stop</code> and a new start, the hunters really wait out your head start. Before, the old hunt kept going and they attacked right away.</li>
+  <li>Hunters near your last known position plan all the way to you, so they find the door into your hut instead of standing at the back wall.</li>
+  <li>They also take down a fresh pillar in Manhunt, tournaments and flag raids, not just in fights and wars.</li>
+  <li>If you take a portal, they follow. With three or more hunters, one waits at the portal for you to come back.</li>
+  <li>A hunter stuck at a wall says something that fits the hunt instead of "How do I get out of here?".</li>
+  <li><b>Look into a creator's inventory.</b> <code>/creator inv [name]</code> shows a creator's inventory, armour and both hands, view only. Without a name it shows the creator you are spectating. Works in spectator or creative mode, or as operator.</li>
+  <li><b>Village spacing.</b> New villages now keep at least 96 blocks from existing ones (was 48), so settlements no longer sit on top of each other. Server owners can change this with <code>civilization.villageSpacing</code> in <code>server.json</code> (applies when creators settle, to the scout, and to daughter villages); 0 brings back the old spacing.</li>
+  <li>New voice pack: about 24,000 lines that were added since the last pack in October (festivals, raids, wars, village life and more) are now spoken in each creator's own voice instead of the simpler built-in voice. Older mod versions pick up the new pack too. Spanish keeps the existing voices.</li>
+  <li>Voices carry the mood of the moment: the raid alarm sounds scared, a caught spy and grumbling villagers sound angry, a new leader and the victory speech sound happy. This also works for the simpler built-in voice.</li>
+  <li>When a creator talks about their own village and the voice pack has no line with that village's name, they say "our settlement" in their own voice. The chat still shows the name.</li>
+  <li>Each line is spoken in one language. Names with umlauts (like Feldhüter) no longer switch an English line to a German voice.</li>
+  <li>Event tasks (manhunt, tournament, flag raid, building contest, festival) end when the event ends.</li>
+  <li>If you switch No Mercy off during a raid, your chests are protected again right away.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -503,7 +496,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 82 commands</summary>
+<details><summary>Show all 84 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -514,6 +507,7 @@ matches several, you get the normal error message.</p>
 <tr class=grp><th colspan=3>Overview</th></tr>
 <tr><td><code>/creator list</code></td><td>everyone</td><td>all creators with language, how many are in the world</td></tr>
 <tr><td><code>/creator info &lt;creator&gt;</code></td><td>everyone</td><td>language, categories, roles, skills; in the world: position, health, hunger, task, whether he's asleep, stuck or ready to shoot</td></tr>
+<tr><td><code>/creator inv [creator]</code></td><td>spectator / creative / operator</td><td>view a creator's inventory (view only): 36 slots, armour, both hands; without a name, the creator you are spectating</td></tr>
 <tr><td><code>/creator situation</code></td><td>everyone</td><td>the situation in a few lines: way to the Ender Dragon, expedition leaders and what they carry, settlements and what they lack, last night, deaths</td></tr>
 <tr><td><code>/creator news [count]</code></td><td>everyone</td><td>server chronicle (default 10, at most 50 entries)</td></tr>
 <tr><td><code>/creator buildings</code></td><td>everyone</td><td>which buildings creators can build (types with styles, custom blueprints) and how to order them</td></tr>
@@ -542,7 +536,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator board on|off</code></td><td>everyone</td><td>dragon race board: the sidebar shows the five expedition leaders furthest along the road to the dragon (stage L1 Nether … L13); when one reaches a new stage, a bar at the top shows who and what for 10 seconds. off hides it for you</td></tr>
 <tr><td><code>/creator tournament start &lt;Namen…&gt;</code></td><td>everyone</td><td>tournament: 2–8 creators near you fight knockout rounds with their own gear. Every fight ends before anyone drops below 2 hearts — nobody dies, nobody loses anything. Injured creators and expedition leaders on a mission decline. The winner goes into the chronicle. Put "me" in the list of names to fight yourself (survival mode) — your fights also end before 2 hearts</td></tr>
 <tr><td><code>/creator tournament bet &lt;Kämpfer&gt;</code></td><td>everyone</td><td>bet on a tournament fighter before the first fight starts: then throw emeralds to the bookmaker (a creator at the arena who isn't fighting) — that's your stake. At most 16 emeralds per tournament. If your fighter wins, he pays stake × odds from his own emeralds; if he hasn't enough, pro rata. If the tournament is cancelled, you get your stake back. Instead of the command you can also say or type "5 on Hofmann" while at the tournament. Betting is on by default; the operator turns it off with features.tournamentBets=false in server.json</td></tr>
-<tr><td><code>/creator manhunt start &lt;Jäger…|all&gt; [fresh] [short]</code></td><td>everyone</td><td>manhunt: creators near you hunt you – as many as you name, or all of them at once with all (if you play alone, they come from your whole world); you try to reach the End (short: find a stronghold; after the creators' first dragon win: defeat the dragon). 60 s head start, then the hunters learn your position every minute (the bar at the top counts down); fresh = everyone starts empty-handed, your inventory is held and returned, guaranteed. You only agree after reading the risk</td></tr>
+<tr><td><code>/creator manhunt start &lt;Jäger…|all&gt; [fresh] [short]</code></td><td>everyone</td><td>manhunt: creators near you hunt you – as many as you name, or all of them at once with all (if you play alone, they come from your whole world); you try to reach the End (short: find a stronghold; after the creators' first dragon win: defeat the dragon). 60 s head start, then the hunters learn your position every minute (the bar at the top counts down); if you take a portal they follow, and with three or more hunters one waits at the portal for you to come back; fresh = everyone starts empty-handed, your inventory is held and returned, guaranteed. You only agree after reading the risk</td></tr>
 <tr><td><code>/creator manhunt accept|decline &lt;id&gt; · /creator manhunt stop</code></td><td>everyone</td><td>accept or decline the consent question (the buttons do the same); stop ends a running hunt without a result</td></tr>
 <tr><td><code>/creator newbie</code></td><td>everyone</td><td>discover everything again like a newcomer: the creators offer everything again as if you'd never used it (standing, feuds and requests stay)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>everyone</td><td>quiet mode: the creators stop offering you things on their own; answers to your questions stay</td></tr>
@@ -576,6 +570,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator war</code></td><td>everyone</td><td>your setting, open war declarations to you and wars against you</td></tr>
 <tr><td><code>/creator war never</code></td><td>everyone (for themselves)</td><td>no war declarations to you, ever — open ones are withdrawn; saved permanently</td></tr>
 <tr><td><code>/creator war allow</code></td><td>everyone (for themselves)</td><td>allow war declarations again (default)</td></tr>
+<tr><td><code>/creator war nomercy on|off</code></td><td>everyone (for themselves)</td><td>No Mercy for your village: raids take everything, your chests included, and wounded raiders don't back off; wars against you start after a 50 s warning without asking; outside villages, stronger groups attack you for your valuables. Only with pvp on; also in the menu (key K, modes)</td></tr>
 <tr><td><code>/creator war list</code></td><td>everyone</td><td>running and offered wars</td></tr>
 <tr><td><code>/creator war accept &lt;id&gt;</code></td><td>challenged player</td><td>accept a war — the settlement defends itself against you</td></tr>
 <tr><td><code>/creator war decline &lt;id&gt;</code></td><td>challenged player</td><td>decline — no consequences</td></tr>

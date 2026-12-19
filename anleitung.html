@@ -172,11 +172,14 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
       Auf ein Ultimatum kann ein Überfall folgen, immer bei Tag und mit etwa einer Minute Vorwarnung. Kommen die Räuber durch, nehmen sie einen Teil der Vorräte,
       zertrampeln ein paar Pflanzen und lassen Tiere frei. Höchstens gehen eine Tür, ein Fenster und ein paar Fackeln kaputt; das repariert das Dorf
       selbst. Deine Bauten und Truhen sind tabu, und dein eigenes Dorf wird nur überfallen, wenn du online und in der Nähe bist. Danach hat ein
-      Dorf 10 Spieltage Ruhe. Nachts schleicht sich manchmal ein <b>Spion</b> herüber. Abschalten: <code>"war": {"raids": false}</code> in
-      <code>server.json</code>.</li>
+      Dorf 10 Spieltage Ruhe. Der Überfall entscheidet den Krieg: Gelingt er, gewinnen die Angreifer; wird er abgewehrt, gewinnen die Verteidiger, und die Angreifer zahlen Tribut. Kommt einen Spieltag lang kein Überfall zustande, fordert die stärkere Seite ein Champion-Duell, und der Sieger bekommt Tribut. Nachts schleicht sich manchmal ein <b>Spion</b> herüber. Abschalten: <code>"war": {"raids": false}</code> in
+      <code>server.json</code>. Willst du es härter: Mit <b>Keine Gnade</b> (<code>/creator war nomercy on</code> oder im Menü, Taste K) nehmen Räuber
+      in deinem Dorf alles mit, auch aus deinen Truhen, und ziehen verwundet nicht ab. Kriegserklärungen an dich beginnen dann nach 50 Sekunden Vorwarnung, ohne dass du gefragt wirst. Trägst du außerhalb der Dörfer Wertvolles (Diamant, Netherit, Verzaubertes, Seltenes) und ist ein Trupp bewaffneter Creator klar stärker als du, greift er dich an (schaust du weg, schleicht er sich geduckt heran; Abbaulärm hören sie 16 Blöcke weit, auch hinter Wänden) und nimmt deine Sachen, wenn du fällst; danach hast du fünf Minuten Ruhe. Das gilt nur für dich, nur bei pvp an, und der Alarm sagt es an.</li>
   <li><b>Aufstand</b>: Hungert ein Dorf zu lange oder sterben zu viele, fordern die Bewohner, dass sich etwas ändert. Leg Essen in ihre Truhen,
       und sie beruhigen sich. Sonst wählen sie nach drei Tagen einen neuen Anführer, und beim zweiten Mal gehen einige für immer. Dich als Gründer
       wählt niemand ab. Abschalten: <code>"civilization": {"uprisings": false}</code>.</li>
+  <li><b>Abstand der Dörfer</b>: neue Siedlungen halten mindestens 48 Blöcke Abstand zu bestehenden (Kundschafter 64, Tochterdörfer 96 bis 192).
+      Mehr Platz zwischen den Dörfern: <code>"civilization": {"villageSpacing": 128}</code> in <code>server.json</code>; kleinere Werte als der Standard gelten nicht.</li>
   <li><b>Tod</b>: das Inventar fällt wie bei einem Spieler, nach 10 Sekunden erscheint er am eigenen Bett (sonst am Weltspawn).
       Beziehungen und Mitgliedschaften bleiben. In einer <b>Hardcore-Welt</b> hat er nur ein Leben, wie du: wer stirbt, kommt nicht zurück.
       Umstellen lässt sich das in <code>config/creatorcivilizations/server.json</code> unter <code>"npc": {"deathMode": …}</code>:
@@ -289,38 +292,27 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.4.1</h3>
+<h3>Neu in 1.4.2</h3>
 <ul>
-  <li><b>Dorffeste.</b> Ein Dorf, das einen Überfall abwehrt, feiert am nächsten Nachmittag, außer es hungert. Chronik, Rede und Einladung nennen den Anlass: abgewehrter Überfall, gewonnener Bauwettbewerb, heimgebrachtes Drachenei oder der Aufstieg des Dorfs. Ein Creator baut aus eigenen Vorräten ein Lagerfeuer neben der Dorfmitte, auf einer feuerfesten Stelle fern von Holz, Wegen und deinen Bauten. Dort versammeln sich die Gäste, und spätere Feste treffen sich am selben Feuer. Ein gut beleuchtetes und bewachtes Dorf, oder dein eigenes, feiert in der Abenddämmerung statt am Nachmittag. Im Chat sagt der Erbauer, wann das Feuer brennt, ein paar Gäste plaudern am Feuer, und auf die Frage nach dem Fest erfährst du, wann und wo es stattfindet. Wer übriges Schwarzpulver und Papier hat, baut zum Schluss ein paar Raketen und zündet eine. Dafür wird nie extra gefarmt, und Papier für ein Buch bleibt immer übrig.</li>
-  <li>Starben sie in einer dunklen Höhle und fehlen nur Fackeln, machen sie erst Fackeln, statt aufzugeben, und sagen das im Chat.</li>
-  <li>Ein Kampf unterwegs beendet den Gang nicht mehr: Danach geht es weiter.</li>
-  <li>Wer mehrmals hintereinander von derselben Stelle vertrieben wird, verbraucht dafür nur einen Versuch, nicht drei.</li>
-  <li>Mit vollem Gepäck legen sie ein paar Blöcke Ballast ab, um Platz für ihre Ausrüstung zu machen, statt sie liegen zu lassen.</li>
-  <li>Fehlt Kohle für Fackeln, brennen sie im Ofen einen Stamm zu Holzkohle.</li>
-  <li>Hat ein Monster sie getötet und sie haben keine Waffe mehr, machen sie sich zuerst ein Steinschwert, statt zu warten, und sagen das im Chat. Mit leerem Gepäck nach dem Respawn holen sie eine Waffe oder Stein und Holz dafür aus einer nahen Truhe.</li>
-  <li><b>Startausrüstung.</b> Operatoren können allen Creatorn mit <code>/kit starter all</code> Steinwerkzeug, Brot, Fackeln und etwas Holz geben. Statt <code>all</code> nimmt <code>/kit</code> auch einen Selektor wie <code>@e[type=creatorcivilizations:creator,distance=..30]</code>. Ohne Kit starten Creator weiter mit leerem Inventar. Verteilt ein Spieler das Kit, bedankt sich der nächste Creator mit Namen, und der Befehl antwortet in deiner Sprache.</li>
-  <li>Ein Creator, der neben einem Weg keinen Platz für eine Fackel fand, versucht es nicht mehr endlos an derselben Stelle. Das konnte vorher einen ganzen Tag kosten.</li>
-  <li>Ein Fest beginnt an dem Abend, für den es geplant war, auch wenn alle die Nacht davor durchgeschlafen haben. Vorher verschob ein Nachtsprung es um einen ganzen Tag.</li>
-  <li>Während eines Abendfests wird die Nacht erst übersprungen, wenn das Feuerwerk gezündet ist, sofern jemand beim Fest Raketen bauen kann (höchstens etwa 50 Sekunden später).</li>
-  <li>Ein Creator auf dem Weg zum Abendfest pendelt nicht mehr am Ufer zwischen zwei Stellen hin und her.</li>
-  <li>Creator an Land schwimmen nicht mehr Beute hinterher, die in tiefem Wasser treibt. Nachts hielt sie das stundenlang zwischen Ufer und Wasser fest.</li>
-  <li>Endet ein Überfall, hören Angreifer und Verteidiger sofort auf zu kämpfen, statt noch eine Minute weiterzuprügeln. Fangen die Verteidiger die Angreifer vor dem Dorf ab, zählt das jetzt als abgewehrter Überfall.</li>
-  <li>Ein Krieg zwischen zwei Dörfern sagt jetzt, warum er begann: Die Beute kam nie zurück, oder es gab nach Fristablauf neuen Ärger.</li>
-  <li>Eine Überfallmeldung nennt die Beute (zum Beispiel „14× Bruchstein und 12× Weizen“) oder sagt, dass die Angreifer leer ausgingen.</li>
-  <li>Der Überfall-Alarm wartet, bis der große Titel verblasst ist, und die Bossleiste zeigt, wer kommt und wie viel Zeit bleibt.</li>
-  <li>Fordert ein Dorf seine Beute von deinem Dorf zurück, listet die Meldung die Gegenstände auf.</li>
-  <li>Nachtwachen und Übernachtungsgäste sagen jetzt, was sie tun, und Gäste nennen ihren Gastgeber.</li>
-  <li>Murrt ein Dorf, spricht jeden Tag ein anderer Creator und sagt, was fehlt: Essen, Betten oder Sicherheit.</li>
-  <li>Zwei Diebe in einer Nacht ergeben eine Morgenmeldung, nicht zwei.</li>
-  <li>Ein Creator, der Bett, Truhe und Ofen in sein Haus gestellt hat, sagt das einmal. „Mein Bett steht“ kommt höchstens einmal am Tag.</li>
-  <li>„Wie geht's dem Dorf?“ erzählt jetzt auch von einem kürzlichen Überfall, einem Streit mit dem Nachbarn (und worum es ging) oder davon, was die Bewohner fordern.</li>
-  <li>Tätigkeiten in Statusmeldungen sind jetzt kurze Wendungen, damit die Sätze daraus richtig klingen.</li>
-  <li>Wer einen Creator um Hilfe bittet, bekommt <code>/guide</code> genannt.</li>
-  <li>Das Creator-Menü ist leichter zu finden: Es öffnet sich jetzt mit der Taste <b>K</b> (änderbar unter Steuerung → Creator Civilizations). Bis du es einmal geöffnet hast, erscheint beim Betreten eine Zeile mit anklickbarem [öffnen]. Die Frage „Was kann ich mit dir machen?“ zeigt es ebenfalls, und Creator nennen die Taste, wenn sie Dorfaufgaben verteilen.</li>
-  <li>Bei Festen sprechen zuerst die Creator, die Raketen zünden, und höchstens drei jubeln, damit die Warteschlange keine Zeilen verschluckt.</li>
-  <li>Namen in einem Satz schieben die Stimme nicht mehr in die falsche Sprache (ein deutscher Creator, der einen englischen Dorfnamen sagt, bleibt deutsch).</li>
-  <li>Spanische Zeilen sagen „el asentamiento de X“ statt des deutschen Siedlungsnamens, im Chat und in der Stimme. Auch die Kriegstitel (Ultimatum, Krieg, Duell, Sieg, Frieden) sind auf Spanisch.</li>
-  <li>Dankeszeilen klingen fröhlich.</li>
+  <li><b>Keine Gnade (freiwillig, je Spieler).</b> Mehrere Spieler wollten Creator, die sich nicht zurückhalten. Das kannst du jetzt für dich selbst wählen, mit <code>/creator war nomercy on</code> oder im Creator-Menü (K → Spielmodi). Es gilt nur für dich, nur mit pvp an, und Operatoren können es für den Server abschalten (<code>war.noMercy</code>). <code>/creator war nomercy off</code> nimmt es jederzeit zurück. Wer es nicht wählt, spielt genau wie bisher.</li>
+  <li><b>Überfälle ohne Gnade.</b> Räuber nehmen alles mit, was sie tragen können (bis zu neun Stapel), auch aus deinen eigenen Truhen in deinem Dorf, nie aus den Truhen anderer Spieler (Spione auch nicht), und verletzte Räuber brechen nicht ab. Der Überfall-Alarm sagt es an.</li>
+  <li><b>Krieg ohne Nachfrage.</b> Ein Krieg gegen dich beginnt nach der 50-Sekunden-Warnung von selbst, statt dich vorher zu fragen. Schaltest du Keine Gnade während der Warnung ab, bekommst du die normale Frage mit voller Frist.</li>
+  <li><b>Gier.</b> Trägst du außerhalb der Dörfer etwas Wertvolles (Diamant, Netherit, verzauberte oder seltene Ausrüstung) und ist eine Gruppe bewaffneter Creator klar stärker als du, greift sie an. Es kommt die kleinste Gruppe, die gewinnen kann, die anderen halten sich raus. Sie halten die Stellung, statt einzeln abzuziehen. Fällst du, darf nur diese Gruppe deine Sachen nehmen. Danach hast du fünf Minuten Ruhe. Wehrst du dich, zählt das nie als Angriff auf sie, auch kurz nach der Jagd nicht. Dörfer, Duelle, Ereignisse, keepInventory und Friedlich schützen dich.</li>
+  <li><b>Hinterhalt.</b> Solange du wegschaust, schleicht sich die gierige Gruppe geduckt im Schleichtempo an, wie ein Spieler. Siehst du sie, stehen sie auf und stürmen los. Abbauen ist laut: Sie hören dich Blöcke abbauen, bis 16 Blöcke weit und durch Wände.</li>
+  <li><b>Kriege enden richtig.</b> Die meisten Kriege verliefen früher mit „Überfall vorbei“ ohne Sieger im Sand. Jetzt entscheidet ein Überfall den Krieg: Gelingt er, gewinnen die Angreifer; wehrt das Dorf ihn ab, verlieren sie und zahlen Tribut. Vergeht ein ganzer Spieltag ohne Überfall, ruft die stärkere Seite zum Duell der Besten. Der Titel des Siegers bleibt auf dem Bildschirm, statt von „Frieden“ ersetzt zu werden, und jedes Dorfpaar merkt sich, wer wie oft gewonnen hat.</li>
+  <li>Nach <code>/creator manhunt stop</code> und neuem Start warten die Jäger deinen Vorsprung wirklich ab. Vorher lief die alte Jagd weiter und sie griffen sofort an.</li>
+  <li>Jäger nahe deiner letzten bekannten Position planen bis zu dir hin und finden so die Tür in deine Hütte, statt an der Rückwand zu stehen.</li>
+  <li>Auch bei Manhunt, Turnier und Flaggenraub reißen sie eine frisch gebaute Säule ein, nicht nur in Kämpfen und Kriegen.</li>
+  <li>Nimmst du ein Portal, folgen sie dir. Ab drei Jägern wartet einer am Portal, bis du zurückkommst.</li>
+  <li>Ein Jäger, der an einer Wand festhängt, sagt etwas Passendes zur Jagd statt „Wie komme ich hier raus?“.</li>
+  <li><b>Ins Inventar eines Creators schauen.</b> <code>/creator inv [Name]</code> zeigt Inventar, Rüstung und beide Hände eines Creators, nur zum Ansehen. Ohne Namen zeigt es den Creator, den du gerade beobachtest. Geht im Zuschauer- oder Kreativmodus oder als Operator.</li>
+  <li><b>Dorfabstand.</b> Neue Dörfer halten jetzt mindestens 96 Blöcke Abstand zu bestehenden (vorher 48), Siedlungen kleben nicht mehr aufeinander. Serverbetreiber stellen das mit <code>civilization.villageSpacing</code> in <code>server.json</code> ein (gilt beim Sesshaftwerden, für den Kundschafter und für Tochterdörfer); 0 stellt den alten Abstand wieder her.</li>
+  <li>Neues Stimmenpaket: rund 24.000 Zeilen, die seit dem letzten Paket im Oktober dazukamen (Feste, Überfälle, Kriege, Dorfleben und mehr), sprechen die Creator jetzt mit ihrer eigenen Stimme statt mit der einfachen eingebauten. Ältere Mod-Versionen holen sich das neue Paket ebenfalls. Spanisch behält die bisherigen Stimmen.</li>
+  <li>Stimmen tragen die Stimmung des Moments: Der Überfall-Alarm klingt ängstlich, ein ertappter Spion und murrende Dorfbewohner klingen wütend, ein neuer Anführer und die Siegesrede klingen fröhlich. Das gilt auch für die einfache eingebaute Stimme.</li>
+  <li>Spricht ein Creator über sein eigenes Dorf und das Stimmenpaket hat keine Zeile mit diesem Dorfnamen, sagt er „unsere Siedlung“ mit seiner eigenen Stimme. Im Chat steht weiter der Name.</li>
+  <li>Jede Zeile wird in einer Sprache gesprochen. Namen mit Umlaut (wie Feldhüter) schalten eine englische Zeile nicht mehr auf eine deutsche Stimme um.</li>
+  <li>Ereignis-Aufgaben (Manhunt, Turnier, Flaggenraub, Bauwettbewerb, Fest) enden mit dem Ereignis.</li>
+  <li>Schaltest du Keine Gnade während eines Überfalls ab, sind deine Truhen sofort wieder geschützt.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -515,7 +507,7 @@ Clan. Nicht bestanden: −5, neuer Versuch nach einem halben Spieltag. Challenge
 In allen Befehlen mit Spieler oder Creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) reicht der <b>Name</b> (auch ohne Umlaute, „feldhueter“) oder ein <b>eindeutiger Anfang</b> („fern“); passt der Anfang
 auf mehrere, kommt die normale Fehlermeldung.</p>
-<details><summary>Alle 82 Befehle zeigen</summary>
+<details><summary>Alle 84 Befehle zeigen</summary>
 <table><tr><th>Befehl</th><th>Wer darf</th><th>Wofür</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>Operator oder start.ownerUuids</td><td>Creator im Startkreis loslaufen lassen</td></tr>
@@ -526,6 +518,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr class=grp><th colspan=3>Überblick</th></tr>
 <tr><td><code>/creator list</code></td><td>alle</td><td>alle Creator mit Sprache, wie viele in der Welt sind</td></tr>
 <tr><td><code>/creator info &lt;creator&gt;</code></td><td>alle</td><td>Sprache, Kategorien, Rollen, Skills; in der Welt: Position, Leben, Hunger, Aufgabe, ob er schläft, feststeckt oder schussbereit ist</td></tr>
+<tr><td><code>/creator inv [creator]</code></td><td>Zuschauer / Kreativ / Operator</td><td>Inventar eines Creators ansehen (nur ansehen): 36 Plätze, Rüstung, beide Hände; ohne Namen der Creator, den du gerade beobachtest</td></tr>
 <tr><td><code>/creator situation</code></td><td>alle</td><td>die Lage in wenigen Zeilen (in der Sprache deines Spiels): Weg zum Enderdrachen, Expeditionsführer mit Gepäck, Siedlungen und was ihnen fehlt, letzte Nacht, Tode</td></tr>
 <tr><td><code>/creator news [count]</code></td><td>alle</td><td>Server-Chronik (Standard 10, höchstens 50 Einträge)</td></tr>
 <tr><td><code>/creator buildings</code></td><td>alle</td><td>welche Bauwerke Creator bauen können (Arten mit Stilen, eigene Baupläne) und wie man sie bestellt</td></tr>
@@ -554,7 +547,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator board on|off</code></td><td>alle</td><td>Drachenrennen-Tafel: in der Seitenleiste die fünf Expeditionsführer, die auf dem Weg zum Drachen am weitesten sind (Stufe L1 Nether … L13); erreicht einer eine neue Stufe, zeigt eine Leiste oben 10 Sekunden lang, wer und was. off blendet sie für dich aus</td></tr>
 <tr><td><code>/creator tournament start &lt;Namen…&gt;</code></td><td>alle</td><td>Turnier: 2–8 Creator in deiner Nähe treten im K.-o.-System gegeneinander an, mit eigener Ausrüstung. Jeder Kampf endet, bevor einer unter 2 Herzen fällt — niemand stirbt, niemand verliert etwas. Angeschlagene und Expeditionsführer mitten im Auftrag sagen ab. Der Sieger kommt in die Chronik. Mit „ich“ in der Namensliste kämpfst du selbst mit (Überlebensmodus) — auch für dich endet jeder Kampf vor 2 Herzen</td></tr>
 <tr><td><code>/creator tournament bet &lt;Kämpfer&gt;</code></td><td>alle</td><td>auf einen Turnier-Teilnehmer wetten, solange der erste Kampf noch nicht läuft: danach wirfst du dem Buchmacher (ein Creator am Platz, der nicht kämpft) Smaragde zu — das ist dein Einsatz. Höchstens 16 Smaragde je Turnier. Gewinnt dein Kämpfer, zahlt er Einsatz × Quote aus seinem eigenen Bestand; reicht der nicht, anteilig. Bei Abbruch kommt der Einsatz zurück. Statt des Befehls geht auch „5 auf Hofmann“ im Chat oder per Stimme, wenn du am Turnier stehst. Wetten sind standardmäßig an; der Betreiber schaltet sie mit features.tournamentBets=false in server.json ab</td></tr>
-<tr><td><code>/creator manhunt start &lt;Jäger…|all&gt; [fresh] [short]</code></td><td>alle</td><td>Manhunt: Creator in deiner Nähe jagen dich – so viele du nennst, oder mit all alle auf einmal (spielst du allein, kommen sie aus deiner ganzen Welt); du willst ins End (short: eine Festung finden, nach dem ersten Drachensieg der Creator: den Drachen besiegen). 60 s Vorsprung, danach erfahren die Jäger jede Minute deine Position (die Leiste oben zählt herunter); fresh = alle starten mit leerem Inventar, deins wird verwahrt und kommt garantiert zurück. Du stimmst erst zu, wenn du das Risiko gelesen hast</td></tr>
+<tr><td><code>/creator manhunt start &lt;Jäger…|all&gt; [fresh] [short]</code></td><td>alle</td><td>Manhunt: Creator in deiner Nähe jagen dich – so viele du nennst, oder mit all alle auf einmal (spielst du allein, kommen sie aus deiner ganzen Welt); du willst ins End (short: eine Festung finden, nach dem ersten Drachensieg der Creator: den Drachen besiegen). 60 s Vorsprung, danach erfahren die Jäger jede Minute deine Position (die Leiste oben zählt herunter); gehst du durch ein Portal, folgen sie, ab drei Jägern wartet einer am Portal auf deine Rückkehr; fresh = alle starten mit leerem Inventar, deins wird verwahrt und kommt garantiert zurück. Du stimmst erst zu, wenn du das Risiko gelesen hast</td></tr>
 <tr><td><code>/creator manhunt accept|decline &lt;id&gt; · /creator manhunt stop</code></td><td>alle</td><td>der Zustimmungsfrage zustimmen oder sie ablehnen (die Knöpfe tun dasselbe); stop bricht eine laufende Jagd ohne Wertung ab</td></tr>
 <tr><td><code>/creator newbie</code></td><td>alle</td><td>noch einmal wie ein Neuling entdecken: die Creator bieten dir alles wieder an, als hättest du es nie benutzt (Ruf, Fehden und Bitten bleiben)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>alle</td><td>Ruhe: die Creator bieten dir nichts mehr von sich aus an; Antworten auf deine Fragen bleiben</td></tr>
@@ -588,6 +581,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator war</code></td><td>alle</td><td>deine Einstellung, offene Kriegserklärungen an dich und Kriege gegen dich</td></tr>
 <tr><td><code>/creator war never</code></td><td>alle (für sich selbst)</td><td>nie Kriegserklärungen an dich — offene werden zurückgezogen; gilt dauerhaft</td></tr>
 <tr><td><code>/creator war allow</code></td><td>alle (für sich selbst)</td><td>Kriegserklärungen wieder zulassen (Standard)</td></tr>
+<tr><td><code>/creator war nomercy on|off</code></td><td>alle (für sich selbst)</td><td>Keine Gnade für dein Dorf: Überfälle nehmen alles, auch aus deinen Truhen, und verwundete Räuber ziehen nicht ab; Kriege gegen dich beginnen nach 50 s Vorwarnung ohne Rückfrage; mit Wertvollem außerhalb der Dörfer greifen dich überlegene Trupps an. Nur mit pvp an; auch im Menü (Taste K, Modi)</td></tr>
 <tr><td><code>/creator war list</code></td><td>alle</td><td>laufende und angebotene Kriege</td></tr>
 <tr><td><code>/creator war accept &lt;id&gt;</code></td><td>herausgeforderter Spieler</td><td>Krieg annehmen — die Siedlung verteidigt sich gegen dich</td></tr>
 <tr><td><code>/creator war decline &lt;id&gt;</code></td><td>herausgeforderter Spieler</td><td>ablehnen — ohne Folgen</td></tr>

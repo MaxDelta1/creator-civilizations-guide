@@ -72,7 +72,7 @@ personalities and voices are invented or synthetic and not modelled on anyone; a
       on the spot).</li>
   <li><b>Voice chat</b> (included in the modpack) is only needed to <b>talk to them</b>: the <b>V</b> key opens the settings,
       pick a microphone (push-to-talk or voice activation). The first time you speak, the operator or world owner turns on speech
-      recognition with one click (about 610 MB, a machine with 6 GB+ RAM).</li>
+      recognition with one click (about 610 MB, a machine with 6 GB+ RAM, 3 GB of it free beside Minecraft).</li>
 </ul>
 <h3>Finding creators</h3>
 <p><code>/creator info &lt;name&gt;</code> gives the coordinates, <b>F3</b> shows yours.
@@ -284,12 +284,10 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.5.2</h3>
+<h3>New in 1.5.3</h3>
 <ul>
-  <li><b>Talk to the creators with your microphone, on every server.</b> With Simple Voice Chat, the creators now understand what you say (English, German, Spanish). Before, speech recognition only worked on our test machine, so your microphone reached nobody.</li>
-  <li><b>One click to turn it on:</b> the first time you speak, the operator or the world owner gets a button. Speech recognition is an extra download (about 610 MB) that runs on the server or your PC. It needs a machine with 6 GB of RAM or more and uses about 2.5 GB while someone talks. Commands: <code>/creator listen accept</code>, <code>decline</code>, <code>status</code>.</li>
-  <li><b>Short answers count:</b> "yes", "no", "where are you?" are understood in the language you last spoke.</li>
-  <li><b>Names are found even when misheard:</b> "Garten Fritz" reaches Gartenfritz, "Hi Banner" reaches Highbanner (he asks back if unsure).</li>
+  <li><b>Speech recognition checks the free memory, not just the total.</b> It now also needs about 3 GB of RAM beside what Minecraft may use (<code>-Xmx</code>). Example: a server with 8 GB where Minecraft may take 7 GB no longer gets the offer, because during speech it could run out of memory and the host might stop the server. Players see in chat why the creators can't hear them, and the chat works as before.</li>
+  <li>Admins can change both limits with <code>-Dcreatorcivilizations.stt.minRamMb</code> (default 6000) and <code>-Dcreatorcivilizations.stt.minFreeRamMb</code> (default 3000).</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -297,7 +295,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <p><b>I get disconnected when joining a server.</b><br><i>"This server needs the mod Creator Civilizations … on your client too"</i>: install the mod in your game (link in the message, or the server's <code>.mrpack</code>). <i>"Your Creator Civilizations version (…) doesn't match the server (…)"</i>: update the mod to the server's version. Different version numbers are fine as long as nothing changed for clients — the server only turns away clients that really don't fit. A gray chat line <i>"Creator Civilizations isn't installed on this server"</i> means the server doesn't have the mod — you can play there normally, there are just no creators (shown once per server; <code>"serverModHint": false</code> in <code>config/creatorcivilizations/client.json</code> turns it off).</p>
 <p><b>The creators stand frozen in a circle.</b><br>That's the start circle. An operator (or someone in <code>start.ownerUuids</code>) types <code>go</code>, <code>los</code> or <code>start</code> in chat — just that word. In singleplayer the world's owner may type <code>go</code> too, no cheats needed. <code>/creator start status</code> shows the state.</p>
 <p><b>I don't hear any voices.</b><br>Check the slider <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i> (Master applies too). The server downloads the voice pack only after an operator or the singleplayer world's owner has agreed (<code>/creator assets status</code> shows the choice, <code>/creator assets accept</code> gives it), then in the background (log: <code>[assets] … %</code>); without consent, or if that fails, the creators write in chat. Voices reach you within <code>voice.range</code> blocks (default 24).</p>
-<p><b>Do I need Simple Voice Chat?</b><br>No — hearing the creators needs nothing extra. Simple Voice Chat is only for <i>talking</i> to them with your microphone and for the <i>Creator-Funk</i> radio group (<code>/creator radio</code>). Then open UDP port 24454 on the server. The first time someone speaks, an operator turns on speech recognition with one click (<code>/creator listen accept</code>): about 610 MB download, runs on the server, needs 6 GB+ RAM.</p>
+<p><b>Do I need Simple Voice Chat?</b><br>No — hearing the creators needs nothing extra. Simple Voice Chat is only for <i>talking</i> to them with your microphone and for the <i>Creator-Funk</i> radio group (<code>/creator radio</code>). Then open UDP port 24454 on the server. The first time someone speaks, an operator turns on speech recognition with one click (<code>/creator listen accept</code>): about 610 MB download, runs on the server, needs 6 GB+ RAM, 3 GB of it free beside Minecraft.</p>
 <h3>In game</h3>
 <p><b>I can't find anyone at night.</b><br>At night most creators dig a hole, cover it and come out at dawn. <code>/creator info &lt;name&gt;</code> gives coordinates, Tab shows who is online, <code>/live</code> opens the live map.</p>
 <p><b><code>/live</code> says the live page isn't switched on.</b><br>On a server the live page is off until the admin turns it on (see <i>For server admins</i>); until then <code>/guide</code> links the guide online. In singleplayer it is always on, only on your own computer.</p>

@@ -72,7 +72,7 @@ und Stimmen sind erfunden bzw. synthetisch und niemandem nachgebildet; fragst du
       und Stelle ein).</li>
   <li><b>Voice Chat</b> (im Modpack dabei) brauchst du nur, um <b>mit ihnen zu sprechen</b>: Taste <b>V</b> öffnet die
       Einstellungen, Mikrofon wählen (Push-to-talk oder Sprachaktivierung). Beim ersten Sprechen schaltet der Operator bzw. der
-      Weltbesitzer die Spracherkennung mit einem Klick ein (rund 610 MB, Rechner ab 6 GB RAM).</li>
+      Weltbesitzer die Spracherkennung mit einem Klick ein (rund 610 MB, Rechner ab 6 GB RAM, davon 3 GB frei neben Minecraft).</li>
 </ul>
 <h3>Creator finden</h3>
 <p><code>/creator info &lt;name&gt;</code> nennt die Koordinaten, <b>F3</b> zeigt deine eigenen.
@@ -294,12 +294,10 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.5.2</h3>
+<h3>Neu in 1.5.3</h3>
 <ul>
-  <li><b>Mit den Creatorn per Mikrofon sprechen, auf jedem Server.</b> Mit Simple Voice Chat verstehen die Creator jetzt, was du sagst (Deutsch, Englisch, Spanisch). Bisher lief die Spracherkennung nur auf unserem Testrechner, dein Mikrofon erreichte niemanden.</li>
-  <li><b>Ein Klick zum Einschalten:</b> Wenn du zum ersten Mal sprichst, bekommt der Operator bzw. der Weltbesitzer einen Knopf. Die Spracherkennung ist ein zusätzlicher Download (rund 610 MB) und läuft auf dem Server bzw. deinem PC. Sie braucht einen Rechner ab 6 GB Arbeitsspeicher und belegt rund 2,5 GB, während jemand spricht. Befehle: <code>/creator listen accept</code>, <code>decline</code>, <code>status</code>.</li>
-  <li><b>Kurze Antworten zählen:</b> „Ja“, „Nein“, „Wo bist du?“ werden in der Sprache verstanden, die du zuletzt gesprochen hast.</li>
-  <li><b>Namen werden auch verhört gefunden:</b> „Garten Fritz“ erreicht Gartenfritz, „Hi Banner“ erreicht Highbanner (bei Unsicherheit fragt er nach).</li>
+  <li><b>Die Spracherkennung prüft den freien Speicher, nicht nur den gesamten.</b> Sie braucht jetzt zusätzlich rund 3 GB Arbeitsspeicher neben dem, was Minecraft nutzen darf (<code>-Xmx</code>). Beispiel: Ein Server mit 8 GB, auf dem Minecraft bis zu 7 GB nehmen darf, bekommt das Angebot nicht mehr, weil ihm beim Sprechen der Speicher ausgehen und der Hoster den Server beenden könnte. Spieler sehen im Chat, warum die Creator sie nicht hören; der Chat funktioniert wie bisher.</li>
+  <li>Admins können beide Grenzen ändern: <code>-Dcreatorcivilizations.stt.minRamMb</code> (Standard 6000) und <code>-Dcreatorcivilizations.stt.minFreeRamMb</code> (Standard 3000).</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -307,7 +305,7 @@ Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</
 <p><b>Ich werde beim Betreten eines Servers getrennt.</b><br><i>„Dieser Server braucht die Mod Creator Civilizations … auch auf deinem Client“</i>: die Mod im Spiel installieren (Link in der Meldung, oder die <code>.mrpack</code> des Servers). <i>„Deine Creator-Civilizations-Version (…) passt nicht zum Server (…)“</i>: die Mod auf die Version des Servers aktualisieren. Verschiedene Versionsnummern sind in Ordnung, solange sich für Clients nichts geändert hat — der Server weist nur Clients ab, die wirklich nicht passen. Eine graue Chatzeile <i>„Creator Civilizations ist auf diesem Server nicht installiert“</i> heißt: der Server hat die Mod nicht — du kannst dort normal spielen, nur ohne Creator (einmal je Server; <code>"serverModHint": false</code> in <code>config/creatorcivilizations/client.json</code> schaltet sie ab).</p>
 <p><b>Die Creator stehen eingefroren im Kreis.</b><br>Das ist der Startkreis. Ein Operator (oder wer in <code>start.ownerUuids</code> steht) schreibt <code>go</code>, <code>los</code> oder <code>start</code> in den Chat — genau das Wort. Im Einzelspieler darf der Besitzer der Welt <code>go</code> auch ohne Cheats schreiben. <code>/creator start status</code> zeigt den Stand.</p>
 <p><b>Ich höre keine Stimmen.</b><br>Regler <i>Optionen → Musik &amp; Geräusche → Erzähler/Stimme &amp; Creator</i> prüfen (die Gesamtlautstärke wirkt mit). Das Stimmenpaket lädt der Server erst, wenn ein Operator oder der Besitzer der Einzelspielerwelt zugestimmt hat (<code>/creator assets status</code> zeigt die Wahl, <code>/creator assets accept</code> erteilt sie), dann im Hintergrund (Log: <code>[assets] … %</code>); ohne Zustimmung oder wenn das scheitert, schreiben die Creator im Chat. Hörweite: <code>voice.range</code> Blöcke (Standard 24).</p>
-<p><b>Brauche ich Simple Voice Chat?</b><br>Nein — zum Hören braucht es nichts extra. Simple Voice Chat ist nur zum <i>Sprechen</i> per Mikrofon und für die Gruppe <i>Creator-Funk</i> (<code>/creator radio</code>). Dann UDP-Port 24454 am Server freigeben. Wenn zum ersten Mal jemand spricht, schaltet ein Operator die Spracherkennung mit einem Klick ein (<code>/creator listen accept</code>): rund 610 MB Download, läuft auf dem Server, braucht ab 6 GB RAM.</p>
+<p><b>Brauche ich Simple Voice Chat?</b><br>Nein — zum Hören braucht es nichts extra. Simple Voice Chat ist nur zum <i>Sprechen</i> per Mikrofon und für die Gruppe <i>Creator-Funk</i> (<code>/creator radio</code>). Dann UDP-Port 24454 am Server freigeben. Wenn zum ersten Mal jemand spricht, schaltet ein Operator die Spracherkennung mit einem Klick ein (<code>/creator listen accept</code>): rund 610 MB Download, läuft auf dem Server, braucht ab 6 GB RAM, davon 3 GB frei neben Minecraft.</p>
 <h3>Im Spiel</h3>
 <p><b>Nachts finde ich niemanden.</b><br>Nachts graben sich die meisten ein Loch, decken es ab und kommen im Morgengrauen wieder heraus. <code>/creator info &lt;name&gt;</code> nennt die Koordinaten, Tab zeigt, wer online ist, <code>/live</code> öffnet die Live-Karte.</p>
 <p><b><code>/live</code> sagt, die Live-Seite sei nicht eingeschaltet.</b><br>Auf einem Server ist die Live-Seite aus, bis der Admin sie einschaltet (siehe <i>Für Server-Admins</i>); bis dahin verlinkt <code>/guide</code> die Anleitung online. Im Einzelspieler ist sie immer an, nur auf dem eigenen Rechner.</p>

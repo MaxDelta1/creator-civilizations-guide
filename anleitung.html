@@ -293,22 +293,17 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.5.0</h3>
+<h3>Neu in 1.5.1</h3>
 <ul>
-  <li><b>Sie verstehen, was du meinst, nicht nur feste Sätze.</b> Von 196 typischen Chat-Sätzen verstehen sie jetzt 171 (vorher 76).</li>
-  <li><b>Neue Themen, beantwortet aus der Welt:</b> wem Haus oder Truhe gehört, wer im Dorf wohnt und es führt, mit wem sie Streit haben, wo du zuletzt gestorben bist, wie spät es ist, was ein anderer Creator macht, wie Menü (Taste K) und Befehle gehen. Dazu Plaudern („bin gleich wieder da“, „keine Ahnung“, „thx“, Witze).</li>
-  <li><b>Nachfragen</b> wie „warum?“, „wo genau?“ oder „echt?“ beziehen sich auf das letzte Thema. Verstehen sie dich nur halb, fragen sie nach, statt auszuweichen.</li>
-  <li><b>„Sei leise“ wirkt:</b> Die Creator in der Nähe reden ein paar Minuten weniger.</li>
-  <li><b>Weniger Durcheinander:</b> In der Dämmerung oder bei Neuigkeiten spricht einer und andere antworten ihm, statt dass fünf denselben Satz sagen.</li>
-  <li><b>Klare Knöpfe:</b> erst die Frage, dann Knöpfe, die sagen, was sie tun, z. B. <b>[12 Wolle bringen]</b> <b>[nein danke]</b>.</li>
-  <li>Ein Creator in der Nähe gratuliert dir zu Erfolgen (erste Diamanten, Nether, Drache …).</li>
-  <li>Nach deinem Tod sagt dir ein Creator Richtung und Entfernung zu deinen Sachen.</li>
-  <li>Duckst du dich zweimal vor einem Creator, duckt er sich zurück.</li>
-  <li>Etwa jeder dritte Kämpfer baut sich mit Schwert und Rüstung einen Eisenspeer und greift damit auch Monster an.</li>
-  <li>Creator holen sich Dreizacke von Ertrunkenen in der Nähe, werfen sie auf Monster und holen sie zurück.</li>
-  <li>Keine internen Gegenstandsnamen mehr in Bitten („any:minecraft:bread|…“ heißt jetzt „Essen“).</li>
-  <li>„Töte mich nicht“ oder „folg mir nicht“ gelten nicht mehr als Befehl.</li>
-  <li>Englische Meldungen enthalten keine deutschen Siedlungsnamen mehr.</li>
+  <li><b>Die neuen Sätze aus 1.5.0 sprechen die Creator jetzt mit ihrer eigenen Neural-Stimme</b> (Nachfragen, Hilfe zur Mod, Glückwunsch, Trost, Speer und Dreizack …). Dafür wird das Stimmenpaket einmal neu geladen.</li>
+  <li><b>Das gelbe „!“ funktioniert wie gedacht.</b> Es heißt: Dieser Creator hat eine Aufgabe für dich. Bisher erwähnte er sie oft nicht, wenn du ihn angesprochen hast. Jetzt nennt er sie, sobald du ihn ansprichst oder zu ihm gehst und ihn ansiehst.</li>
+  <li><b>Notrufe:</b> „rette mich“ – ein Creator kommt und beschützt dich, „lauf“ – er flieht mit dir vor Monstern in der Nähe, „geh weg“ – er hört auf, dir zu folgen.</li>
+  <li><b>Ranglisten:</b> Frag „Wer ist der Reichste?“ oder „Wer ist der beste Kämpfer?“, sie antworten mit echten Zahlen.</li>
+  <li><b>Zuschauen und reinschauen:</b> Folgst du einem Creator mit <code>/creator follow &lt;Name&gt;</code>, kannst du sein Inventar öffnen (<code>/creator inv</code>), auch im Überlebensmodus.</li>
+  <li><b>Zeichen vor den Namen erklärt:</b> Frag „Was bedeutet das !?“. Gelbes ! = Aufgabe für dich, rotes » = dein Rivale, goldenes * = gerade ein besonderer Moment, goldenes ^ = Turniersieger.</li>
+  <li><b>Tipps für neue Spieler:</b> In der ersten Stunde kommen ein paar kurze Tipps im Chat (Creator ansprechen, das !, Menütaste, Zuschauen, Anleitung). Jeder nur einmal, abschaltbar.</li>
+  <li><b>Menü (Taste K):</b> „Jetzt“ zeigt deine offenen Aufgaben mit Fortschritt und Restzeit. Neuer Reiter „Hilfe“ mit Beispielsätzen, den Zeichen vor den Namen, den wichtigsten Befehlen und der Anleitung. „Zuschauen“ hat einen Knopf für das Inventar des Creators, dem du folgst; in „Einstellungen“ lassen sich die Tipps abschalten.</li>
+  <li><b>Gruß im Dorf:</b> Betrittst du ein Dorf zum ersten Mal am Tag, grüßt dich ein Creator mit Namen und sagt, was gerade los ist (es wird gebaut, Betten oder Essen fehlen, Fest, Angriff).</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -333,6 +328,14 @@ Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</
 gesagt hast und wann – das Server-Protokoll zeigt dann genau, was passiert ist.</div>
 
 <h2 id="reden">Mit Creatorn reden</h2>
+<h3>Zeichen vor dem Namen</h3>
+<ul>
+  <li><b style="color:#e6c200">!</b> (gelb): er hat eine Bitte an dich. Du stehst in seinem Dorf und hast dort noch keine offene Bitte. Geh zu ihm hin und sieh ihn an oder sprich ihn an: er sagt, was er braucht, Knöpfe zum Annehmen.</li>
+  <li><b style="color:#d33">»</b> (rot): dein Rivale. Er hat dich besiegt und trägt einen Titel gegen dich, oder du hast ihn dreimal in Folge geschlagen: eine Revanche ist offen.</li>
+  <li><b style="color:#d4a017">*</b> (gold): er hat in den letzten fünf Minuten etwas Besonderes erlebt (ein Erfolg, ein spannender Moment).</li>
+  <li><b style="color:#d4a017">^</b> (gold): der amtierende Turniersieger.</li>
+  <li>Höchstens ein Zeichen je Creator, in 64 Blöcken. Fragst du einen Creator „was bedeutet das ! ?“, erklärt er es auch.</li>
+</ul>
 <h3>Im Chat (Taste T)</h3>
 <ul>
   <li><b>Name</b> am Anfang oder Ende, Groß-/Kleinschreibung egal: <code>fernblick, wie geht's?</code> · <code>was hast du vor, Gartenfritz?</code> ·
@@ -343,6 +346,9 @@ gesagt hast und wann – das Server-Protokoll zeigt dann genau, was passiert ist
   <li><b>Du spielst allein?</b> Dann brauchst du gar keine Namen: jede Zeile, auch ein Auftrag, geht an den Creator, den du ansiehst,
       sonst an deinen letzten Gesprächspartner oder den nächsten. Er hört dich auch von weit weg.</li>
   <li>Sind andere Spieler auf dem Server, sieh den Creator aus höchstens 6 Blöcken an und gib den Auftrag ohne Namen. Sonst brauchen Aufträge den Namen.</li>
+  <li><b>Notruf</b>: <code>rette mich</code> oder bei einem Monster <code>hilfe!</code> – der nächste Creator kommt mit und beschützt dich.
+      <code>lauf!</code> – ist ein Monster da, flieht er mit dir. <code>geh weg</code> – er hört auf zu begleiten und macht Platz. Nur die ganze Zeile zählt: <code>geh nicht weg</code> ist kein Ruf.</li>
+  <li><b>Ranglisten</b>: <code>wer ist der Reichste?</code> (Diamanten und Smaragde im Gepäck) · <code>wer ist der beste Kämpfer?</code> (gewonnene Duelle und Turnierkämpfe).</li>
   <li><b>Alle auf einmal</b>: beginne mit <code>alle</code>, <code>ihr alle</code>, <code>leute</code> oder <code>everyone</code> – <code>alle, kommt her</code> · <code>leute, wer hat Eisen?</code>. Das erreicht die Creator in 24 Blöcken (bis zu 6). Bei Aufträgen entscheidet jeder selbst (Rang, Laune), und nur der Nächste antwortet für die Gruppe („3 von uns machen mit, …“); Fragen beantwortet der Nächste.</li>
   <li><b>Sprache</b>: Creator antworten in der Sprache, in der du schreibst (Deutsch, Englisch, Spanisch). Solange du noch nichts geschrieben hast, sprechen sie dich in deiner Minecraft-Sprache an (Optionen → Sprache).</li>
   <li>Sprichst du einen Creator mit Namen an, <b>antwortet er immer</b> – auch wenn er den Satz nicht versteht. Nur auf
@@ -387,6 +393,11 @@ Bitte kommt erst die Frage, dann die Knöpfe, und die sagen, worum es geht („1
 und nennt dich beim Namen – höchstens alle fünf Minuten. Nach deinem Tod tröstet dich einer, der in der Nähe ist, und sagt, in welcher Richtung
 und wie weit weg deine Sachen liegen (nicht, wenn ein Creator dich getötet hat). Duckst du dich zweimal schnell vor einem Creator, duckt er
 sich zurück.</p>
+<p><b>Zu Besuch</b>: Betrittst du eine Siedlung, grüßt dich ein Bewohner beim Namen und sagt, was gerade los ist – ob sie angegriffen werden,
+feiern, Betten oder Essen brauchen oder was sie bauen. Einmal je Siedlung und Spieltag; wer dort unerwünscht ist oder Krieg mit ihr hat, wird
+nicht gegrüßt.</p>
+<p><b>Tipps am Anfang</b>: In deiner ersten Spielstunde kommen ein paar kurze graue Tipps (Creator ansprechen, das gelbe „!“, Menü, „/creator
+follow“, „/guide“), jeder nur einmal. Abschalten mit dem Knopf dahinter oder „/creator tips off“.</p>
 <h3>Beziehungen</h3>
 <p>Jeder Creator hat zu dir eine Beziehung von −100 bis 100. Sie entsteht aus Handel, Geschenken, Lob, Beleidigungen,
 Angriffen, Diebstahl und Challenges und verblasst langsam (ein Punkt je Spieltag). Sie bestimmt, wie freundlich er redet,
@@ -404,7 +415,7 @@ außerdem in der Chronik.</p>
 
 <h2 id="themen">Gesprächsthemen</h2>
 <p>Einige Beispiele je Thema (englisch und spanisch entsprechend). Tippfehler in unbekannten Wörtern werden verziehen.</p>
-<details><summary>Alle 76 Themen zeigen</summary>
+<details><summary>Alle 78 Themen zeigen</summary>
 <table><tr><th>Du sagst zum Beispiel</th><th>Antwort</th></tr>
 <tr><td><code>wo ist die festung</code> · <code>wo ist eine festung</code> · <code>wo ist die netherfestung</code> · <code>wo liegt die festung</code> · <code>wo finde ich eine festung</code> · <code>wo ist die nächste festung</code></td><td>wo eine Netherfestung liegt, falls schon eine gesichtet wurde</td></tr>
 <tr><td><code>wo ist die endfestung</code> · <code>wo ist das endportal</code> · <code>wo liegt das endportal</code> · <code>wo finde ich das endportal</code></td><td>wo die Endfestung mit dem Endportal liegt, falls schon gefunden</td></tr>
@@ -482,6 +493,8 @@ außerdem in der Chronik.</p>
 <tr><td><code>echt</code> · <code>wirklich</code> · <code>ernsthaft</code> · <code>bist du sicher</code> · <code>im ernst</code> · <code>echt jetzt</code></td><td>„echt?“ — er bestätigt die letzte Antwort mit frischen Fakten</td></tr>
 <tr><td><code>was meinst du</code> · <code>wie meinst du das</code> · <code>ich versteh dich nicht</code> · <code>ich verstehe dich nicht</code> · <code>ich verstehe nicht</code> · <code>hä</code></td><td>„was meinst du?“ — er sagt die letzte Antwort anders</td></tr>
 <tr><td><code>wie viele</code> · <code>wann</code> · <code>wer</code> · <code>wie lange</code> · <code>und dann</code> · <code>und weiter</code></td><td>„wie viele?“, „wann?“, „wer?“ — mehr zum letzten Thema</td></tr>
+<tr><td><code>wer ist der reichste</code> · <code>wer ist am reichsten</code> · <code>wer von euch ist der reichste</code> · <code>wer hat am meisten diamanten</code> · <code>wer hat die meisten diamanten</code> · <code>wer hat die meisten smaragde</code></td><td>wer von den Creatorn der Reichste ist — Diamanten und Smaragde im Gepäck</td></tr>
+<tr><td><code>wer ist der beste kämpfer</code> · <code>wer ist der beste kaempfer</code> · <code>wer kämpft am besten</code> · <code>wer ist der stärkste</code> · <code>wer ist am stärksten</code> · <code>wer ist der beste krieger</code></td><td>wer der beste Kämpfer ist — gewonnene Duelle und Turnierkämpfe</td></tr>
 </table>
 </details>
 
@@ -534,7 +547,7 @@ Clan. Nicht bestanden: −5, neuer Versuch nach einem halben Spieltag. Challenge
 In allen Befehlen mit Spieler oder Creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) reicht der <b>Name</b> (auch ohne Umlaute, „feldhueter“) oder ein <b>eindeutiger Anfang</b> („fern“); passt der Anfang
 auf mehrere, kommt die normale Fehlermeldung.</p>
-<details><summary>Alle 84 Befehle zeigen</summary>
+<details><summary>Alle 85 Befehle zeigen</summary>
 <table><tr><th>Befehl</th><th>Wer darf</th><th>Wofür</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>Operator oder start.ownerUuids</td><td>Creator im Startkreis loslaufen lassen</td></tr>
@@ -545,7 +558,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr class=grp><th colspan=3>Überblick</th></tr>
 <tr><td><code>/creator list</code></td><td>alle</td><td>alle Creator mit Sprache, wie viele in der Welt sind</td></tr>
 <tr><td><code>/creator info &lt;creator&gt;</code></td><td>alle</td><td>Sprache, Kategorien, Rollen, Skills; in der Welt: Position, Leben, Hunger, Aufgabe, ob er schläft, feststeckt oder schussbereit ist</td></tr>
-<tr><td><code>/creator inv [creator]</code></td><td>Zuschauer / Kreativ / Operator</td><td>Inventar eines Creators ansehen (nur ansehen): 36 Plätze, Rüstung, beide Hände; ohne Namen der Creator, den du gerade beobachtest</td></tr>
+<tr><td><code>/creator inv [creator]</code></td><td>Zuschauer / Kreativ / Operator; beim Mitverfolgen jeder</td><td>Inventar eines Creators ansehen (nur ansehen): 36 Plätze, Rüstung, beide Hände; ohne Namen der Creator, den du gerade beobachtest. Folgst du einem Creator mit /creator follow, siehst du auch im Überlebensmodus sein Inventar (Knopf [Inventar ansehen] im Chat) — nur seins, nicht das anderer</td></tr>
 <tr><td><code>/creator situation</code></td><td>alle</td><td>die Lage in wenigen Zeilen (in der Sprache deines Spiels): Weg zum Enderdrachen, Expeditionsführer mit Gepäck, Siedlungen und was ihnen fehlt, letzte Nacht, Tode</td></tr>
 <tr><td><code>/creator news [count]</code></td><td>alle</td><td>Server-Chronik (Standard 10, höchstens 50 Einträge)</td></tr>
 <tr><td><code>/creator buildings</code></td><td>alle</td><td>welche Bauwerke Creator bauen können (Arten mit Stilen, eigene Baupläne) und wie man sie bestellt</td></tr>
@@ -569,7 +582,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>alle</td><td>Fernsicht: du siehst den Creator live, auch weit weg — dein Körper bleibt stehen und ist ungeschützt. Immer frei in deiner eigenen Welt, für dein Dorf und deinen Begleiter; bei fremden Siedlungen erst ab Ruf Gast. Nur im Überlebens-/Abenteuermodus, auf festem Boden, ohne Monster in der Nähe; Schaden oder ein nahes Monster beenden die Ansicht sofort, Esc ebenso. Braucht die aktuelle Mod im Client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>alle</td><td>Bauweise zeigen: stell dich zu einem Creator, der dich sieht, starte die Aufnahme und bau etwas (höchstens 16 Blöcke je Kante). Mit done wird daraus ein Bauplan — nur deine eigenen, noch stehenden Blöcke. Jeder Creator kann ihn danach bauen, mit eigenem Material: „bau mir &lt;Name&gt;“. Höchstens zehn Baupläne je Spieler</td></tr>
 <tr><td><code>/creator listen &lt;Creator&gt; | stop</code></td><td>alle</td><td>Mithören (Probephase, mit der Fernsicht freigeschaltet): du hörst den Creator und siehst oben Ort, Leben und was er gerade denkt — ohne Bild, auch wenn er im Nether oder End ist. Du spielst dabei normal weiter. Geht ein angesehener Creator durchs Portal, bietet die Meldung [mithören] an</td></tr>
-<tr><td><code>/creator menu</code></td><td>alle</td><td>Creator-Menü (mit Mod im Client): Jetzt (was gerade geht), Mein Dorf (wer macht was, was fehlt), Siedlungen (dein Ruf), Fehden (Revanche), Spielmodi (Turnier, Manhunt), Zuschauen (wer was tut) und Einstellungen. Was gerade nicht geht, steht grau mit Grund da. Eine Taste dafür legst du unter Steuerung → Creator Civilizations fest; jeder Knopf tut dasselbe wie der passende /creator-Befehl</td></tr>
+<tr><td><code>/creator menu</code></td><td>alle</td><td>Creator-Menü (mit Mod im Client, Taste K): Jetzt (offene Aufträge mit Restzeit, was gerade geht), Mein Dorf (wer macht was, was fehlt), Siedlungen (dein Ruf), Fehden (Revanche), Spielmodi (Turnier, Manhunt), Zuschauen (wer was tut, Inventar dessen, dem du folgst), Einstellungen (auch die Einstiegs-Tipps) und Hilfe (Beispielsätze, die Zeichen vor den Namen, wichtige Befehle, Link zur Anleitung). Was gerade nicht geht, steht grau mit Grund da. Eine Taste dafür legst du unter Steuerung → Creator Civilizations fest; jeder Knopf tut dasselbe wie der passende /creator-Befehl</td></tr>
 <tr><td><code>/creator gags on|off</code></td><td>alle</td><td>Running Gags: off = die Creator machen keine Witze mehr über dich (Essen, Schlaf, Lieblingswaffe …); on = wieder an. Dasselbe wie „Hör auf mit den Witzen“ im Chat</td></tr>
 <tr><td><code>/creator board on|off</code></td><td>alle</td><td>Drachenrennen-Tafel: in der Seitenleiste die fünf Expeditionsführer, die auf dem Weg zum Drachen am weitesten sind (Stufe L1 Nether … L13); erreicht einer eine neue Stufe, zeigt eine Leiste oben 10 Sekunden lang, wer und was. off blendet sie für dich aus</td></tr>
 <tr><td><code>/creator tournament start &lt;Namen…&gt;</code></td><td>alle</td><td>Turnier: 2–8 Creator in deiner Nähe treten im K.-o.-System gegeneinander an, mit eigener Ausrüstung. Jeder Kampf endet, bevor einer unter 2 Herzen fällt — niemand stirbt, niemand verliert etwas. Angeschlagene und Expeditionsführer mitten im Auftrag sagen ab. Der Sieger kommt in die Chronik. Mit „ich“ in der Namensliste kämpfst du selbst mit (Überlebensmodus) — auch für dich endet jeder Kampf vor 2 Herzen</td></tr>
@@ -578,6 +591,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator manhunt accept|decline &lt;id&gt; · /creator manhunt stop</code></td><td>alle</td><td>der Zustimmungsfrage zustimmen oder sie ablehnen (die Knöpfe tun dasselbe); stop bricht eine laufende Jagd ohne Wertung ab</td></tr>
 <tr><td><code>/creator newbie</code></td><td>alle</td><td>noch einmal wie ein Neuling entdecken: die Creator bieten dir alles wieder an, als hättest du es nie benutzt (Ruf, Fehden und Bitten bleiben)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>alle</td><td>Ruhe: die Creator bieten dir nichts mehr von sich aus an; Antworten auf deine Fragen bleiben</td></tr>
+<tr><td><code>/creator tips [on|off]</code></td><td>alle</td><td>Einstiegs-Tipps in der ersten Spielstunde ein- oder ausschalten (jeder Tipp kommt nur einmal)</td></tr>
 <tr><td><code>/live</code></td><td>alle</td><td>anklickbarer Link zur Live-Seite (was die Creator gerade machen, Karte, Siedlungen). Ist sie auf dem Server nicht eingeschaltet, sagt der Befehl, wie ein Admin das tut</td></tr>
 <tr><td><code>/guide</code></td><td>alle</td><td>anklickbarer Link zu dieser Anleitung in der Sprache deines Spiels (dazu der Link zur anderen Sprache)</td></tr>
 <tr class=grp><th colspan=3>Voice Chat</th></tr>

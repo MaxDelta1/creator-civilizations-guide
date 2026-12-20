@@ -283,22 +283,17 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.5.0</h3>
+<h3>New in 1.5.1</h3>
 <ul>
-  <li><b>They understand what you mean, not just fixed wording.</b> Of 196 typical chat sentences they now understand 171 (before: 76).</li>
-  <li><b>New topics, answered from the world:</b> who owns a house or chest, who lives in the village and leads it, who they're at odds with, where you last died, what time it is, what another creator is doing, how the menu (key K) and orders work. Plus small talk ("brb", "idk", "thx", jokes).</li>
-  <li><b>Follow-ups</b> like "why?", "where exactly?" or "really?" refer to the last topic. If they only half understand you, they ask back instead of dodging.</li>
-  <li><b>"Be quiet" works:</b> creators nearby talk less for a few minutes.</li>
-  <li><b>Less talking over each other:</b> at dusk or with news one creator speaks and others answer him, instead of five saying the same line.</li>
-  <li><b>Clear buttons:</b> first the question, then buttons that say what they do, e.g. <b>[bring 12 wool]</b> <b>[no thanks]</b>.</li>
-  <li>A creator nearby congratulates you on milestones (first diamonds, the Nether, the dragon …).</li>
-  <li>After you die, a creator tells you the direction and distance to your things.</li>
-  <li>Crouch twice in front of a creator and he crouches back.</li>
-  <li>About one in three fighters crafts an iron spear once he has sword and armour, and charges mobs with it.</li>
-  <li>Creators take tridents from nearby Drowned, throw them at mobs and fetch them back.</li>
-  <li>No more internal item names in requests ("any:minecraft:bread|…" is now "food").</li>
-  <li>"Don't kill me" or "don't follow me" are no longer taken as orders.</li>
-  <li>English messages no longer contain German settlement names.</li>
+  <li><b>New lines from 1.5.0 now use the creators' own neural voices</b> (follow-ups, mod help, congratulations, comfort, spear and trident …). This needs a new voice pack download once.</li>
+  <li><b>The yellow "!" works as it should.</b> It means this creator has a task for you. Before, he often didn't mention it when you talked to him. Now he brings it up as soon as you talk to him or walk up and look at him.</li>
+  <li><b>Emergency calls:</b> "save me" makes a creator come and protect you, "run" makes him flee with you from nearby mobs, "go away" makes him stop following you.</li>
+  <li><b>Rankings:</b> ask "who is the richest?" or "who is the best fighter?" and they answer with real numbers.</li>
+  <li><b>Watch and look inside:</b> while you follow a creator with <code>/creator follow &lt;name&gt;</code>, you can open his inventory (<code>/creator inv</code>), even in survival.</li>
+  <li><b>Name markers explained:</b> ask "what does the ! mean?". Yellow ! = a task for you, red » = your rival, gold * = just had a special moment, gold ^ = tournament champion.</li>
+  <li><b>Tips for new players:</b> in your first hour a few short tips appear in chat (how to talk to creators, the !, the menu key, watching, the guide). Each only once; a button turns them off.</li>
+  <li><b>Menu (key K):</b> "Now" shows your open tasks with progress and time left. New tab "Help" with example sentences, the name markers, the main commands and the guide. "Watch" has a button to view the inventory of the creator you follow; "Settings" can turn the tips off.</li>
+  <li><b>Greeting in villages:</b> when you enter a village for the first time in a day, a creator there greets you by name and tells you what's going on (building, short of beds or food, festival, under attack).</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -323,6 +318,14 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 when – the server log will then show exactly what happened.</div>
 
 <h2 id="talk">Talking to creators</h2>
+<h3>Marks before a name</h3>
+<ul>
+  <li><b style="color:#e6c200">!</b> (yellow): he has a task for you. You are in his village and have no open task there yet. Walk up and look at him, or talk to him: he says what he needs, buttons to accept.</li>
+  <li><b style="color:#d33">»</b> (red): your rival. He has beaten you and holds a title against you, or you beat him three times in a row: a rematch is open.</li>
+  <li><b style="color:#d4a017">*</b> (gold): he had a special moment in the last five minutes (an achievement, an exciting moment).</li>
+  <li><b style="color:#d4a017">^</b> (gold): the reigning tournament champion.</li>
+  <li>At most one mark per creator, within 64 blocks. Ask a creator “what does the ! mean?” and he explains it too.</li>
+</ul>
 <h3>In chat (T key)</h3>
 <ul>
   <li>Put the <b>name</b> at the start or end, case doesn't matter: <code>archvale, how are you?</code> · <code>what are you up to, Bolt?</code> ·
@@ -333,6 +336,9 @@ when – the server log will then show exactly what happened.</div>
   <li><b>Playing alone?</b> Then you don't need names at all: every line, orders included, goes to the creator you are looking at,
       otherwise to the one you last talked to or the nearest one. He hears you from far away, too.</li>
   <li>With other players on the server, look at a creator within 6 blocks and give your order without a name. Otherwise orders need the name.</li>
+  <li><b>Emergency</b>: <code>save me</code>, or <code>help!</code> with a monster around – the nearest creator comes along and protects you.
+      <code>run!</code> – if a monster is there, he flees with you. <code>go away</code> – he stops following you and makes room. Only the whole line counts: <code>don't go away</code> is no call.</li>
+  <li><b>Rankings</b>: <code>who is the richest?</code> (diamonds and emeralds in the pack) · <code>who is the best fighter?</code> (duels and tournament fights won).</li>
   <li><b>Everyone at once</b>: start with <code>everyone</code>, <code>everybody</code>, <code>guys</code> or <code>all of you</code> – <code>everyone, follow me</code> · <code>guys, who has iron?</code>. It reaches the creators within 24 blocks (up to 6). For orders each one decides for himself (rank, mood), and only the nearest replies for the group (“3 of us are in, …”); questions are answered by the nearest one.</li>
   <li><b>Language</b>: creators answer in the language you write in (English, German, Spanish). Until you have written something, they talk to you in your Minecraft language (Options → Language).</li>
   <li>If you address a creator by name, <b>he always replies</b> – even if he doesn't understand the sentence. Only
@@ -376,6 +382,11 @@ question comes first, then the buttons, and they say what they're about (“brin
 <p><b>They notice you</b>: if you pull off something big (first diamonds, the Nether, the End, the dragon, your first monster …), a creator
 nearby cheers and says your name – at most every five minutes. After you die, one who is nearby comforts you and tells you which way and how
 far your things are (not if a creator killed you). Crouch twice quickly in front of a creator and he crouches back.</p>
+<p><b>Visiting</b>: when you walk into a settlement, a resident greets you by name and says what is going on – whether they are under attack,
+celebrating, short of beds or food, or what they are building. Once per settlement and game day; nobody greets you if you are unwelcome there or
+at war with it.</p>
+<p><b>Starter tips</b>: during your first hour of play a few short gray tips appear (talking to creators, the yellow “!”, the menu,
+“/creator follow”, “/guide”), each only once. Turn them off with the button behind them or “/creator tips off”.</p>
 <h3>Relationships</h3>
 <p>Every creator has a relationship with you from −100 to 100. It comes from trading, gifts, praise, insults,
 attacks, theft and challenges, and slowly fades (one point per game day). It decides how friendly he talks,
@@ -392,7 +403,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 
 <h2 id="topics">Conversation topics</h2>
 <p>A few examples per topic (German and Spanish work the same way). Typos in unknown words are forgiven.</p>
-<details><summary>Show all 76 topics</summary>
+<details><summary>Show all 78 topics</summary>
 <table><tr><th>You say, for example</th><th>Answer</th></tr>
 <tr><td><code>where is the fortress</code> · <code>where's the fortress</code> · <code>where is a nether fortress</code> · <code>where can i find a fortress</code> · <code>where is the nearest fortress</code></td><td>where a Nether fortress is, if one has been spotted</td></tr>
 <tr><td><code>where is the stronghold</code> · <code>where is the end portal</code> · <code>where's the end portal</code> · <code>where can i find the end portal</code></td><td>where the stronghold with the End portal is, if found</td></tr>
@@ -470,6 +481,8 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 <tr><td><code>really</code> · <code>for real</code> · <code>are you sure</code> · <code>seriously</code> · <code>fr</code> · <code>you sure</code></td><td>“really?” — he confirms his last answer with fresh facts</td></tr>
 <tr><td><code>what do you mean</code> · <code>huh</code> · <code>i don't understand</code> · <code>i dont understand</code> · <code>say that again</code> · <code>come again</code></td><td>“what do you mean?” — he says his last answer differently</td></tr>
 <tr><td><code>how many</code> · <code>when</code> · <code>who</code> · <code>how long</code> · <code>and then</code> · <code>tell me more</code></td><td>“how many?”, “when?”, “who?” — more on the last topic</td></tr>
+<tr><td><code>who is the richest</code> · <code>whos the richest</code> · <code>who's the richest</code> · <code>who is richest</code> · <code>who has the most diamonds</code> · <code>who has the most emeralds</code></td><td>which creator is the richest — diamonds and emeralds in the pack</td></tr>
+<tr><td><code>who is the best fighter</code> · <code>whos the best fighter</code> · <code>who's the best fighter</code> · <code>who is the strongest</code> · <code>who fights best</code> · <code>who is the best warrior</code></td><td>who the best fighter is — duels and tournament fights won</td></tr>
 </table>
 </details>
 
@@ -522,7 +535,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 84 commands</summary>
+<details><summary>Show all 85 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -533,7 +546,7 @@ matches several, you get the normal error message.</p>
 <tr class=grp><th colspan=3>Overview</th></tr>
 <tr><td><code>/creator list</code></td><td>everyone</td><td>all creators with language, how many are in the world</td></tr>
 <tr><td><code>/creator info &lt;creator&gt;</code></td><td>everyone</td><td>language, categories, roles, skills; in the world: position, health, hunger, task, whether he's asleep, stuck or ready to shoot</td></tr>
-<tr><td><code>/creator inv [creator]</code></td><td>spectator / creative / operator</td><td>view a creator's inventory (view only): 36 slots, armour, both hands; without a name, the creator you are spectating</td></tr>
+<tr><td><code>/creator inv [creator]</code></td><td>spectator / creative / operator; anyone while following</td><td>view a creator's inventory (view only): 36 slots, armour, both hands; without a name, the creator you are spectating. While you follow a creator with /creator follow you can see his inventory in survival too ([view inventory] button in the chat) — his only, not anyone else's</td></tr>
 <tr><td><code>/creator situation</code></td><td>everyone</td><td>the situation in a few lines: way to the Ender Dragon, expedition leaders and what they carry, settlements and what they lack, last night, deaths</td></tr>
 <tr><td><code>/creator news [count]</code></td><td>everyone</td><td>server chronicle (default 10, at most 50 entries)</td></tr>
 <tr><td><code>/creator buildings</code></td><td>everyone</td><td>which buildings creators can build (types with styles, custom blueprints) and how to order them</td></tr>
@@ -557,7 +570,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>everyone</td><td>remote view: watch a creator live, even far away — your body stays where it is and is unprotected. Always allowed in your own world, for your village and your companion; for other settlements you need guest standing first. Survival/adventure only, on solid ground, no monsters nearby; damage or a nearby monster ends the view at once, as does Esc. Needs the current mod on your client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>everyone</td><td>show a build: stand by a creator who can see you, start recording and build something (at most 16 blocks per side). done turns it into a blueprint — only your own blocks that are still standing. Every creator can then build it with their own material: "build me &lt;name&gt;". At most ten blueprints per player</td></tr>
 <tr><td><code>/creator listen &lt;Creator&gt; | stop</code></td><td>everyone</td><td>listen in (trial phase, enabled together with remote view): you hear the creator and see their location, health and what they are thinking at the top — no picture, even in the Nether or the End. You keep playing normally. When a watched creator goes through a portal, the message offers [listen in]</td></tr>
-<tr><td><code>/creator menu</code></td><td>everyone</td><td>creator menu (needs the mod on your client): Now (what you can do right now), My village (who does what, what is missing), Settlements (your standing), Feuds (rematch), Game modes (tournament, manhunt), Watch (who is doing what) and Settings. Anything unavailable is greyed out with the reason. Bind a key under Controls → Creator Civilizations; every button does the same as the matching /creator command</td></tr>
+<tr><td><code>/creator menu</code></td><td>everyone</td><td>creator menu (needs the mod on your client, key K): Now (open tasks with time left, what you can do right now), My village (who does what, what is missing), Settlements (your standing), Feuds (rematch), Game modes (tournament, manhunt), Watch (who is doing what, the inventory of the one you follow), Settings (including starter tips) and Help (example sentences, the signs in front of names, key commands, link to this guide). Anything unavailable is greyed out with the reason. Bind a key under Controls → Creator Civilizations; every button does the same as the matching /creator command</td></tr>
 <tr><td><code>/creator gags on|off</code></td><td>everyone</td><td>running gags: off = the creators stop joking about you (food, sleep, favourite weapon …); on = back on. Same as saying "stop the jokes" in chat</td></tr>
 <tr><td><code>/creator board on|off</code></td><td>everyone</td><td>dragon race board: the sidebar shows the five expedition leaders furthest along the road to the dragon (stage L1 Nether … L13); when one reaches a new stage, a bar at the top shows who and what for 10 seconds. off hides it for you</td></tr>
 <tr><td><code>/creator tournament start &lt;Namen…&gt;</code></td><td>everyone</td><td>tournament: 2–8 creators near you fight knockout rounds with their own gear. Every fight ends before anyone drops below 2 hearts — nobody dies, nobody loses anything. Injured creators and expedition leaders on a mission decline. The winner goes into the chronicle. Put "me" in the list of names to fight yourself (survival mode) — your fights also end before 2 hearts</td></tr>
@@ -566,6 +579,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator manhunt accept|decline &lt;id&gt; · /creator manhunt stop</code></td><td>everyone</td><td>accept or decline the consent question (the buttons do the same); stop ends a running hunt without a result</td></tr>
 <tr><td><code>/creator newbie</code></td><td>everyone</td><td>discover everything again like a newcomer: the creators offer everything again as if you'd never used it (standing, feuds and requests stay)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>everyone</td><td>quiet mode: the creators stop offering you things on their own; answers to your questions stay</td></tr>
+<tr><td><code>/creator tips [on|off]</code></td><td>everyone</td><td>turn the starter tips of your first hour on or off (each tip comes only once)</td></tr>
 <tr><td><code>/live</code></td><td>everyone</td><td>clickable link to the live page (what the creators are doing, map, settlements) in your game language. If the server hasn't switched it on, it tells you how an admin does that</td></tr>
 <tr><td><code>/guide</code></td><td>everyone</td><td>clickable link to this guide in your game language (plus a link to the other language)</td></tr>
 <tr class=grp><th colspan=3>Voice chat</th></tr>

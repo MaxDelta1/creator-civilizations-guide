@@ -71,7 +71,8 @@ und Stimmen sind erfunden bzw. synthetisch und niemandem nachgebildet; fragst du
       Werkzeug, Essen, Stein, Unterschlupf vor der ersten Nacht (ein Loch im Boden; am Wasser ohne Weg an Land mauern sie sich an Ort
       und Stelle ein).</li>
   <li><b>Voice Chat</b> (im Modpack dabei) brauchst du nur, um <b>mit ihnen zu sprechen</b>: Taste <b>V</b> öffnet die
-      Einstellungen, Mikrofon wählen (Push-to-talk oder Sprachaktivierung).</li>
+      Einstellungen, Mikrofon wählen (Push-to-talk oder Sprachaktivierung). Beim ersten Sprechen schaltet der Operator bzw. der
+      Weltbesitzer die Spracherkennung mit einem Klick ein (rund 610 MB, Rechner ab 6 GB RAM).</li>
 </ul>
 <h3>Creator finden</h3>
 <p><code>/creator info &lt;name&gt;</code> nennt die Koordinaten, <b>F3</b> zeigt deine eigenen.
@@ -293,17 +294,12 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.5.1</h3>
+<h3>Neu in 1.5.2</h3>
 <ul>
-  <li><b>Die neuen Sätze aus 1.5.0 sprechen die Creator jetzt mit ihrer eigenen Neural-Stimme</b> (Nachfragen, Hilfe zur Mod, Glückwunsch, Trost, Speer und Dreizack …). Dafür wird das Stimmenpaket einmal neu geladen.</li>
-  <li><b>Das gelbe „!“ funktioniert wie gedacht.</b> Es heißt: Dieser Creator hat eine Aufgabe für dich. Bisher erwähnte er sie oft nicht, wenn du ihn angesprochen hast. Jetzt nennt er sie, sobald du ihn ansprichst oder zu ihm gehst und ihn ansiehst.</li>
-  <li><b>Notrufe:</b> „rette mich“ – ein Creator kommt und beschützt dich, „lauf“ – er flieht mit dir vor Monstern in der Nähe, „geh weg“ – er hört auf, dir zu folgen.</li>
-  <li><b>Ranglisten:</b> Frag „Wer ist der Reichste?“ oder „Wer ist der beste Kämpfer?“, sie antworten mit echten Zahlen.</li>
-  <li><b>Zuschauen und reinschauen:</b> Folgst du einem Creator mit <code>/creator follow &lt;Name&gt;</code>, kannst du sein Inventar öffnen (<code>/creator inv</code>), auch im Überlebensmodus.</li>
-  <li><b>Zeichen vor den Namen erklärt:</b> Frag „Was bedeutet das !?“. Gelbes ! = Aufgabe für dich, rotes » = dein Rivale, goldenes * = gerade ein besonderer Moment, goldenes ^ = Turniersieger.</li>
-  <li><b>Tipps für neue Spieler:</b> In der ersten Stunde kommen ein paar kurze Tipps im Chat (Creator ansprechen, das !, Menütaste, Zuschauen, Anleitung). Jeder nur einmal, abschaltbar.</li>
-  <li><b>Menü (Taste K):</b> „Jetzt“ zeigt deine offenen Aufgaben mit Fortschritt und Restzeit. Neuer Reiter „Hilfe“ mit Beispielsätzen, den Zeichen vor den Namen, den wichtigsten Befehlen und der Anleitung. „Zuschauen“ hat einen Knopf für das Inventar des Creators, dem du folgst; in „Einstellungen“ lassen sich die Tipps abschalten.</li>
-  <li><b>Gruß im Dorf:</b> Betrittst du ein Dorf zum ersten Mal am Tag, grüßt dich ein Creator mit Namen und sagt, was gerade los ist (es wird gebaut, Betten oder Essen fehlen, Fest, Angriff).</li>
+  <li><b>Mit den Creatorn per Mikrofon sprechen, auf jedem Server.</b> Mit Simple Voice Chat verstehen die Creator jetzt, was du sagst (Deutsch, Englisch, Spanisch). Bisher lief die Spracherkennung nur auf unserem Testrechner, dein Mikrofon erreichte niemanden.</li>
+  <li><b>Ein Klick zum Einschalten:</b> Wenn du zum ersten Mal sprichst, bekommt der Operator bzw. der Weltbesitzer einen Knopf. Die Spracherkennung ist ein zusätzlicher Download (rund 610 MB) und läuft auf dem Server bzw. deinem PC. Sie braucht einen Rechner ab 6 GB Arbeitsspeicher und belegt rund 2,5 GB, während jemand spricht. Befehle: <code>/creator listen accept</code>, <code>decline</code>, <code>status</code>.</li>
+  <li><b>Kurze Antworten zählen:</b> „Ja“, „Nein“, „Wo bist du?“ werden in der Sprache verstanden, die du zuletzt gesprochen hast.</li>
+  <li><b>Namen werden auch verhört gefunden:</b> „Garten Fritz“ erreicht Gartenfritz, „Hi Banner“ erreicht Highbanner (bei Unsicherheit fragt er nach).</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -311,7 +307,7 @@ Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</
 <p><b>Ich werde beim Betreten eines Servers getrennt.</b><br><i>„Dieser Server braucht die Mod Creator Civilizations … auch auf deinem Client“</i>: die Mod im Spiel installieren (Link in der Meldung, oder die <code>.mrpack</code> des Servers). <i>„Deine Creator-Civilizations-Version (…) passt nicht zum Server (…)“</i>: die Mod auf die Version des Servers aktualisieren. Verschiedene Versionsnummern sind in Ordnung, solange sich für Clients nichts geändert hat — der Server weist nur Clients ab, die wirklich nicht passen. Eine graue Chatzeile <i>„Creator Civilizations ist auf diesem Server nicht installiert“</i> heißt: der Server hat die Mod nicht — du kannst dort normal spielen, nur ohne Creator (einmal je Server; <code>"serverModHint": false</code> in <code>config/creatorcivilizations/client.json</code> schaltet sie ab).</p>
 <p><b>Die Creator stehen eingefroren im Kreis.</b><br>Das ist der Startkreis. Ein Operator (oder wer in <code>start.ownerUuids</code> steht) schreibt <code>go</code>, <code>los</code> oder <code>start</code> in den Chat — genau das Wort. Im Einzelspieler darf der Besitzer der Welt <code>go</code> auch ohne Cheats schreiben. <code>/creator start status</code> zeigt den Stand.</p>
 <p><b>Ich höre keine Stimmen.</b><br>Regler <i>Optionen → Musik &amp; Geräusche → Erzähler/Stimme &amp; Creator</i> prüfen (die Gesamtlautstärke wirkt mit). Das Stimmenpaket lädt der Server erst, wenn ein Operator oder der Besitzer der Einzelspielerwelt zugestimmt hat (<code>/creator assets status</code> zeigt die Wahl, <code>/creator assets accept</code> erteilt sie), dann im Hintergrund (Log: <code>[assets] … %</code>); ohne Zustimmung oder wenn das scheitert, schreiben die Creator im Chat. Hörweite: <code>voice.range</code> Blöcke (Standard 24).</p>
-<p><b>Brauche ich Simple Voice Chat?</b><br>Nein — zum Hören braucht es nichts extra. Simple Voice Chat ist nur zum <i>Sprechen</i> per Mikrofon und für die Gruppe <i>Creator-Funk</i> (<code>/creator radio</code>). Dann UDP-Port 24454 am Server freigeben.</p>
+<p><b>Brauche ich Simple Voice Chat?</b><br>Nein — zum Hören braucht es nichts extra. Simple Voice Chat ist nur zum <i>Sprechen</i> per Mikrofon und für die Gruppe <i>Creator-Funk</i> (<code>/creator radio</code>). Dann UDP-Port 24454 am Server freigeben. Wenn zum ersten Mal jemand spricht, schaltet ein Operator die Spracherkennung mit einem Klick ein (<code>/creator listen accept</code>): rund 610 MB Download, läuft auf dem Server, braucht ab 6 GB RAM.</p>
 <h3>Im Spiel</h3>
 <p><b>Nachts finde ich niemanden.</b><br>Nachts graben sich die meisten ein Loch, decken es ab und kommen im Morgengrauen wieder heraus. <code>/creator info &lt;name&gt;</code> nennt die Koordinaten, Tab zeigt, wer online ist, <code>/live</code> öffnet die Live-Karte.</p>
 <p><b><code>/live</code> sagt, die Live-Seite sei nicht eingeschaltet.</b><br>Auf einem Server ist die Live-Seite aus, bis der Admin sie einschaltet (siehe <i>Für Server-Admins</i>); bis dahin verlinkt <code>/guide</code> die Anleitung online. Im Einzelspieler ist sie immer an, nur auf dem eigenen Rechner.</p>
@@ -478,7 +474,7 @@ außerdem in der Chronik.</p>
 <tr><td><code>wie spät ist es</code> · <code>wie viel uhr ist es</code> · <code>uhrzeit</code> · <code>wann wird es hell</code> · <code>wann wird es dunkel</code> · <code>wie lange noch bis zur nacht</code></td><td>die Uhrzeit und wie lange es noch bis zur Nacht oder zum Morgen dauert</td></tr>
 <tr><td><code>wann schläfst du</code> · <code>wann gehst du ins bett</code> · <code>geh schlafen</code> · <code>lass uns schlafen</code> · <code>kann man sicher schlafen</code></td><td>wann er schlafen geht und ob gerade Monster in der Nähe sind</td></tr>
 <tr><td><code>sei leise</code> · <code>sei still</code> · <code>seid leise</code> · <code>red nicht so viel</code> · <code>nervt</code> · <code>lass mich in ruhe</code></td><td>die Creator in der Nähe sind ein paar Minuten leiser; Antworten auf deine Fragen kommen weiter</td></tr>
-<tr><td><code>wie öffne ich das menü</code> · <code>wo sind die einstellungen</code> · <code>wie gebe ich befehle</code> · <code>wie lade ich jemanden ein</code> · <code>wie starte ich einen krieg</code> · <code>wie gründe ich ein dorf</code></td><td>wie Menü (Taste K), Befehle, Einladen, Dorfgründung, Anführer und Krieg in der Mod gehen</td></tr>
+<tr><td><code>wie geht das mit dem mikrofon</code> · <code>wie öffne ich das menü</code> · <code>wo sind die einstellungen</code> · <code>wie gebe ich befehle</code> · <code>wie lade ich jemanden ein</code> · <code>wie starte ich einen krieg</code></td><td>wie Menü (Taste K), Befehle, Einladen, Dorfgründung, Anführer und Krieg in der Mod gehen</td></tr>
 <tr><td><code>wo ist fernblick</code> · <code>was macht archvale</code> · <code>mag brickwright mich</code> · <code>ist fernblick dein freund</code></td><td>was ein anderer Creator gerade macht, wo er ist, ob er dich mag und ob er sein Freund ist</td></tr>
 <tr><td><code>frohe weihnachten</code> · <code>herzlichen glückwunsch</code> · <code>glückwunsch</code> · <code>alles gute</code> · <code>frohes neues</code> · <code>guten rutsch</code></td><td>Glückwünsche: Weihnachten, Geburtstag, neues Jahr</td></tr>
 <tr><td><code>erzähl einen witz</code> · <code>erzähl mir einen witz</code> · <code>kennst du einen witz</code> · <code>mach einen witz</code></td><td>er erzählt einen Witz</td></tr>

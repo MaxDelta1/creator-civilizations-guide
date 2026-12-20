@@ -71,7 +71,8 @@ personalities and voices are invented or synthetic and not modelled on anyone; a
       tools, food, stone, a shelter before the first night (a hole in the ground; on water with no way to land they wall themselves in
       on the spot).</li>
   <li><b>Voice chat</b> (included in the modpack) is only needed to <b>talk to them</b>: the <b>V</b> key opens the settings,
-      pick a microphone (push-to-talk or voice activation).</li>
+      pick a microphone (push-to-talk or voice activation). The first time you speak, the operator or world owner turns on speech
+      recognition with one click (about 610 MB, a machine with 6 GB+ RAM).</li>
 </ul>
 <h3>Finding creators</h3>
 <p><code>/creator info &lt;name&gt;</code> gives the coordinates, <b>F3</b> shows yours.
@@ -283,17 +284,12 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.5.1</h3>
+<h3>New in 1.5.2</h3>
 <ul>
-  <li><b>New lines from 1.5.0 now use the creators' own neural voices</b> (follow-ups, mod help, congratulations, comfort, spear and trident …). This needs a new voice pack download once.</li>
-  <li><b>The yellow "!" works as it should.</b> It means this creator has a task for you. Before, he often didn't mention it when you talked to him. Now he brings it up as soon as you talk to him or walk up and look at him.</li>
-  <li><b>Emergency calls:</b> "save me" makes a creator come and protect you, "run" makes him flee with you from nearby mobs, "go away" makes him stop following you.</li>
-  <li><b>Rankings:</b> ask "who is the richest?" or "who is the best fighter?" and they answer with real numbers.</li>
-  <li><b>Watch and look inside:</b> while you follow a creator with <code>/creator follow &lt;name&gt;</code>, you can open his inventory (<code>/creator inv</code>), even in survival.</li>
-  <li><b>Name markers explained:</b> ask "what does the ! mean?". Yellow ! = a task for you, red » = your rival, gold * = just had a special moment, gold ^ = tournament champion.</li>
-  <li><b>Tips for new players:</b> in your first hour a few short tips appear in chat (how to talk to creators, the !, the menu key, watching, the guide). Each only once; a button turns them off.</li>
-  <li><b>Menu (key K):</b> "Now" shows your open tasks with progress and time left. New tab "Help" with example sentences, the name markers, the main commands and the guide. "Watch" has a button to view the inventory of the creator you follow; "Settings" can turn the tips off.</li>
-  <li><b>Greeting in villages:</b> when you enter a village for the first time in a day, a creator there greets you by name and tells you what's going on (building, short of beds or food, festival, under attack).</li>
+  <li><b>Talk to the creators with your microphone, on every server.</b> With Simple Voice Chat, the creators now understand what you say (English, German, Spanish). Before, speech recognition only worked on our test machine, so your microphone reached nobody.</li>
+  <li><b>One click to turn it on:</b> the first time you speak, the operator or the world owner gets a button. Speech recognition is an extra download (about 610 MB) that runs on the server or your PC. It needs a machine with 6 GB of RAM or more and uses about 2.5 GB while someone talks. Commands: <code>/creator listen accept</code>, <code>decline</code>, <code>status</code>.</li>
+  <li><b>Short answers count:</b> "yes", "no", "where are you?" are understood in the language you last spoke.</li>
+  <li><b>Names are found even when misheard:</b> "Garten Fritz" reaches Gartenfritz, "Hi Banner" reaches Highbanner (he asks back if unsure).</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -301,7 +297,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <p><b>I get disconnected when joining a server.</b><br><i>"This server needs the mod Creator Civilizations … on your client too"</i>: install the mod in your game (link in the message, or the server's <code>.mrpack</code>). <i>"Your Creator Civilizations version (…) doesn't match the server (…)"</i>: update the mod to the server's version. Different version numbers are fine as long as nothing changed for clients — the server only turns away clients that really don't fit. A gray chat line <i>"Creator Civilizations isn't installed on this server"</i> means the server doesn't have the mod — you can play there normally, there are just no creators (shown once per server; <code>"serverModHint": false</code> in <code>config/creatorcivilizations/client.json</code> turns it off).</p>
 <p><b>The creators stand frozen in a circle.</b><br>That's the start circle. An operator (or someone in <code>start.ownerUuids</code>) types <code>go</code>, <code>los</code> or <code>start</code> in chat — just that word. In singleplayer the world's owner may type <code>go</code> too, no cheats needed. <code>/creator start status</code> shows the state.</p>
 <p><b>I don't hear any voices.</b><br>Check the slider <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i> (Master applies too). The server downloads the voice pack only after an operator or the singleplayer world's owner has agreed (<code>/creator assets status</code> shows the choice, <code>/creator assets accept</code> gives it), then in the background (log: <code>[assets] … %</code>); without consent, or if that fails, the creators write in chat. Voices reach you within <code>voice.range</code> blocks (default 24).</p>
-<p><b>Do I need Simple Voice Chat?</b><br>No — hearing the creators needs nothing extra. Simple Voice Chat is only for <i>talking</i> to them with your microphone and for the <i>Creator-Funk</i> radio group (<code>/creator radio</code>). Then open UDP port 24454 on the server.</p>
+<p><b>Do I need Simple Voice Chat?</b><br>No — hearing the creators needs nothing extra. Simple Voice Chat is only for <i>talking</i> to them with your microphone and for the <i>Creator-Funk</i> radio group (<code>/creator radio</code>). Then open UDP port 24454 on the server. The first time someone speaks, an operator turns on speech recognition with one click (<code>/creator listen accept</code>): about 610 MB download, runs on the server, needs 6 GB+ RAM.</p>
 <h3>In game</h3>
 <p><b>I can't find anyone at night.</b><br>At night most creators dig a hole, cover it and come out at dawn. <code>/creator info &lt;name&gt;</code> gives coordinates, Tab shows who is online, <code>/live</code> opens the live map.</p>
 <p><b><code>/live</code> says the live page isn't switched on.</b><br>On a server the live page is off until the admin turns it on (see <i>For server admins</i>); until then <code>/guide</code> links the guide online. In singleplayer it is always on, only on your own computer.</p>
@@ -466,7 +462,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 <tr><td><code>what time is it</code> · <code>when is it morning</code> · <code>how long until night</code> · <code>when does it get dark</code></td><td>the time of day and how long until night or morning</td></tr>
 <tr><td><code>when do you sleep</code> · <code>when do you go to bed</code> · <code>go to sleep</code> · <code>let's sleep</code> · <code>is it safe to sleep</code></td><td>when he goes to sleep and whether monsters are nearby right now</td></tr>
 <tr><td><code>be quiet</code> · <code>you talk too much</code> · <code>stop talking</code> · <code>so annoying</code> · <code>leave me alone</code></td><td>the creators nearby are quieter for a few minutes; answers to your questions still come</td></tr>
-<tr><td><code>how do i open the menu</code> · <code>where are the settings</code> · <code>how do i give orders</code> · <code>how do i invite someone</code> · <code>how do i start a war</code> · <code>how do i found a village</code></td><td>how the menu (key K), orders, inviting, founding a village, leading and war work in the mod</td></tr>
+<tr><td><code>how does the microphone work</code> · <code>how do i open the menu</code> · <code>where are the settings</code> · <code>how do i give orders</code> · <code>how do i invite someone</code> · <code>how do i start a war</code></td><td>how the menu (key K), orders, inviting, founding a village, leading and war work in the mod</td></tr>
 <tr><td><code>where is fernblick</code> · <code>what is archvale doing</code> · <code>does brickwright like me</code> · <code>is fernblick your friend</code></td><td>what another creator is doing, where he is, whether he likes you and whether he is his friend</td></tr>
 <tr><td><code>merry christmas</code> · <code>happy birthday</code> · <code>congratulations</code> · <code>congrats</code> · <code>happy new year</code> · <code>happy holidays</code></td><td>good wishes: Christmas, birthday, new year</td></tr>
 <tr><td><code>tell me a joke</code> · <code>do you know a joke</code> · <code>got any jokes</code></td><td>he tells a joke</td></tr>

@@ -89,6 +89,8 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
   <li>Ein funktionierendes Dorf braucht je Mitglied ein Bett, Vorrat für ein paar Tage, bewässerte Felder und mindestens drei Dorfbauwerke — die Bauern verteilen sich auf eigene Felder, ein Creator holt die Herde ins Gehege. Den Stand zeigt die Live-Seite.</li>
   <li>Bauen im Stil des Bioms — oder nach deinen eigenen <code>.nbt</code>-/<code>.schem</code>-Bauplänen</li>
   <li>Gemeinsames Lager, Handel, Geschenke, Nahrungshilfe zwischen Siedlungen — wirf einem Creator etwas Brauchbares hin, und eure Beziehung steigt</li>
+  <li><b>Bestell dir eine Burg:</b> Im Menü „Mein Dorf“ oder mit <code>/creator village castle yes</code> gibst du eine kleine Burg in Auftrag. Die Bewohner bauen sie Stück für Stück, suchen bei Überfällen im Hof Schutz und halten vom Turm Wache</li>
+  <li>Steinwege und Laternen, sobald ein Dorf sie sich leisten kann, Wölfe gegen Monster, Katzen, die Creeper fernhalten, und Handel mit Dorfbewohnern</li>
   <li><b>Tag und Nacht:</b> Creator ziehen in ihre Häuser ein, mit Bett, Ofen und Truhe, und gehen abends heim. Nachts drehen Wachen ihre Runden, die anderen arbeiten drinnen. Für Stein, Holz, Saat und Essen schauen sie zuerst in die Truhen des Dorfs</li>
   <li>Verteidigungsnächte gegen Monsterwellen — der Anführer kündigt sie am Abend an, die Bewaffneten sammeln sich in der Mitte</li>
   <li>Herausforderungen und Clan-Einladungen — auch für dich</li>
@@ -168,8 +170,22 @@ und baut den Startkreis <b>dort auf, wo du stehst</b>. Danach wieder <code>go</c
       nachts drehen Wachen ihre Runden, die anderen arbeiten drinnen.</li>
   <li><b>Wege und Tochterdörfer</b>: Benachbarte Dörfer bauen einen beleuchteten Weg zueinander. Ist ein Dorf voll und satt, ziehen ein paar
       Bewohner los und gründen in der Nähe ein neues. Auch Creator ohne Zuhause suchen sich neues Land.</li>
+  <li><b>Steinwege und Laternen</b>: Hat ein Dorf (ab der Stufe Dorf) genug zu essen und mehr Stein und Kupfer im Lager, als es für Häuser und Werkzeug
+      braucht, pflastert es seine Wege nach und nach und ersetzt die Fackeln daran durch Laternen. Was du gebaut hast, bleibt stehen, auch deine Fackeln.</li>
   <li><b>Palisade</b>: ab der Stufe Dorf baut eine Siedlung einen Zaun aus Baumstämmen um sich, die Tore zuerst, und lässt deine Bauten in
       Ruhe. In deinem eigenen Dorf wirst du vorher gefragt (<code>/creator village wall yes|no</code>).</li>
+  <li><b>Wölfe</b>: Hat ein Creator Knochen dabei und sieht einen wilden Wolf, zähmt er ihn, höchstens einen je Creator und vier je Siedlung. Der Wolf begleitet ihn
+      und hilft gegen Monster. Dich, andere Creator und zahme Tiere greift er nie an, auch nicht im Duell oder bei einem Überfall.
+      Tiere, die du an der Leine hast, die einen Namen tragen oder die du gerade fütterst, lassen Creator in Ruhe.</li>
+  <li><b>Katzen</b>: Mit rohem Kabeljau oder Lachs lockt ein Creator eine wilde Katze an und führt sie heim, eine je Creator und zwei je Siedlung. Dort bleibt sie
+      sitzen, und Creeper halten Abstand.</li>
+  <li><b>Handel mit Dorfbewohnern</b>: Steht ein Dorfbewohner mit einem Beruf in Sichtweite, verkauft ein Creator ihm, was wirklich übrig ist, und kauft mit den
+      Smaragden, was ihm fehlt: Rüstung, ein Bett oder Enderperlen. Eisen, Kohle, Baumaterial für laufende Baustellen und Essen, das im Dorf fehlt, behält er.
+      Deine eigenen Dorfbewohner lässt er in Ruhe: Er handelt nur in Dörfern, die schon in der Welt standen, und mit fahrenden Händlern.</li>
+  <li><b>Burg</b>: Für dein eigenes Dorf kannst du eine kleine Burg bestellen, im Menü „Mein Dorf“ oder mit <code>/creator village castle yes</code>. Ab der
+      Stufe Dorf suchen die Bewohner einen Platz, nennen dir seine Koordinaten und bauen sie Stück für Stück, den Bergfried zuerst. Sie brauchen dafür rund 450 Bruchstein, leg gern welchen in
+      die Dorftruhe. Bei einem Überfall suchen Unbewaffnete im Burghof Schutz, und die Nachtwache schaut vom Turm. Stehen dort Blöcke von dir, warten sie, bis du sie wegnimmst.
+      Ungefragt baut dir niemand eine Burg.</li>
   <li><b>Streit und Überfälle</b>: Dörfer zerstreiten sich über gestohlenes Essen oder wenn jemand zu nah am anderen Dorf jagt und Holz fällt.
       Auf ein Ultimatum kann ein Überfall folgen, immer bei Tag und mit etwa einer Minute Vorwarnung. Kommen die Räuber durch, nehmen sie einen Teil der Vorräte,
       zertrampeln ein paar Pflanzen und lassen Tiere frei. Höchstens gehen eine Tür, ein Fenster und ein paar Fackeln kaputt; das repariert das Dorf
@@ -299,17 +315,15 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.6.0</h3>
+<h3>Neu in 1.7.0</h3>
 <ul>
-  <li><b>Wähle, wie viele Creator mitspielen:</b> Solange alle im Startkreis warten, klickst du im Chat oder im Menü (K) auf 8, 16 oder 32 oder schreibst <code>/creator start count 10</code>. Ohne Konfigurationsdatei, ohne Neustart. Die Wahl gilt für diese Welt und nur vor dem „go“; wer schon unterwegs ist, wird nie entfernt.</li>
-  <li><b>Mehrere Creator in einem Befehl:</b> <code>/creator command</code>, <code>/creator tournament start</code> und <code>/creator manhunt start</code> nehmen jetzt mehrere Namen und bei Operatoren auch Selektoren wie <code>@e[type=creatorcivilizations:creator,distance=..30]</code>. <code>/creator command stay all</code> erreicht alle geladenen Creator.</li>
-  <li><b>Gemeinsame Werkzeugtruhe:</b> Dorfbewohner legen doppeltes, noch gutes Werkzeug ins Dorflager. Wem eins fehlt, zum Beispiel nach einem Tod, der sieht zuerst dort nach, bevor er ein neues baut.</li>
-  <li><b>Manhunt unter Creatorn:</b> Lass sie einander jagen und schau zu. <code>/creator manhunt teams &lt;Läufer&gt; vs &lt;Jäger&gt;</code>, <code>teams all</code>, oder klick die Teams im Menü (K) zusammen. Hält ein Läufer 8 Minuten durch, gewinnen die Läufer; sind alle gefangen, gewinnen die Jäger. Ein besiegter Jäger ist nach 90 Sekunden wieder dabei, ein Läufer hat nur ein Leben. Alle leihen sich dieselbe Ausrüstung, niemand stirbt (auch nicht in Hardcore), und jeder bekommt seine Sachen zurück.</li>
-  <li><b>Gesetzlose (ab Werk aus):</b> Einschalten im Menü (K), mit <code>/creator outlaws on</code> oder mit <code>"civilization": {"outlaws": true}</code>. Ab Spieltag 3 können sich zwei Creator von ihrem Dorf lossagen und andere Creator ausrauben, die schwächer und allein unterwegs sind. Niemand stirbt daran, das Opfer verliert höchstens zwei Stapel zu je 16 und nie Ausrüstung. Nach drei Niederlagen oder zehn Spieltagen suchen sich die beiden wieder ein Dorf. Dich greifen sie von sich aus nicht an, außer du hast Keine Gnade gewählt.</li>
-  <li><b>Hinterhalte:</b> Bei Keine Gnade kündigt sich ein Trupp, der es auf deine Schätze abgesehen hat, nicht mehr sofort an. Er schleicht sich heran, wartet geduckt, wenn du auf ihn zuläufst, und angesagt wird er, sobald du ihn bemerken kannst. Beim Manhunt duckt sich die Wache am Portal, bis du herauskommst.</li>
-  <li><b>Keine Gnade zerschlägt Truhen:</b> Räuber zerschlagen jetzt bis zu zwei Truhen, die sie ausgeräumt haben. Was sie nicht wollten, fällt heraus.</li>
-  <li>Creator jagen keine zahmen Tiere mehr, zum Beispiel deine Katze oder dein Pferd.</li>
-  <li>Creator handeln nicht mehr mit Kartografen; das konnte den Server lange blockieren.</li>
+  <li><b>Bestell dir eine Burg:</b> Im Menü „Mein Dorf“ (K) oder mit <code>/creator village castle yes</code> gibst du in deinem eigenen Dorf eine kleine Burg in Auftrag. Ab der Stufe Dorf suchen die Bewohner einen Platz, nennen dir die Koordinaten und bauen sie Stück für Stück, den Bergfried zuerst. Sie brauchen rund 450 Bruchstein; mit Stein in der Dorftruhe geht es schneller. Bei einem Überfall suchen Unbewaffnete im Burghof Schutz, und die Nachtwache hält vom Turm Ausschau. Was du auf den Burgplatz setzt, bleibt stehen; nur Fackeln aus der Zeit vor dieser Version oder vor der Gründung des Dorfs können verschwinden, weil niemand notiert hat, von wem sie sind. Ungefragt baut niemand eine Burg.</li>
+  <li><b>Steinwege und Laternen:</b> Ein Dorf, das satt ist und Stein übrig hat, pflastert nach und nach seine Wege und ersetzt die Fackeln daran durch Laternen. Deine eigenen Fackeln und Wege bleiben. In Welten aus älteren Versionen bleiben vorhandene Wege und Fackeln, wie sie sind.</li>
+  <li><b>Creator handeln mit Dorfbewohnern:</b> In Dörfern, die schon in der Welt standen, und mit fahrenden Händlern verkaufen sie, was wirklich übrig ist, und kaufen, was ihnen fehlt, zum Beispiel Rüstung, ein Bett oder Enderperlen. Deine eigenen Dorfbewohner lassen sie in Ruhe.</li>
+  <li><b>Wölfe:</b> Ein Creator mit Knochen zähmt einen wilden Wolf. Der begleitet ihn und hilft gegen Monster. Dich, andere Creator und zahme Tiere greift er nie an.</li>
+  <li><b>Katzen:</b> Mit rohem Fisch locken Creator wilde Katzen an und bringen sie heim. Die Katze bleibt im Dorf, und Creeper halten Abstand.</li>
+  <li><b>Deine Tiere gehören dir:</b> Creator jagen und zähmen keine Tiere mehr, die du an der Leine hast, die ein Namensschild tragen oder die du gerade fütterst.</li>
+  <li><b>Behoben: Der Server blieb in großen Dörfern stehen.</b> Die Überlegung, wie man an etwas schwer Auffindbares wie ein Bett kommt, konnte den Server minutenlang anhalten. Diese Planung hat jetzt eine Obergrenze.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -553,7 +567,7 @@ Clan. Nicht bestanden: −5, neuer Versuch nach einem halben Spieltag. Challenge
 In allen Befehlen mit Spieler oder Creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) reicht der <b>Name</b> (auch ohne Umlaute, „feldhueter“) oder ein <b>eindeutiger Anfang</b> („fern“); passt der Anfang
 auf mehrere, kommt die normale Fehlermeldung.</p>
-<details><summary>Alle 89 Befehle zeigen</summary>
+<details><summary>Alle 90 Befehle zeigen</summary>
 <table><tr><th>Befehl</th><th>Wer darf</th><th>Wofür</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>Operator oder start.ownerUuids</td><td>Creator im Startkreis loslaufen lassen</td></tr>
@@ -585,6 +599,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>alle</td><td>dein eigenes Dorf umbenennen (im Chat: „nenn das Dorf Eichenhain“)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>alle</td><td>in deinem eigenen Dorf eine Aufgabe verteilen (im Chat: „du bist jetzt unser Bauer“)</td></tr>
 <tr><td><code>/creator village wall yes | no</code></td><td>alle</td><td>Palisade um dein eigenes Dorf: erlauben oder verbieten, jederzeit änderbar</td></tr>
+<tr><td><code>/creator village castle yes | no</code></td><td>alle</td><td>für dein eigenes Dorf eine Burg in Auftrag geben oder den Bau anhalten (auch im Menü „Mein Dorf“)</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>alle</td><td>jemanden in dein eigenes Dorf aufnehmen oder ihm absagen, wenn er einziehen möchte (im Chat reicht „ja“ oder „nein“)</td></tr>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>alle</td><td>Fernsicht: du siehst den Creator live, auch weit weg — dein Körper bleibt stehen und ist ungeschützt. Immer frei in deiner eigenen Welt, für dein Dorf und deinen Begleiter; bei fremden Siedlungen erst ab Ruf Gast. Nur im Überlebens-/Abenteuermodus, auf festem Boden, ohne Monster in der Nähe; Schaden oder ein nahes Monster beenden die Ansicht sofort, Esc ebenso. Braucht die aktuelle Mod im Client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>alle</td><td>Bauweise zeigen: stell dich zu einem Creator, der dich sieht, starte die Aufnahme und bau etwas (höchstens 16 Blöcke je Kante). Mit done wird daraus ein Bauplan — nur deine eigenen, noch stehenden Blöcke. Jeder Creator kann ihn danach bauen, mit eigenem Material: „bau mir &lt;Name&gt;“. Höchstens zehn Baupläne je Spieler</td></tr>

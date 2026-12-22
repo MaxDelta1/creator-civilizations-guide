@@ -89,6 +89,8 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li>A working village needs a bed per member, food for a few days, watered fields and at least three village buildings — farmers spread out to fields of their own, one creator brings the herd into the pen. The live page shows how far they are.</li>
   <li>Builds in the style of the local biome — or your own <code>.nbt</code> / <code>.schem</code> blueprints</li>
   <li>Shared storage, trading, gifts, food aid between settlements — toss a creator something useful and your relationship improves</li>
+  <li><b>Order a castle:</b> ask your village for a small castle in the “My village” menu or with <code>/creator village castle yes</code>. The villagers build it piece by piece, shelter in its courtyard during raids and keep watch from the tower</li>
+  <li>Stone roads and lanterns once a village can afford them, wolves that help against monsters, cats that keep creepers away, and trading with villagers</li>
   <li><b>Day and night:</b> Creators move into their houses with bed, furnace and chest, and go home in the evening. At night guards walk their rounds while the others work inside. For stone, wood, seeds and food they check the village chests first</li>
   <li>Defence nights against monster waves — the leader announces them in the evening, the armed members gather in the centre</li>
   <li>Challenges and clan invites — for you, too</li>
@@ -157,8 +159,22 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
       go home; at night guards walk their rounds while the others work inside.</li>
   <li><b>Roads and daughter villages</b>: neighboring villages build a lit road to each other. When a village is full and has enough food, a few
       villagers leave and found a new one nearby. Creators without a home look for new land, too.</li>
+  <li><b>Stone roads and lanterns</b>: when a village (village tier or higher) has enough food and more stone and copper in its chests than it needs for houses and
+      tools, it paves its roads bit by bit and swaps the torches beside them for lanterns. Anything you built stays, including your torches.</li>
   <li><b>Palisade</b>: from the village tier on, a settlement builds a fence of tree trunks around itself, gates first, and leaves your buildings
       alone. In your own village they ask you first (<code>/creator village wall yes|no</code>).</li>
+  <li><b>Wolves</b>: a creator who carries bones and sees a wild wolf tames it, one per creator and four per settlement at most. The wolf follows him and helps
+      against monsters. It never attacks you, other creators or tame animals, not even in a duel or a raid.
+      Creators leave animals alone that you keep on a lead, that have a name or that you are feeding right now.</li>
+  <li><b>Cats</b>: with raw cod or salmon a creator lures a wild cat and leads it home, one per creator and two per settlement. It stays there, sitting, and
+      creepers keep their distance.</li>
+  <li><b>Trading with villagers</b>: when a villager with a profession is in sight, a creator sells him what is really left over and spends the emeralds on what he
+      lacks: armor, a bed or ender pearls. He keeps iron, coal, materials for ongoing builds and food that his village needs.
+      He leaves your own villagers alone and only trades in villages that came with the world and with wandering traders.</li>
+  <li><b>Castle</b>: you can order a small castle for your own village, in the “My village” menu or with <code>/creator village castle yes</code>. From the
+      village tier on, the villagers look for a spot, tell you its coordinates and build it piece by piece, the keep first. It takes about 450 cobblestone, so feel free to put some in the
+      village chest. During a raid, unarmed villagers take shelter in the courtyard, and the night watch keeps a lookout from the tower. If your blocks are in the way, they wait
+      until you remove them. Nobody builds you a castle unasked.</li>
   <li><b>Quarrels and raids</b>: villages fall out over stolen food, or when someone hunts and logs too close to the other village. An ultimatum can
       lead to a raid, always by day and with about a minute's warning. If they get through, raiders take part of the stores, trample a few crops and let animals out. At
       most, a door, a window and a few torches break, and the village repairs them itself. Your buildings and chests are off limits, and your own
@@ -288,17 +304,15 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.6.0</h3>
+<h3>New in 1.7.0</h3>
 <ul>
-  <li><b>Choose how many creators join:</b> while everyone waits in the start circle, click 8, 16 or 32 in the chat or in the menu (K), or type <code>/creator start count 10</code>. No config file and no restart needed. The choice applies to this world, and only before "go"; creators who are already on their way are never removed.</li>
-  <li><b>Several creators in one command:</b> <code>/creator command</code>, <code>/creator tournament start</code> and <code>/creator manhunt start</code> now take several names and, for operators, selectors such as <code>@e[type=creatorcivilizations:creator,distance=..30]</code>. <code>/creator command stay all</code> reaches every loaded creator.</li>
-  <li><b>Shared tool chest:</b> villagers put spare tools that are still in good shape into the village storage. Anyone missing a tool, for example after dying, checks there first before crafting a new one.</li>
-  <li><b>Manhunt between creators:</b> let them hunt each other while you watch. <code>/creator manhunt teams &lt;runners&gt; vs &lt;hunters&gt;</code>, <code>teams all</code>, or click the teams together in the menu (K). The runners win if one of them lasts 8 minutes, the hunters win if they catch everyone. A beaten hunter is back after 90 seconds; a runner only has one life. All of them borrow the same gear, nobody dies (hardcore included), and everyone gets their own things back.</li>
-  <li><b>Outlaws (off by default):</b> turn them on in the menu (K), with <code>/creator outlaws on</code> or with <code>"civilization": {"outlaws": true}</code>. From day 3 on, two creators may turn their backs on their village and rob other creators who are weaker and out alone. Nobody dies from it, the victim loses at most two stacks of 16 and never any gear. Beaten three times, or after ten days, the two look for a village again. They don't attack you on their own unless you chose No Mercy.</li>
-  <li><b>Ambushes:</b> with No Mercy, a group that is after your valuables no longer announces itself right away. It sneaks up, waits crouched if you walk towards it, and you're told as soon as you could notice it. In a manhunt, the hunter guarding a portal crouches until you come through.</li>
-  <li><b>No Mercy smashes chests:</b> raiders now smash up to two chests they have emptied. Whatever they didn't want drops out.</li>
-  <li>Creators no longer hunt tame animals such as your cat or horse.</li>
-  <li>Creators no longer trade with cartographers; that could freeze the server for a long time.</li>
+  <li><b>Order a castle:</b> ask your own village for a small castle in the "My village" menu (K) or with <code>/creator village castle yes</code>. From the village tier on, the villagers look for a spot, tell you its coordinates and build it piece by piece, the keep first. It takes about 450 cobblestone; it goes faster if you put some into the village chest. During a raid, unarmed villagers take shelter in the courtyard, and the night watch looks out from the tower. Anything you place on the castle site stays; only torches from before this version or from before the village was founded may be cleared, because nobody noted who placed them. Nobody builds a castle unless you ask.</li>
+  <li><b>Stone roads and lanterns:</b> a village that has enough food and spare stone paves its roads bit by bit and swaps the torches beside them for lanterns. Your own torches and paths stay. In worlds from older versions, roads and torches that are already there stay as they are.</li>
+  <li><b>Creators trade with villagers:</b> in villages that came with the world and with wandering traders, they sell what is really left over and buy what they lack, such as armor, a bed or ender pearls. They leave your own villagers alone.</li>
+  <li><b>Wolves:</b> a creator with bones tames a wild wolf, which then follows them and helps against monsters. It never attacks you, other creators or tame animals.</li>
+  <li><b>Cats:</b> creators lure wild cats with raw fish and bring them home. The cat stays in the village, and creepers keep their distance.</li>
+  <li><b>Your animals are yours:</b> creators no longer hunt or tame animals that you keep on a lead, that have a name tag or that you are feeding right now.</li>
+  <li><b>Fixed: server freezes in grown villages.</b> Working out how to get something hard to find, such as a bed, could stop the server for minutes. That planning now has a limit.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -540,7 +554,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 89 commands</summary>
+<details><summary>Show all 90 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -572,6 +586,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator village rename &lt;Name&gt;</code></td><td>everyone</td><td>rename your own village (in chat: “rename the village to Oak Hollow”)</td></tr>
 <tr><td><code>/creator village job &lt;Creator&gt; &lt;farmer|builder|miner|guard|none&gt;</code></td><td>everyone</td><td>hand out a job in your own village (in chat: “you are our farmer now”)</td></tr>
 <tr><td><code>/creator village wall yes | no</code></td><td>everyone</td><td>palisade around your own village: allow or forbid it, change it at any time</td></tr>
+<tr><td><code>/creator village castle yes | no</code></td><td>everyone</td><td>order a castle for your own village or put the work on hold (also in the “My village” menu)</td></tr>
 <tr><td><code>/creator village welcome | refuse &lt;Creator&gt;</code></td><td>everyone</td><td>welcome someone who wants to move into your own village, or turn them away (in chat, “yes” or “no” is enough)</td></tr>
 <tr><td><code>/creator follow &lt;Creator&gt; | stop</code></td><td>everyone</td><td>remote view: watch a creator live, even far away — your body stays where it is and is unprotected. Always allowed in your own world, for your village and your companion; for other settlements you need guest standing first. Survival/adventure only, on solid ground, no monsters nearby; damage or a nearby monster ends the view at once, as does Esc. Needs the current mod on your client</td></tr>
 <tr><td><code>/creator teach start &lt;Name&gt; | done | cancel</code></td><td>everyone</td><td>show a build: stand by a creator who can see you, start recording and build something (at most 16 blocks per side). done turns it into a blueprint — only your own blocks that are still standing. Every creator can then build it with their own material: "build me &lt;name&gt;". At most ten blueprints per player</td></tr>

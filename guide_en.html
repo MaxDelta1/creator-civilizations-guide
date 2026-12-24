@@ -95,7 +95,7 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li>Defence nights against monster waves — the leader announces them in the evening, the armed members gather in the centre</li>
   <li>Challenges and clan invites — for you, too</li>
   <li><b>Villages with a story:</b> Neighboring villages build roads to each other, found daughter villages and protect themselves with palisades. They can also fall out, send ultimatums and raid each other, and at night spies sneak over. There's a warning before every raid, and your own buildings are off limits. If a village goes hungry for too long, its people rise up and elect a new leader</li>
-  <li><b>Outlaws (optional):</b> turn them on in the menu (K) or with <code>/creator outlaws on</code>. Two creators turn their backs on their village and rob others who are weaker and out alone. Nobody dies from it, and the victim keeps their gear</li>
+  <li><b>Outlaws:</b> two creators turn their backs on their village and rob others who are weaker and out alone. Nobody dies from it, and the victim keeps their gear. Turn them off in the menu (K) or with <code>/creator outlaws off</code></li>
   <li><b>No Mercy:</b> choose it and a group that wants your valuables sneaks up on you instead of announcing itself. Raiders also smash chests they have emptied</li>
   <li>War against you only with your consent: declining has no consequences, <code>/creator war never</code> turns war declarations to you off for good</li>
 </ul>
@@ -187,10 +187,9 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
   <li><b>Uprisings</b>: if a village goes hungry for too long or too many people die, the villagers demand a change. Put food in their chests and
       they'll calm down. Otherwise they elect a new leader after three days, and the second time, some of them leave for good. Nobody votes you out
       of a village you founded. To turn it off: <code>"civilization": {"uprisings": false}</code>.</li>
-  <li><b>Outlaws</b> (off by default): turn them on with <code>/creator outlaws on</code>, in the menu (key K, game modes) or with <code>"civilization": {"outlaws": true}</code>.
-      From day 3 on, two creators may then turn their backs on their village. They rob other creators who are weaker, alone and far from any village. Nobody dies from it; the victim loses
+  <li><b>Outlaws</b>: from day 3 on, two creators may turn their backs on their village. They rob other creators who are weaker, alone and far from any village. Nobody dies from it; the victim loses
       at most two stacks of 16, never any gear. After three defeats or ten days the two look for a village again. They won't attack you on their own unless you chose No Mercy.
-      <code>/creator outlaws</code> shows how things stand.</li>
+      <code>/creator outlaws</code> shows how things stand. To turn them off: <code>/creator outlaws off</code>, the menu (key K, game modes) or <code>"civilization": {"outlaws": false}</code>.</li>
   <li><b>Distance between villages</b>: new settlements keep at least 48 blocks from existing ones (scouts 64, daughter villages 96 to 192). For more room
       between villages: <code>"civilization": {"villageSpacing": 128}</code> in <code>server.json</code>; values below the default have no effect.</li>
   <li><b>Death</b>: the inventory drops like a player's; after 10 seconds he respawns at his own bed (otherwise at world spawn).
@@ -306,18 +305,40 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.9.0</h3>
+<h3>New in 1.10.0</h3>
 <ul>
-  <li><b>Go on expeditions together:</b> say "let's go to the Nether" and the creator takes you along, waits when you fall behind, and moves on alone if you don't follow for a while. "Go to the Nether" still sends them alone. Only the server owner, admins and players the creator is friends with can send one, and whoever sent them can call it off.</li>
-  <li><b>Building in big villages:</b> creators now place lying logs that need support, so taiga houses, village squares and gate arches no longer stop halfway. They step off the block they want to place, stand on real ground while building walls and towers, and leave spots alone that can't be built. New buildings no longer block a neighbor's front door or sit on the planned town wall.</li>
-  <li><b>Less standing around in towns:</b> if one building job is on hold, creators take the next one. They ask a founder who is online even when far away, climb out of caves under the village and hollows under houses, and an established town no longer moves away.</li>
-  <li><b>Front doors stay clear:</b> creators no longer put furnaces, dirt or fields in front of doors, and clear their own doors when something blocks them. That can include old dirt, wheat or empty farmland right in front of a creator's door.</li>
-  <li><b>Animals:</b> creators lead two animals home at once, close gaps in the pen that a crafting table left open, and leave animals in other people's pens alone. Animals in a villager's pen are no longer hunted unless a starving creator finds nothing else.</li>
-  <li><b>Fewer deaths:</b> creators no longer dig themselves in to fight an Enderman. In our 100-day test world, 15 of 49 such fights ended in death. They also no longer walk off a cliff next to water, get stuck at the top of a waterfall, or mine the last block holding them above a cave.</li>
-  <li><b>Less getting stuck:</b> creators without a sword push through cobwebs, creators no longer hang in a narrow stream because the current holds them in place, and they get out of a bed that stands under a low roof.</li>
-  <li><b>Smoother play in big villages:</b> looking for a building site no longer freezes the server for up to a second.</li>
-  <li><b>More voices:</b> many lines that arrived since 1.5.1 now use the creators' own neural voices, in English and German, the most frequent ones first. The remaining lines keep the standard voice for now. The voice pack downloads once again.</li>
-  <li><b>Outlaws (still off by default):</b> spies also drop stolen armor they are wearing.</li>
+  <li><b>What you build stays yours:</b> creators no longer build on your roof, yard or farm, level your ground, or fill in a pit you dug. They keep your ores, your item frames and your unfinished portals, and don't relight a portal you put out. This covers what you build from this version on; older builds are only recognized in part.</li>
+  <li><b>Your farm, animals and furnaces are yours:</b> creators no longer harvest what you planted, use your furnaces and composters, sleep in your bed while you are away, or slaughter animals you fed, bred or fenced in. If you ask a creator for farm work, they may work on your field.</li>
+  <li><b>Your inventory is safe in manhunts and duels:</b> if you were dead or offline at the wrong moment when a manhunt with a fresh inventory or a kit duel ended, the items you had put aside could be lost. They are now kept until you are back.</li>
+  <li><b>Your first chest is yours right away:</b> in a new world, creators could treat the first chest you placed near their village as unowned for up to about ten minutes.</li>
+  <li><b>Fair fights on Hard:</b> creators hit you as hard as another player would. Before, the monster bonus of Hard difficulty made them half again as strong.</li>
+  <li><b>Follow and defend by command:</b> creators now come to whoever gives the command, even if they have no owner. An order ends when you have been gone for a while, so nobody waits for you forever.</li>
+  <li><b>Chat:</b> a creator who promised you something now does it or tells you why not. "Yes" answers the latest question, only a real offer ends a war, and strangers get small favors like bread or torches, but no valuables.</li>
+  <li><b>Careful in fights and in the End:</b> creators don't throw or shoot through friends, villagers and pets, don't set off blasts next to houses, and don't bring the dragon back while a player is in the End or has built there.</li>
+  <li><b>Better hunts:</b> hunters dig their way to a runner who has walled themselves in, and a creator on the run keeps moving instead of sitting in a shelter or mine until they are found. If you start a hunt before you typed "go", the creators now tell you what is missing. Before, the hunt ran while they stood frozen in the start circle.</li>
+  <li><b>Building like a player:</b> creators now move to a spot where they can see the block they are placing. Before, they placed 60% of their blocks through walls or around corners; in our test world it is now about 15%. Houses take a little longer, but just as many get finished. They also no longer use up the materials of the house for a way out of the building site.</li>
+  <li><b>Your own blueprints:</b> tall buildings such as lighthouses get finished with scaffolding, and the server log names the blocks in a blueprint that creators can't place.</li>
+  <li><b>Roads to the neighbors:</b> creators finish roads to the next village and get to far-off lanterns. Before, their own paving counted as a wall. In our 100-day test world, all 10 attempts worked, up from none.</li>
+  <li><b>Out of the mine with you:</b> creators who follow you climb out of deep mines and caves by themselves. If they lack blocks, they take rock from the wall, never from your builds. In a group they leave the way out open until the last one is up, and whoever protects you no longer waits below while a monster attacks you above. Before, they stayed below.</li>
+  <li><b>No more stragglers:</b> two creators no longer block each other at the same door for minutes; one lets the other go first. And if you call a creator out of a covered night hole, they climb out at once, even without a pickaxe and even if you stand further down the hill.</li>
+  <li><b>Smarter against blazes:</b> a weak or burning creator stays behind cover. Before, they reached it and ran straight back into the line of fire.</li>
+  <li><b>Doors that lead somewhere:</b> if the ground outside a house door has become a pit, creators dig a step so nobody gets trapped inside.</li>
+  <li><b>Life in the village:</b> creators with nothing left to do no longer stand around like statues. They visit each other, meet at the village center or go for a stroll, and go back to work as soon as there is some.</li>
+  <li><b>Fields stay intact:</b> creators no longer jump across farmland while sprinting, which used to trample crops.</li>
+  <li><b>Herding:</b> shepherds no longer try to lure sheep against a current. In our test world, that had cost two of them 42% of their time.</li>
+  <li><b>No more balancing on fences:</b> creators cross a fence straight or walk around it. Before, they tried to walk along the top, slipped off and kept jumping at the same fence, sometimes for minutes.</li>
+  <li><b>Fewer deaths and dead ends:</b> creators no longer get buried by sand while digging their way up, no longer sidestep into lava while fighting on its shore, swim to the wall and climb out of flooded caves, go around the core of a bastion, get to an elytra that dropped behind the ship's wall, and no longer get stuck next to the dragon egg while recovering it. When they tower up under a low ceiling, they no longer bump their heads over and over.</li>
+  <li><b>Safer trips to the Nether:</b> creators no longer cut corners next to lava falls, which used to set them on fire. Before they go back to where they died in the Nether, they take a sword and shield from the village store or craft them, and their stairs to the portal keep away from the cave that killed them. Without a sword, they hit with their pickaxe instead of their fists. They now sneak across magma blocks, so the hot ground no longer hurts them, and if their pickaxe breaks on the way back to their things, they craft a new one from what they carry. They also head home before they run out of food, not only once they are nearly dead. In tight portal rooms, they step all the way out of the portal, so it doesn't pull them back in.</li>
+  <li><b>Items on the move:</b> creators wait until something they dropped, dug or traded for has landed. Before, they sometimes walked off while it was still falling, for example with ender pearls from piglins. They also find the dragon egg after its longest jumps.</li>
+  <li><b>Death places survive a restart:</b> creators still go back for their things after you restart the world.</li>
+  <li><b>Less wasted walking:</b> creators digging side by side no longer give up when another one takes the block first. They reach chests and beds inside houses through the door instead of climbing on the roof, share out repair work, and no longer run back and forth with a spare iron sword.</li>
+  <li><b>Smelting:</b> creators without coal heat with planks, and the furnace no longer goes out between two pieces of fuel.</li>
+  <li><b>Fair blame and fair pay:</b> if you help a village fend off a raid, you no longer count as the attacker. Only whoever takes something out of a chest is blamed for it. If you leave in the middle of a trade or a bet, you get what you are owed when you come back. Emeralds you throw one by one count as one bet, and late ones come back to you.</li>
+  <li><b>Events:</b> two fight events no longer run at the same time, a siege leaves no monsters behind, and after the banner game your banner always comes back to you, with its pattern and name.</li>
+  <li><b>Switching worlds:</b> if you left a single-player world and opened another one, creators could remember places and appointments from the first. Now every world starts clean. The live map keeps a separate folder per world, so it is redrawn once after the update.</li>
+  <li><b>PvP off means off:</b> with PvP turned off, creators don't declare war on you or raid your village.</li>
+  <li><b>Voice input:</b> recordings are deleted right after they are understood, including leftovers from a crash.</li>
+  <li><b>Outlaws are now on by default:</b> from time to time, two creators leave their village, set up a camp and rob other creators. By day they keep watch around it and warm themselves at their campfire. Nobody dies in a robbery. You can switch them off in the menu.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -331,6 +352,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <p><b><code>/live</code> says the live page isn't switched on.</b><br>On a server the live page is off until the admin turns it on (see <i>For server admins</i>); until then <code>/guide</code> links the guide online. In singleplayer it is always on, only on your own computer.</p>
 <p><b>A creator doesn't understand me.</b><br>Every creator understands German, English and Spanish and answers in the language you write in. Playing alone, you don't need a name. With other players on the server, look at a creator or start or end your line with their name.</p>
 <p><b><code>/creator list</code> or <code>/creator say</code> says creators are placed but not loaded.</b><br>That's normal when no player is nearby or the server is paused — their area isn't loaded. They're still there.</p>
+<p><b>I started a manhunt, but nobody comes after me.</b><br>The command is <code>/creator manhunt start all</code>, with <i>start</i> in it. Type <code>go</code> first if the creators are still waiting in the start circle: they can't move before that. Then click <i>start the hunt</i> in the chat within five minutes; only then does the hunt begin, with a 60-second head start for you. It needs survival mode. On a server with other players, only creators within 128 blocks of you join, and creators on their way to the dragon stay out.</p>
 <p><b>PvP is too hard.</b><br><code>/creator shield &lt;always|often|sometimes|rarely|never&gt;</code> sets how often creators raise their shield against <i>you</i> (only you, saved).</p>
 <h3>For server admins</h3>
 <p><b>My macOS server only speaks some lines.</b><br>There is no standalone Piper build for macOS; with your consent the server downloads the sherpa-onnx speech engine instead and speaks lines outside the voice pack with the same Piper voices. If only pack lines are spoken, the engine is missing: the <code>[assets]</code> log lines say why (no consent, download failed or <code>assets.autoDownload</code> off), or <code>voice.sherpaOnMac</code> is <code>false</code> — one info line in the log says which (details: Discord #installation).</p>
@@ -642,7 +664,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator war allow</code></td><td>everyone (for themselves)</td><td>allow war declarations again (default)</td></tr>
 <tr><td><code>/creator war nomercy on|off</code></td><td>everyone (for themselves)</td><td>No Mercy for your village: raids take everything, your chests included, and smash up to two chests they have emptied (what they didn't want drops out); wounded raiders don't back off; wars against you start after a 50 s warning without asking; outside villages, stronger groups attack you for your valuables. Only with pvp on; also in the menu (key K, modes)</td></tr>
 <tr><td><code>/creator outlaws</code></td><td>everyone</td><td>outlaws: who is robbing right now, how many robberies, how often driven off</td></tr>
-<tr><td><code>/creator outlaws on|off</code></td><td>operators, world owner</td><td>turn outlaws on or off in this world (off by default): two creators rob other creators who are out alone. Nobody dies from it, and they don't attack players on their own. Also in the menu (key K, modes)</td></tr>
+<tr><td><code>/creator outlaws on|off</code></td><td>operators, world owner</td><td>turn outlaws on or off in this world (on by default): two creators rob other creators who are out alone. Nobody dies from it, and they don't attack players on their own. Also in the menu (key K, modes)</td></tr>
 <tr><td><code>/creator war list</code></td><td>everyone</td><td>running and offered wars</td></tr>
 <tr><td><code>/creator war accept &lt;id&gt;</code></td><td>challenged player</td><td>accept a war — the settlement defends itself against you</td></tr>
 <tr><td><code>/creator war decline &lt;id&gt;</code></td><td>challenged player</td><td>decline — no consequences</td></tr>
@@ -655,7 +677,7 @@ matches several, you get the normal error message.</p>
 <tr class=grp><th colspan=3>Equipment</th></tr>
 <tr><td><code>/kit [name]</code></td><td>operator</td><td>a kit for you (without a name: netherite armour); tab completion lists all kits</td></tr>
 <tr><td><code>/kit &lt;name&gt; &lt;target&gt;</code></td><td>operator</td><td>give a kit to a creator or player – equip both sides the same for arranged fights</td></tr>
-<tr><td><code>/kit starter all</code></td><td>operator</td><td>starter kit (stone tools, bread, torches, wood) for every creator; instead of “all” a selector like @e[type=creatorcivilizations:creator,distance=..30] works too. Without a kit, creators start with an empty inventory</td></tr>
+<tr><td><code>/kit starter all</code></td><td>operator</td><td>starter kit (stone tools, bread, torches, wood) for every creator; instead of “all” a selector like @e[type=creatorcivilizations:creator,distance=..30] works too. Works before “go” too, while they wait in the start circle. Without a kit, creators start with an empty inventory</td></tr>
 <tr><td><code>/give &lt;creator&gt; &lt;item&gt; [count]</code></td><td>operator</td><td>put an item into a creator's inventory (like for players)</td></tr>
 <tr class=grp><th colspan=3>Testing &amp; maintenance</th></tr>
 <tr><td><code>/creator siege start</code></td><td>operator</td><td>announce a defence night at the nearest settlement</td></tr>
@@ -672,7 +694,7 @@ matches several, you get the normal error message.</p>
 <p>All of them are invented characters; names and nicknames are made-up names.</p>
 <table><tr><th>Name</th><th>Nicknames</th><th>Language</th><th>Focus</th><th>Challenge</th></tr>
 <tr><td><b>Feldhüter</b></td><td>–</td><td>German</td><td>Project server</td><td>a build trial: make our settlement look nicer</td></tr>
-<tr><td><b>Fernblick</b></td><td>–</td><td>German</td><td>Challenges &amp; hardcore, PvP</td><td>a combat trial: beat a monster wave within 90 seconds</td></tr>
+<tr><td><b>Fernblick</b></td><td>–</td><td>German</td><td>Challenges &amp; hardcore, PvP</td><td>a combat trial: beat two monster waves within 90 seconds</td></tr>
 <tr><td><b>Gartenfritz</b></td><td>–</td><td>German</td><td>Project server</td><td>a build trial: make our settlement look nicer</td></tr>
 <tr><td><b>Giebelbauer</b></td><td>–</td><td>German</td><td>Building, Redstone &amp; tech</td><td>a technical task: a farm module for the settlement</td></tr>
 <tr><td><b>Glutherz</b></td><td>–</td><td>German</td><td>Project server, Redstone &amp; tech, Building</td><td>a technical task: sort out our storage</td></tr>
@@ -693,7 +715,7 @@ matches several, you get the normal error message.</p>
 <tr><td><b>Gearbeard</b></td><td>–</td><td>English</td><td>Building, Redstone &amp; tech</td><td>a technical task: a farm module for the settlement</td></tr>
 <tr><td><b>Highbanner</b></td><td>–</td><td>English</td><td>SMP &amp; story, Challenges &amp; hardcore, Mod adventures</td><td>an escort: get me safely to where I'm going</td></tr>
 <tr><td><b>Quickfoot</b></td><td>–</td><td>English</td><td>Challenges &amp; hardcore, SMP &amp; story</td><td>a scout trial: find a spot far out and come back</td></tr>
-<tr><td><b>Ravenblade</b></td><td>–</td><td>English</td><td>PvP, Lifesteal</td><td>a combat trial: beat a monster wave within 90 seconds</td></tr>
+<tr><td><b>Ravenblade</b></td><td>–</td><td>English</td><td>PvP, Lifesteal</td><td>a combat trial: beat two monster waves within 90 seconds</td></tr>
 <tr><td><b>Roofsmith</b></td><td>–</td><td>English</td><td>Building</td><td>a build trial: make our settlement look nicer</td></tr>
 <tr><td><b>Skyforge</b></td><td>–</td><td>English</td><td>Building, SMP &amp; story</td><td>an escort: get me safely to where I'm going</td></tr>
 <tr><td><b>Steelhowl</b></td><td>–</td><td>English</td><td>SMP &amp; story, Challenges &amp; hardcore, PvP, Lifesteal, Mod adventures</td><td>a defense trial: 90 seconds of monsters at the settlement</td></tr>

@@ -307,20 +307,11 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.13.0</h3>
+<h3>New in 1.13.1</h3>
 <ul>
-  <li><b>Order a chicken farm:</b> say "build a chicken farm", and a creator builds it, pours in the lava and lures the chickens inside. It only says "done" once the farm is running. Expect one or two cooked chickens an hour while someone is nearby.</li>
-  <li><b>Building orders survive setbacks:</b> if the creator dies, night falls or you restart the server, the order stays. If something is missing, it tells you what, tries again the next morning, or carries on right away when you throw it over. "Stop" ends the order at any point.</li>
-  <li><b>Fire safety:</b> creators no longer put wooden houses next to open lava, whether it's in a farm or a lava lake. City walls and castles are still an exception.</li>
-  <li><b>Traps that work:</b> in a fight, creators now lure their opponent across their hidden floor trap in open ground too. In our test they caught about 85 of 100 attackers they tried it on. Players who aren't involved, villagers, golems and pets are safe.</li>
-  <li><b>Secrets stay secret:</b> the lines above creators' heads no longer give away spies, raids, looting or traps. You only read "busy". In Creative and as a spectator you still see everything.</li>
-  <li><b>Works with Jade:</b> if you have Jade installed, look at a creator to see their role, village and what they are doing. Jade is optional.</li>
-  <li><b>Tested with other mods:</b> Jade, JEI, Terralith, Waystones, Xaero's Minimap and World Map, JourneyMap, Lithium, Sodium and Iris on Minecraft 26.4.</li>
-  <li><b>You can put us in your modpack:</b> any modpack on CurseForge or Modrinth may include Creator Civilizations. Please use the original file.</li>
-  <li><b>Fewer lava deaths:</b> creators close off tunnels and stairs when lava flows in, bridge the lava in front of a Nether portal, and put themselves out with a water bucket when they have no food.</li>
-  <li><b>Fewer drownings:</b> creators find their way out of flooded caves and pools with a rock ceiling, and they no longer swim back up a waterfall they are trying to go down.</li>
-  <li><b>Lost items:</b> a creator with a full inventory no longer loses its water bucket, and drinking honey from a stack leaves the empty bottle.</li>
-  <li><b>Clearer sentences:</b> creators name buildings in your language. This fixes sentences that mixed in the wrong word or article.</li>
+  <li><b>Everyone joins the hunt right away:</b> when you start <code>/creator manhunt all</code>, all hunters now drop what they're doing as soon as your head start begins. Before, each one finished their current job first, and in our tests about one in four joined after the head start or not at all. Guests at a village festival now come along too.</li>
+  <li><b>Hunters are shown as hunters:</b> when a hunter attacks you, the line above their head and the Jade panel keep saying "hunting a runner". Before, it switched to "busy" with every hit.</li>
+  <li><b>Creators look right with shaders:</b> with some shaders, such as Bliss, you could see through the creators. That's fixed. If you use your own skins, make every pixel either fully solid or fully transparent.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -329,6 +320,7 @@ Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> 
 <p><b>The creators stand frozen in a circle.</b><br>That's the start circle. An operator (or someone in <code>start.ownerUuids</code>) types <code>go</code>, <code>los</code> or <code>start</code> in chat — just that word. In singleplayer the world's owner may type <code>go</code> too, no cheats needed. Before that you can choose how many join: click 8, 16 or 32 in the chat line, or type <code>/creator start count 10</code>. <code>/creator start status</code> shows the state.</p>
 <p><b>I don't hear any voices.</b><br>Check the slider <i>Options → Music &amp; Sounds → Narrator/Voice &amp; Creators</i> (Master applies too). The server downloads the voice pack only after an operator or the singleplayer world's owner has agreed (<code>/creator assets status</code> shows the choice, <code>/creator assets accept</code> gives it), then in the background (log: <code>[assets] … %</code>); without consent, or if that fails, the creators write in chat. Voices reach you within <code>voice.range</code> blocks (default 24).</p>
 <p><b>Do I need Simple Voice Chat?</b><br>No — hearing the creators needs nothing extra. Simple Voice Chat is only for <i>talking</i> to them with your microphone and for the <i>Creator-Funk</i> radio group (<code>/creator radio</code>); the <b>V</b> key opens its menu (microphone, push-to-talk). Then open UDP port 24454 on the server. The first time someone speaks, an operator turns on speech recognition with one click (<code>/creator listen accept</code>): about 610 MB download, runs on the server, needs 6 GB+ RAM, 3 GB of it free beside Minecraft.</p>
+<p><b>A new world with Terralith gets stuck while it is being created.</b><br>On Minecraft 26.4 this happens now and then with Terralith 3.0.0, also without our mod, mostly when the computer is busy. The log then says <i>Exception generating new chunk</i>. Close the game (force it if it doesn't react) and create the world again; the same seed usually works the next time.</p>
 <h3>In game</h3>
 <p><b>I can't find anyone at night.</b><br>At night most creators dig a hole, cover it and come out at dawn. <code>/creator info &lt;name&gt;</code> gives coordinates, Tab shows who is online, <code>/live</code> opens the live map.</p>
 <p><b><code>/live</code> says the live page isn't switched on.</b><br>On a server the live page is off until the admin turns it on (see <i>For server admins</i>); until then <code>/guide</code> links the guide online. In singleplayer it is always on, only on your own computer.</p>

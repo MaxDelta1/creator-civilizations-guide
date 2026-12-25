@@ -319,20 +319,11 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.13.0</h3>
+<h3>Neu in 1.13.1</h3>
 <ul>
-  <li><b>Bestell dir eine Hühnerfarm:</b> Sag „bau eine Hühnerfarm“, dann baut ein Creator sie, gießt die Lava ein und lockt die Hühner hinein. „Fertig“ sagt er erst, wenn sie läuft. Rechne mit ein, zwei gebratenen Hähnchen je Stunde, solange jemand in der Nähe ist.</li>
-  <li><b>Bauaufträge überstehen Rückschläge:</b> Stirbt der Creator, wird es Nacht oder startest du den Server neu, bleibt der Auftrag bestehen. Fehlt etwas, sagt er dir, was, und versucht es am nächsten Morgen wieder. Wirfst du es ihm zu, macht er gleich weiter. „Hör auf“ beendet den Auftrag jederzeit.</li>
-  <li><b>Brandschutz:</b> Creator stellen keine Holzhäuser mehr neben offene Lava, weder an einer Farm noch an einem Lavasee. Ausgenommen sind noch Stadtmauern und Burgen.</li>
-  <li><b>Fallen, die funktionieren:</b> Im Kampf locken Creator ihren Gegner jetzt auch im freien Gelände über ihre versteckte Bodenfalle. In unserem Test ging das bei rund 85 von 100 Versuchen auf. Unbeteiligte Spieler, Dorfbewohner, Golems und Haustiere sind sicher.</li>
-  <li><b>Geheimes bleibt geheim:</b> Die Zeile über dem Kopf verrät keine Spione, Überfälle, Plünderungen oder Fallen mehr. Dort steht nur noch „beschäftigt“. Im Kreativmodus und als Zuschauer siehst du weiter alles.</li>
-  <li><b>Zusammen mit Jade:</b> Hast du Jade installiert, schau einen Creator an und du siehst seinen Beruf, sein Dorf und was er gerade tut. Jade ist freiwillig.</li>
-  <li><b>Mit anderen Mods getestet:</b> Jade, JEI, Terralith, Waystones, Xaero's Minimap und World Map, JourneyMap, Lithium, Sodium und Iris auf Minecraft 26.4.</li>
-  <li><b>Du darfst uns in dein Modpack aufnehmen:</b> Jedes Modpack auf CurseForge oder Modrinth darf Creator Civilizations enthalten. Bitte nimm die Originaldatei.</li>
-  <li><b>Weniger Tote durch Lava:</b> Creator setzen Gänge und Treppen zu, wenn Lava hereinläuft, bauen sich vor dem Netherportal einen Tritt über die Lava und löschen sich mit dem Wassereimer, wenn sie nichts zu essen haben.</li>
-  <li><b>Weniger Ertrunkene:</b> Creator finden aus überfluteten Höhlen und Becken unter Fels heraus. Wollen sie einen Wasserfall hinab, schwimmen sie nicht mehr wieder hoch.</li>
-  <li><b>Verlorene Gegenstände:</b> Mit vollem Gepäck verliert ein Creator seinen Wassereimer nicht mehr, und nach Honig aus einem Stapel behält er die leere Flasche.</li>
-  <li><b>Klarere Sätze:</b> Creator nennen Bauwerke in deiner Sprache und mit dem richtigen Artikel.</li>
+  <li><b>Alle jagen sofort mit:</b> Startest du <code>/creator manhunt all</code>, lassen jetzt alle Jäger ihre Arbeit liegen, sobald dein Vorsprung beginnt. Vorher machte jeder erst seine Arbeit fertig, und in unseren Tests kam etwa jeder vierte erst nach dem Vorsprung oder gar nicht. Auch Gäste eines Dorffests jagen jetzt mit.</li>
+  <li><b>Jäger stehen als Jäger da:</b> Greift dich ein Jäger an, steht über seinem Kopf und in der Jade-Tafel weiter „dabei, einen Läufer zu jagen“. Vorher sprang die Anzeige bei jedem Schlag auf „beschäftigt“.</li>
+  <li><b>Creator sehen mit Shadern richtig aus:</b> Mit manchen Shadern, etwa Bliss, konntest du durch die Creator hindurchsehen. Das ist behoben. Nutzt du eigene Skins, sollte jeder Punkt ganz deckend oder ganz durchsichtig sein.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -341,6 +332,7 @@ Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</
 <p><b>Die Creator stehen eingefroren im Kreis.</b><br>Das ist der Startkreis. Ein Operator (oder wer in <code>start.ownerUuids</code> steht) schreibt <code>go</code>, <code>los</code> oder <code>start</code> in den Chat — genau das Wort. Im Einzelspieler darf der Besitzer der Welt <code>go</code> auch ohne Cheats schreiben. Vorher kannst du wählen, wie viele mitspielen: in der Chatzeile auf 8, 16 oder 32 klicken oder <code>/creator start count 10</code> schreiben. <code>/creator start status</code> zeigt den Stand.</p>
 <p><b>Ich höre keine Stimmen.</b><br>Regler <i>Optionen → Musik &amp; Geräusche → Erzähler/Stimme &amp; Creator</i> prüfen (die Gesamtlautstärke wirkt mit). Das Stimmenpaket lädt der Server erst, wenn ein Operator oder der Besitzer der Einzelspielerwelt zugestimmt hat (<code>/creator assets status</code> zeigt die Wahl, <code>/creator assets accept</code> erteilt sie), dann im Hintergrund (Log: <code>[assets] … %</code>); ohne Zustimmung oder wenn das scheitert, schreiben die Creator im Chat. Hörweite: <code>voice.range</code> Blöcke (Standard 24).</p>
 <p><b>Brauche ich Simple Voice Chat?</b><br>Nein — zum Hören braucht es nichts extra. Simple Voice Chat ist nur zum <i>Sprechen</i> per Mikrofon und für die Gruppe <i>Creator-Funk</i> (<code>/creator radio</code>); Taste <b>V</b> öffnet sein Menü (Mikrofon, Push-to-talk). Dann UDP-Port 24454 am Server freigeben. Wenn zum ersten Mal jemand spricht, schaltet ein Operator die Spracherkennung mit einem Klick ein (<code>/creator listen accept</code>): rund 610 MB Download, läuft auf dem Server, braucht ab 6 GB RAM, davon 3 GB frei neben Minecraft.</p>
+<p><b>Eine neue Welt mit Terralith bleibt beim Erschaffen hängen.</b><br>Unter Minecraft 26.4 passiert das mit Terralith 3.0.0 ab und zu, auch ohne unsere Mod, meist wenn der Rechner viel zu tun hat. Im Log steht dann <i>Exception generating new chunk</i>. Beende das Spiel (notfalls erzwingen) und erschaff die Welt noch einmal; derselbe Seed klappt beim nächsten Mal meistens.</p>
 <h3>Im Spiel</h3>
 <p><b>Nachts finde ich niemanden.</b><br>Nachts graben sich die meisten ein Loch, decken es ab und kommen im Morgengrauen wieder heraus. <code>/creator info &lt;name&gt;</code> nennt die Koordinaten, Tab zeigt, wer online ist, <code>/live</code> öffnet die Live-Karte.</p>
 <p><b><code>/live</code> sagt, die Live-Seite sei nicht eingeschaltet.</b><br>Auf einem Server ist die Live-Seite aus, bis der Admin sie einschaltet (siehe <i>Für Server-Admins</i>); bis dahin verlinkt <code>/guide</code> die Anleitung online. Im Einzelspieler ist sie immer an, nur auf dem eigenen Rechner.</p>

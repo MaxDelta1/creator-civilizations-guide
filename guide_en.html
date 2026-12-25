@@ -307,23 +307,20 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.12.0</h3>
+<h3>New in 1.13.0</h3>
 <ul>
-  <li><b>See what creators think:</b> a new switch in the creator menu (settings) shows every creator's current thought above their head. It is off by default and only changes what you see.</li>
-  <li><b>Everyday orders work:</b> "come back", "go mining", "leave him alone" and about 200 more everyday orders that creators used to miss now do what you mean.</li>
-  <li><b>Not yet means not yet:</b> "attack the zombie when I say go" no longer starts the fight right away. When you say "don't", "nobody" or "nothing", creators stick to it.</li>
-  <li><b>Reminders count, stories don't:</b> "don't forget to get wood" is an order now, while "I'll get the wood myself" and "did I tell you to get wood?" no longer send anyone off.</li>
-  <li><b>Safer next to lava:</b> creators no longer steer lava into a shaft where others are working, they close lava above their head, and when they burn they use their own water bucket before they run to a pond far away.</li>
-  <li><b>Beds without wiping out the sheep:</b> creators smelt raw iron for shears and leave the sheep alive. Neighbours search in different directions, and a herd they know stays the goal even if the way there is blocked.</li>
-  <li><b>Faster mining:</b> on their way down to iron and diamonds, creators pick up the rubble as they walk instead of waiting after every block. In our test, eight steps take a third less time.</li>
-  <li><b>Pens and building sites:</b> creators close holes in the fence and in front of the gate, no longer get stuck between sheep, skip a pit while an animal stands in it, and give up a planned site once the village has built over it.</li>
-  <li><b>Around bastions, not through them:</b> in the Nether, the detour around a bastion no longer leads right past its core.</li>
-  <li><b>Flooded caves:</b> creators sink down to a deep hole before they plug it, hold their spot against the current and keep their way back to the air open. They never dig away blocks you placed there.</li>
-  <li><b>Digging:</b> grass growing on the dirt no longer makes a creator start the block over again.</li>
-  <li><b>Hand out your own gear:</b> <code>/kit inventory</code> gives all creators a copy of what you are carrying, armour included. Add a name or <code>@a[...]</code> to pick who gets it. This needs operator rights (in singleplayer: cheats on).</li>
-  <li><b>Kits:</b> two kits in a row no longer double anything, and enchanted tools of their own stay safe.</li>
-  <li><b>Manhunts:</b> <code>@r</code>, <code>@a[...]</code> and <code>@e[...]</code> pick creators by the same rules as <code>/kit</code>.</li>
-  <li><b>Every world starts fresh:</b> creators now learn only from your own world. The built-in knowledge from our test worlds did not help them, so we removed it.</li>
+  <li><b>Order a chicken farm:</b> say "build a chicken farm", and a creator builds it, pours in the lava and lures the chickens inside. It only says "done" once the farm is running. Expect one or two cooked chickens an hour while someone is nearby.</li>
+  <li><b>Building orders survive setbacks:</b> if the creator dies, night falls or you restart the server, the order stays. If something is missing, it tells you what, tries again the next morning, or carries on right away when you throw it over. "Stop" ends the order at any point.</li>
+  <li><b>Fire safety:</b> creators no longer put wooden houses next to open lava, whether it's in a farm or a lava lake. City walls and castles are still an exception.</li>
+  <li><b>Traps that work:</b> in a fight, creators now lure their opponent across their hidden floor trap in open ground too. In our test they caught about 85 of 100 attackers they tried it on. Players who aren't involved, villagers, golems and pets are safe.</li>
+  <li><b>Secrets stay secret:</b> the lines above creators' heads no longer give away spies, raids, looting or traps. You only read "busy". In Creative and as a spectator you still see everything.</li>
+  <li><b>Works with Jade:</b> if you have Jade installed, look at a creator to see their role, village and what they are doing. Jade is optional.</li>
+  <li><b>Tested with other mods:</b> Jade, JEI, Terralith, Waystones, Xaero's Minimap and World Map, JourneyMap, Lithium, Sodium and Iris on Minecraft 26.4.</li>
+  <li><b>You can put us in your modpack:</b> any modpack on CurseForge or Modrinth may include Creator Civilizations. Please use the original file.</li>
+  <li><b>Fewer lava deaths:</b> creators close off tunnels and stairs when lava flows in, bridge the lava in front of a Nether portal, and put themselves out with a water bucket when they have no food.</li>
+  <li><b>Fewer drownings:</b> creators find their way out of flooded caves and pools with a rock ceiling, and they no longer swim back up a waterfall they are trying to go down.</li>
+  <li><b>Lost items:</b> a creator with a full inventory no longer loses its water bucket, and drinking honey from a stack leaves the empty bottle.</li>
+  <li><b>Clearer sentences:</b> creators name buildings in your language. This fixes sentences that mixed in the wrong word or article.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -482,7 +479,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 <tr><td><code>how do i counter that</code> · <code>how do i counter you</code> · <code>what beats that</code> · <code>how do i beat you</code> · <code>how do i defend against that</code> · <code>what is the counter</code></td><td>how to counter his last combat trick</td></tr>
 <tr><td><code>who is winning the race</code> · <code>how is the race going</code> · <code>who is in the lead</code> · <code>who is ahead</code> · <code>who leads the race</code></td><td>who leads the race for the world's first advancements</td></tr>
 <tr><td><code>what did you build</code> · <code>what have you built</code> · <code>show me your village</code> · <code>what buildings do you have</code> · <code>what are you building</code> · <code>did you build this</code></td><td>what his settlement has built and what he's building right now</td></tr>
-<tr><td><code>how is your chicken farm</code> · <code>how's your chicken farm</code> · <code>what does your chicken farm do</code> · <code>is your chicken farm running</code> · <code>how is your chicken cooker</code> · <code>how is your machine</code></td><td>how his machine is doing, e.g. the chicken cooker (chickens inside, output in the chest)</td></tr>
+<tr><td><code>how is your chicken farm</code> · <code>how's your chicken farm</code> · <code>what does your chicken farm do</code> · <code>is your chicken farm running</code> · <code>how is your chicken cooker</code> · <code>how is your machine</code></td><td>how his machine is doing, e.g. the chicken farm (chickens inside, output in the chest)</td></tr>
 <tr><td><code>how did you do that</code> · <code>how do you do that</code> · <code>what technique</code> · <code>which technique</code> · <code>what was that</code> · <code>how do you fight</code></td><td>which combat trick he just used and how it works</td></tr>
 <tr><td><code>who is leading</code> · <code>who's leading</code> · <code>who is furthest</code> · <code>road to the dragon</code> · <code>have you been to the nether</code> · <code>can you beat the game</code></td><td>who is furthest along the road to the dragon — stage and advancement (with the dragon race board)</td></tr>
 <tr><td><code>how is the tournament going</code> · <code>who is winning the tournament</code> · <code>is there a tournament</code> · <code>who is fighting now</code></td><td>how the tournament is going — who is fighting or still in</td></tr>

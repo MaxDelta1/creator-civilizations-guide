@@ -319,18 +319,11 @@ und was es verhindert hätte.</p>
 <h2 id="neu">Neu</h2>
 <p>Seit <b>1.0</b> wird jedes Update auf unserem Live-Server geprüft: Creator, Aufträge, Truhen und Siedlungen müssen es überstehen. Vor Updates trotzdem die Welt sichern.
 Feedback und Fehlerberichte im <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>Neu in 1.14.0</h3>
+<h3>Neu in 1.14.1</h3>
 <ul>
-  <li><b>Die Jagd geht durch den Nether weiter:</b> Jäger folgen dir jetzt durch Netherportale und jagen drüben weiter. Die Ortung jede Minute verrät ihnen auch, welches Portal du genommen hast. Gehst du zurück, kommen sie mit. Ist die Jagd vorbei, gehen sie heim.</li>
-  <li><b>Dein Vorsprung zählt auch für sie:</b> Jäger nutzen die 60 Sekunden, um zu essen und aus ihrem Nachtlager zu klettern, statt zu spät dazuzukommen.</li>
-  <li><b>Klarer Sieg gegen den Drachen:</b> Ist der Enderdrache das Ziel der Jagd, gewinnst du, sobald er stirbt, egal wer den letzten Treffer landet.</li>
-  <li><b>Deine Bitten gehen nicht verloren:</b> Hat ein Creator gerade etwas für dich erledigt, als die Jagd begann, erfährst du, dass er danach weitermacht.</li>
-  <li><b>Creator verstehen mehr Alltagssätze:</b> „Hol Holz und Brot her“ bringt dir beides, „geh zum Dorf“ funktioniert, und bei „lass uns nach Hause gehen“ kommen sie mit, statt ohne dich loszulaufen. Der zweite von zwei Wünschen fällt nicht mehr wortlos weg.</li>
-  <li><b>„Geh nach Hause, wenn es dunkel wird“:</b> So eine Bedingung können sich Creator noch nicht merken. Das sagen sie jetzt, statt sofort loszulaufen.</li>
-  <li><b>Pläne in klaren Worten:</b> Fragst du, was ein Creator vorhat, bekommst du keine internen Namen mehr zu hören. Fortschritte stehen mit ihrem Titel aus dem Spiel da, auf Deutsch, Englisch und Spanisch.</li>
-  <li><b>Besserer Tauschhandel:</b> Sind mehrere Piglins da, laufen Creator nicht mehr dem hinterher, der sein Gold noch begutachtet. Den nächsten Barren werfen sie einem freien zu.</li>
-  <li><b>Keine vorgetäuschten Spaziergänge:</b> Ein eingemauerter Creator sagt jetzt, dass er feststeckt.</li>
-  <li><b>Mehr Stimmen:</b> fast 900 neue Aufnahmen auf Deutsch und Englisch, zum Beispiel zur Hühnerfarm. Hast du dem Stimmen-Download schon zugestimmt, lädt das neue Paket (rund 800 MB) von selbst.</li>
+  <li><b>Keine Jäger mehr, die in Höhlen feststecken:</b> Ohne Spitzhacke und Blöcke gaben Creator in größeren Höhlen auf und standen nur herum. Jetzt gehen sie zur Wand und graben sich von Hand nach oben, wie du es auch tun würdest. Das dauert, aber es klappt.</li>
+  <li><b>Creator auf der Ortungsleiste:</b> Die Ortungsleiste von Minecraft zeigt jetzt die Creator, die mit dir unterwegs sind. Mit <code>/creator locator all</code> oder im Menü (<b>K</b>, Einstellungen) kannst du auf alle Creator im Umkreis von 128 Blöcken umstellen, mit <code>/creator locator off</code> auf keine. Schleichende Creator sind nicht zu sehen. Solange jemand auf der Leiste steht, zeigt Minecraft die Erfahrungsleiste nur kurz, wenn du Erfahrung sammelst.</li>
+  <li><b>Erst hinsehen, dann graben:</b> Creator drehen sich jetzt zum Block, bevor sie anfangen, ihn abzubauen.</li>
 </ul>
 
 <h2 id="fehlersuche">Fehlersuche</h2>
@@ -579,7 +572,7 @@ Clan. Nicht bestanden: −5, neuer Versuch nach einem halben Spieltag. Challenge
 In allen Befehlen mit Spieler oder Creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) reicht der <b>Name</b> (auch ohne Umlaute, „feldhueter“) oder ein <b>eindeutiger Anfang</b> („fern“); passt der Anfang
 auf mehrere, kommt die normale Fehlermeldung.</p>
-<details><summary>Alle 93 Befehle zeigen</summary>
+<details><summary>Alle 94 Befehle zeigen</summary>
 <table><tr><th>Befehl</th><th>Wer darf</th><th>Wofür</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>Operator oder start.ownerUuids</td><td>Creator im Startkreis loslaufen lassen</td></tr>
@@ -627,6 +620,7 @@ auf mehrere, kommt die normale Fehlermeldung.</p>
 <tr><td><code>/creator newbie</code></td><td>alle</td><td>noch einmal wie ein Neuling entdecken: die Creator bieten dir alles wieder an, als hättest du es nie benutzt (Ruf, Fehden und Bitten bleiben)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>alle</td><td>Ruhe: die Creator bieten dir nichts mehr von sich aus an; Antworten auf deine Fragen bleiben</td></tr>
 <tr><td><code>/creator tips [on|off]</code></td><td>alle</td><td>Einstiegs-Tipps in der ersten Spielstunde ein- oder ausschalten (jeder Tipp kommt nur einmal)</td></tr>
+<tr><td><code>/creator locator companions|all|off</code></td><td>alle</td><td>Creator auf der Ortungsleiste von Minecraft: nur die, die mit dir unterwegs sind (so ab Werk), alle im Umkreis von 128 Blöcken oder keiner. Wer schleicht, ist nicht zu sehen. Solange jemand auf der Leiste steht, zeigt Minecraft die Erfahrungsleiste nur kurz, wenn du Erfahrung sammelst</td></tr>
 <tr><td><code>/live</code></td><td>alle</td><td>anklickbarer Link zur Live-Seite (was die Creator gerade machen, Karte, Siedlungen). Ist sie auf dem Server nicht eingeschaltet, sagt der Befehl, wie ein Admin das tut</td></tr>
 <tr><td><code>/guide</code></td><td>alle</td><td>anklickbarer Link zu dieser Anleitung in der Sprache deines Spiels (dazu der Link zur anderen Sprache)</td></tr>
 <tr class=grp><th colspan=3>Voice Chat</th></tr>

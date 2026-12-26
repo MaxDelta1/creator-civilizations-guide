@@ -307,18 +307,11 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.14.0</h3>
+<h3>New in 1.14.1</h3>
 <ul>
-  <li><b>Hunted through the Nether:</b> hunters now follow you through Nether portals and keep hunting on the other side. The minute-by-minute callout of your position also tells them which portal you took. Go back, and they come back too. When the hunt is over, they head home.</li>
-  <li><b>Your head start counts for them too:</b> hunters use the 60 seconds to eat and to climb out of their night shelter instead of joining late.</li>
-  <li><b>A clear win against the dragon:</b> if the goal of the hunt is the Ender Dragon, you win as soon as it dies, no matter who lands the last hit.</li>
-  <li><b>Your requests aren't forgotten:</b> if a creator was doing something for you when the hunt began, you're told that they'll carry on afterwards.</li>
-  <li><b>Creators understand more everyday requests:</b> "bring wood and bread over here" gets you both, "go to the village" works, and with "let's go home" they come along instead of leaving without you. The second of two wishes is no longer dropped without a word.</li>
-  <li><b>"Go home when it gets dark":</b> creators can't remember a condition like that yet. They now say so instead of leaving right away.</li>
-  <li><b>Plans in plain words:</b> when you ask what a creator is up to, you no longer get internal names. Advancements appear with their in-game title, in English, German and Spanish.</li>
-  <li><b>Better bartering:</b> with several piglins around, creators no longer run after one that is still looking at its gold. They throw the next ingot to a free one.</li>
-  <li><b>No more pretend walks:</b> a creator who is walled in now says that they're stuck.</li>
-  <li><b>More voices:</b> almost 900 new recordings in English and German, for example for the chicken farm. If you've already allowed the voice download, the new pack (about 800 MB) loads by itself.</li>
+  <li><b>No more hunters stuck in caves:</b> without a pickaxe and blocks, creators gave up in larger caves and just stood there. Now they walk to the wall and dig their way up by hand, like you would. That's slow, but it works.</li>
+  <li><b>Creators on the locator bar:</b> Minecraft's locator bar now shows the creators travelling with you. With <code>/creator locator all</code> or in the menu (<b>K</b>, settings) you can switch to all creators within 128 blocks, and with <code>/creator locator off</code> to none. Sneaking creators don't show up. While someone is on the bar, Minecraft shows the experience bar only briefly, when you gain experience.</li>
+  <li><b>They look before they dig:</b> creators now turn towards a block before they start breaking it.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -565,7 +558,7 @@ clan. Failed: −5, another try after half a game day. Challenge monsters drop n
 In all commands that take a player or creator (<code>/tp</code>, <code>/kill</code>, <code>/effect</code>, <code>/gamemode</code>, <code>/give</code>,
 <code>/kit</code> …) the <b>name</b> is enough (also without umlauts, “feldhueter”) or a <b>unique prefix</b> (“fern”); if the prefix
 matches several, you get the normal error message.</p>
-<details><summary>Show all 93 commands</summary>
+<details><summary>Show all 94 commands</summary>
 <table><tr><th>Command</th><th>Who may</th><th>What for</th></tr>
 <tr class=grp><th colspan=3>Start</th></tr>
 <tr><td><code>go · los · start (im Chat)</code></td><td>operator or start.ownerUuids</td><td>let the creators in the start circle set off (type it in chat)</td></tr>
@@ -613,6 +606,7 @@ matches several, you get the normal error message.</p>
 <tr><td><code>/creator newbie</code></td><td>everyone</td><td>discover everything again like a newcomer: the creators offer everything again as if you'd never used it (standing, feuds and requests stay)</td></tr>
 <tr><td><code>/creator quiet [on|off]</code></td><td>everyone</td><td>quiet mode: the creators stop offering you things on their own; answers to your questions stay</td></tr>
 <tr><td><code>/creator tips [on|off]</code></td><td>everyone</td><td>turn the starter tips of your first hour on or off (each tip comes only once)</td></tr>
+<tr><td><code>/creator locator companions|all|off</code></td><td>everyone</td><td>creators on Minecraft's locator bar: only those travelling with you (the default), all within 128 blocks, or none. Sneaking creators don't show up. While someone is on the bar, Minecraft shows the experience bar only briefly, when you gain experience</td></tr>
 <tr><td><code>/live</code></td><td>everyone</td><td>clickable link to the live page (what the creators are doing, map, settlements) in your game language. If the server hasn't switched it on, it tells you how an admin does that</td></tr>
 <tr><td><code>/guide</code></td><td>everyone</td><td>clickable link to this guide in your game language (plus a link to the other language)</td></tr>
 <tr class=grp><th colspan=3>Voice chat</th></tr>

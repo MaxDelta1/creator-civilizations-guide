@@ -307,11 +307,12 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.14.1</h3>
+<h3>New in 1.14.2</h3>
 <ul>
-  <li><b>No more hunters stuck in caves:</b> without a pickaxe and blocks, creators gave up in larger caves and just stood there. Now they walk to the wall and dig their way up by hand, like you would. That's slow, but it works.</li>
-  <li><b>Creators on the locator bar:</b> Minecraft's locator bar now shows the creators travelling with you. With <code>/creator locator all</code> or in the menu (<b>K</b>, settings) you can switch to all creators within 128 blocks, and with <code>/creator locator off</code> to none. Sneaking creators don't show up. While someone is on the bar, Minecraft shows the experience bar only briefly, when you gain experience.</li>
-  <li><b>They look before they dig:</b> creators now turn towards a block before they start breaking it.</li>
+  <li><b>Village food requests count properly:</b> when a village asked for food, only bread, wheat, potatoes and carrots counted. Meat, fish, apples and the rest were taken as a gift. Now everything that fills you up counts, except rotten flesh and anything poisonous.</li>
+  <li><b>No button needed:</b> throw the food or wool to them after they've asked, and it counts, even if you never clicked accept. The accept button also keeps working for ten minutes when you've already walked away.</li>
+  <li><b>You're told when it goes to the wrong person:</b> if you throw it to someone from another village, the chat says who asked for it.</li>
+  <li><b>Old debts don't block a request:</b> if you once took something from the village's chests, your deliveries still count. Only what you still owe is deducted.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -340,7 +341,7 @@ when – the server log will then show exactly what happened.</div>
 <h2 id="talk">Talking to creators</h2>
 <h3>Marks before a name</h3>
 <ul>
-  <li><b style="color:#e6c200">!</b> (yellow): he has a task for you. You are in his village and have no open task there yet. Walk up and look at him, or talk to him: he says what he needs, buttons to accept.</li>
+  <li><b style="color:#e6c200">!</b> (yellow): he has a task for you. You are in his village and have no open task there yet. Walk up and look at him, or talk to him: he says what he needs, buttons to accept. Once he has asked, you can also just throw it to him, and it counts without the button. For food, anything that fills you up counts, such as bread, meat or fish, and everyone in the village accepts it.</li>
   <li><b style="color:#d33">»</b> (red): your rival. He has beaten you and holds a title against you, or you beat him three times in a row: a rematch is open.</li>
   <li><b style="color:#d4a017">*</b> (gold): he had a special moment in the last five minutes (an achievement, an exciting moment).</li>
   <li><b style="color:#d4a017">^</b> (gold): the reigning tournament champion.</li>

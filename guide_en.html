@@ -125,6 +125,9 @@ and builds the start circle <b>where you stand</b>. Then type <code>go</code> ag
       spoken to wake him; in the morning he gets up.</li>
   <li><b>Gifts</b>: toss a creator something useful for what he's doing (wood, stone, iron, coal, food) – he says thanks
       and your relationship improves (once a day). Allies who attack anyway or tear down a house break the pact: that costs extra.</li>
+  <li><b>Other people's houses</b>: if you break a block of a creator's house, he asks you to put it back. Nobody minds two missing blocks
+      in a village, from the third one your relationship suffers. Put everything back and you're forgiven. Eight missing blocks (or a whole
+      small building) count as demolition: that costs a lot, can lead to war and can't be repaired. Anything you added yourself you can take away again.</li>
   <li><b>Stuck?</b> If a creator can't get anywhere for minutes, he calls for help in chat with coordinates
       (at most every 20 minutes).</li>
   <li><b>Redstone</b>: on request a creator builds an <b>auto smelter</b> – a column of chest, hopper, furnace and hopper
@@ -283,6 +286,12 @@ lava, webs, traps) or <b>Akrobat</b> (acrobat – mace jumps, elytra). If he fal
 (at most twice per fight).</p>
 <p><b>He reads your habit:</b> if you keep hitting him the same way – mace, ranged, explosives or fire – he notices, adapts, and
 still remembers it next fight (“Like last time – explosives. This time I'm ready.”). So mixing it up pays off for you too.</p>
+<p><b>He copies your tricks:</b> catch him three times with the same technique, and from the next fight on he uses it against you and tells you who he got it from.
+That works with end crystals, respawn anchors, TNT minecarts, the mace, the elytra dive, crossbow, trident, spear, lava and cobwebs, but only if he carries the
+items himself. He uses crystals, anchors and minecarts against you only in a duel, and he never pours lava near a settlement.</p>
+<p><b>Word gets around:</b> when he meets someone from his settlement, he tells them about your habit. They are then prepared in their very first fight against you
+and say who warned them. Anyone who wasn't there knows nothing, and other settlements don't hear about it either. All of this is saved with the world.
+Feel free to ask: <code>do you know my fighting style?</code></p>
 <h3>Combat talk – they explain what's happening</h3>
 <p>Creators comment on the fight: the trick they just used (stun slam, crystal, pearl escape …), your heavy hit, a hit streak,
 a change of style. After the fight they give the hit count, a tip on how to counter their winning technique, and announce the
@@ -309,14 +318,13 @@ have prevented it.</p>
 <h2 id="new">New</h2>
 <p>Since <b>1.0</b> every update is checked on our live server: creators, missions, chests and settlements must survive it. Still, back up your world before updating.
 Feedback and bug reports on <a href="https://discord.gg/UhDS59wVWJ">Discord</a> (#bugs, #ideas).</p>
-<h3>New in 1.16.0</h3>
+<h3>New in 1.17.0</h3>
 <ul>
-  <li><b>No two villages look alike:</b> homes now have doors on any side, gabled or hipped roofs, and more than one size. Growing settlements get longer houses, and the leader of a village may build a hall. Creators who already have a home keep it.</li>
-  <li><b>"Build me a house":</b> it no longer looks the same every time, and if you ask again, you get another one. Before, a creator built only one house for you.</li>
-  <li><b>It's yours:</b> if the creator already has a home, the new house belongs to you. Change it as you like, nobody will mind.</li>
-  <li><b>Old cellars are left alone:</b> creators also keep their distance from an old player cellar below a village house.</li>
-  <li>They raise their bow, crossbow, shield, trident, spyglass and goat horn the way you do.</li>
-  <li>Arrows stick in them, and they lie flat in the air when they glide with an elytra.</li>
+  <li><b>They copy your tricks:</b> catch a creator three times with the same technique, and from the next fight on they use it against you and tell you where they learned it. It works with end crystals, respawn anchors, TNT minecarts, mace, elytra dive, crossbow, trident, spear, lava and cobwebs. They need the items themselves, and they only use explosives against you in a duel.</li>
+  <li><b>Word gets around:</b> creators warn the people of their own settlement about your habits when they meet them. Whoever has heard about you is prepared in the very first fight.</li>
+  <li><b>They remember:</b> what creators know about your fighting style is now saved with the world. Ask them: "Do you know my fighting style?"</li>
+  <li><b>One broken block no longer starts a war:</b> if you break a block of a creator's house, they first ask you to put it back. Your relationship only suffers from the third missing block, and if you repair everything, you're forgiven. Tearing a house down still has consequences. Blocks you added yourself don't count.</li>
+  <li><b>Just standing around doesn't start a war either:</b> if a village is already angry with you, staying there no longer turns you into its enemy.</li>
 </ul>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
@@ -448,7 +456,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 
 <h2 id="topics">Conversation topics</h2>
 <p>A few examples per topic (German and Spanish work the same way). Typos in unknown words are forgiven.</p>
-<details><summary>Show all 79 topics</summary>
+<details><summary>Show all 80 topics</summary>
 <table><tr><th>You say, for example</th><th>Answer</th></tr>
 <tr><td><code>where is the fortress</code> · <code>where's the fortress</code> · <code>where is a nether fortress</code> · <code>where can i find a fortress</code> · <code>where is the nearest fortress</code></td><td>where a Nether fortress is, if one has been spotted</td></tr>
 <tr><td><code>where is the stronghold</code> · <code>where is the end portal</code> · <code>where's the end portal</code> · <code>where can i find the end portal</code></td><td>where the stronghold with the End portal is, if found</td></tr>
@@ -497,6 +505,7 @@ we're allies”, “I won't forget that”, “you broke our alliance”). Allia
 <tr><td><code>who is winning the race</code> · <code>how is the race going</code> · <code>who is in the lead</code> · <code>who is ahead</code> · <code>who leads the race</code></td><td>who leads the race for the world's first advancements</td></tr>
 <tr><td><code>what did you build</code> · <code>what have you built</code> · <code>show me your village</code> · <code>what buildings do you have</code> · <code>what are you building</code> · <code>did you build this</code></td><td>what his settlement has built and what he's building right now</td></tr>
 <tr><td><code>how is your chicken farm</code> · <code>how's your chicken farm</code> · <code>what does your chicken farm do</code> · <code>is your chicken farm running</code> · <code>how is your chicken cooker</code> · <code>how is your machine</code></td><td>how his machine is doing, e.g. the chicken farm (chickens inside, output in the chest)</td></tr>
+<tr><td><code>do you know my fighting style</code> · <code>do you know my fight style</code> · <code>do you know my combat style</code> · <code>do you know how i fight</code> · <code>my fighting style</code> · <code>what do you know about my fighting style</code></td><td>how you fight: what he has seen himself, copied from you or heard from neighbours</td></tr>
 <tr><td><code>how did you do that</code> · <code>how do you do that</code> · <code>what technique</code> · <code>which technique</code> · <code>what was that</code> · <code>how do you fight</code></td><td>which combat trick he just used and how it works</td></tr>
 <tr><td><code>who is leading</code> · <code>who's leading</code> · <code>who is furthest</code> · <code>road to the dragon</code> · <code>have you been to the nether</code> · <code>can you beat the game</code></td><td>who is furthest along the road to the dragon — stage and advancement (with the dragon race board)</td></tr>
 <tr><td><code>how is the tournament going</code> · <code>who is winning the tournament</code> · <code>is there a tournament</code> · <code>who is fighting now</code></td><td>how the tournament is going — who is fighting or still in</td></tr>
